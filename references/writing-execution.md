@@ -24,7 +24,7 @@ candidate返回本轮精确材料路径及三种等价接入方式（`host_bridg
 
 1. **JS 宿主桥接（Codex / 通用适配器）：** 在宿主代码工具中加载固定运行副本的 `writing_host.js`，调用 `runWritingHost(tools, candidate.host_bridge.options)`。桥接器自动识别 Codex 原生工具或通用子 Agent 工具（`run_command`/`exec` + `spawn_agent`/`invoke_subagent` + `wait_agent`），也可显式传入 `options.adapter` 接入自定义宿主。
 2. **通用子 Agent 协议（无 JS 沙箱的宿主，如 Antigravity / Claude Code / Cursor）：** 直接运行 `writing_host.py` 的 `prepare → claim → started --input → finish --input`。宿主使用自身隔离 subagent 工具（`fork_context: false`）执行 `prompt` 文件内容，并以 `protocol: "portable-subagent"` 封装原始返回（`{protocol, host, arguments, spawn, result: {completed}}`），通过 `--input` 传私有 JSON 文件，避免 PTY 长度限制。
-3. **独立 CLI 后端：** 运行 `writing_execution.py review --backend <codex|claude|custom>`（或设置 `WRITER_PEN_REVIEW_CLI`）。默认 `codex`（`codex exec --ephemeral --sandbox read-only`），另支持 `claude`（`claude -p --output-format json --no-session-persistence --permission-mode plan`）与 `custom`（由 `WRITER_PEN_CUSTOM_RUNNER` 指定隔离执行命令，读 stdin 提示词并写 `WRITER_PEN_ANSWER_PATH`）。
+3. **独立 CLI 后端：** 运行 `writing_execution.py review --backend <codex|claude|custom>`（或设置 `LITBAR_REVIEW_CLI`，兼容旧版 `WRITER_PEN_REVIEW_CLI`）。默认 `codex`（`codex exec --ephemeral --sandbox read-only`），另支持 `claude`（`claude -p --output-format json --no-session-persistence --permission-mode plan`）与 `custom`（由 `LITBAR_CUSTOM_RUNNER` 指定隔离执行命令，读 stdin 提示词并写 `LITBAR_ANSWER_PATH`，同时兼容旧版 `WRITER_PEN_*` 环境变量）。
 
 无论使用哪种适配层，原始返回均原样保留；代码只能补身份和版本绑定、还原已提供的精确锚点，不能补评语、问题、理由或PASS。
 专业与读者彼此不同、与作者不同，本任务以往轮次也未使用；读者不收作者意图、人物分析或专业意见。

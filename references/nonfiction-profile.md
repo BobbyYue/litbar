@@ -78,8 +78,8 @@
 - **独立回读可选：** 需要外部视角时，可只向独立读者提供当前净稿与中性问题（不附提纲、采访笔记或目标评价）；未实际获得的反馈不写成“独立审读通过”。
 - **交付格式：** 完整特写默认交付离线 HTML，复用本包排版与逐字核对工具；轻量诊断、局部修改、仅改题或用户指定纯文本/聊天输出时直接按要求交付。
   ```bash
-  python3 <writer-pen>/scripts/render_html.py --text 特写.txt --output output/作品/特写.html --lang zh-CN
-  python3 <writer-pen>/scripts/validate_html_output.py output/作品/特写.html --text 特写.txt --expected-language zh-CN
+  python3 <litbar>/scripts/render_html.py --text 特写.txt --output output/作品/特写.html --lang zh-CN
+  python3 <litbar>/scripts/validate_html_output.py output/作品/特写.html --text 特写.txt --expected-language zh-CN
   ```
 - **事实与范围声明：** 来源出处、待核实事实或未核查范围放在正文之外，不把创作说明或检查清单塞进正文；页面需按 [HTML 的实际检查](html-output.md#真正打开页面检查) 核对桌面、手机和打印效果。
 

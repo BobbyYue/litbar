@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.10.0 - 2026-12-18
+
+- Rename the skill package and display identity to `LitBar` (`litbar` / `文学线`) across `SKILL.md`, `agents/openai.yaml`, `config/package.json`, `config/execution-policy.json`, `README.md`, HTML provenance comments and reference commands, while preserving trigger compatibility for legacy `writer-pen` / `作家那支笔` requests.
+- Keep backward compatibility in `scripts/writing_execution.py`, `scripts/runtime_bundle.py`, `scripts/render_html.py` and `scripts/validate_html_output.py` for existing `writer-pen` task snapshots, `WRITER_PEN_*` CLI environment variables (alongside `LITBAR_*`) and previously rendered HTML provenance headers.
+
 ## 2.9.0 - 2026-12-02
 
 - Decouple host review transport from Codex-only tooling: refactor `scripts/writing_host.js` into pluggable host adapters (`createCodexAdapter`, `createPortableAdapter`, and explicit `options.adapter`), add `--input` JSON file payloads and the `portable-subagent` capture envelope to `scripts/writing_host.py`, add `--backend codex|claude|custom` isolated CLI backends to `scripts/writing_execution.py`, and expose `portable_bridge` and `cli_bridge` alongside `host_bridge` in `scripts/writer.py`.

@@ -36,10 +36,12 @@ def pin(task_dir, skill_root=None):
     source = Path(skill_root or ROOT).resolve()
     before = files(source)
     if "scripts/writer.py" not in before or "config/package.json" not in before:
-        raise ValueError("The source is not a complete versioned writer-pen package")
+        raise ValueError("The source is not a complete versioned litbar package")
+    source_package = json.loads((source / "config/package.json").read_text(encoding="utf-8"))
+    bundle_name = source_package.get("name") if source_package.get("name") in {"litbar", "writer-pen"} else "litbar"
     target = Path(task_dir) / "_runtime"
     target.mkdir(mode=0o700, parents=False, exist_ok=False)
-    root = target / "writer-pen"
+    root = target / bundle_name
     root.mkdir(mode=0o700)
     for name in before:
         path = root / name

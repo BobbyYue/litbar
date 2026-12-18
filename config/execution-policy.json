@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "skill": "writer-pen",
+  "skill": "litbar",
   "max_rounds": 3,
   "max_technical_attempts": 2,
   "roles": ["professional", "reader"],

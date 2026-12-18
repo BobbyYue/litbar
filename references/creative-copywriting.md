@@ -165,8 +165,8 @@
 用户明确不要标题时，输入只有正文，以下两个命令都加 `--untitled`。
 
 ```bash
-python3 <writer-pen>/scripts/render_html.py --text 文案.txt --output output/作品/文案.html --lang zh-CN
-python3 <writer-pen>/scripts/validate_html_output.py output/作品/文案.html --text 文案.txt --expected-language zh-CN
+python3 <litbar>/scripts/render_html.py --text 文案.txt --output output/作品/文案.html --lang zh-CN
+python3 <litbar>/scripts/validate_html_output.py output/作品/文案.html --text 文案.txt --expected-language zh-CN
 ```
 
 `static-checks-passed`只说明格式和文字对应，不是内容或页面审读结论；生成后仍须实际打开检查。

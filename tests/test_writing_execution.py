@@ -367,6 +367,11 @@ class ExecutionTests(unittest.TestCase):
         verified = execution.verify_reviews(self.run, [aggregate])
         self.assertEqual(set(verified['original_results']), set(self.rules['roles']))
 
+    def test_litbar_policy_and_env_names_verify_cleanly(self):
+        real_policy = self.original_policy()
+        self.assertEqual(real_policy['skill'], 'litbar')
+        self.assertEqual(set(real_policy['roles']), {'professional', 'reader'})
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -25,6 +25,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = ROOT / 'config/execution-policy.json'
+LITERARY_SKILLS = {'litbar', 'writer-pen'}
 RULE_STAGES = {'current-stages': 'candidate', 'reproducible-measurement': 'candidate',
                'actual-artifact': 'candidate', 'captured-review': 'delivery', 'native-acceptance': 'delivery'}
 
@@ -64,7 +65,8 @@ def policy():
     need(data['max_rounds'] == load(ROOT / 'config/writing-quality.json')['max_review_rounds'],
          'Execution and lifecycle round limits differ')
     expected = {'reader-seat': {'no-context', 'readability', 'source-reliability', 'structure-visual'},
-                '3080-brief': {'reader', 'source', 'visual'}, 'writer-pen': {'professional', 'reader'}}
+                '3080-brief': {'reader', 'source', 'visual'},
+                'litbar': {'professional', 'reader'}, 'writer-pen': {'professional', 'reader'}}
     need(set(data['roles']) == expected.get(data.get('skill')), 'Execution roles differ from the native skill')
     return data
 
@@ -75,7 +77,7 @@ def default_registry():
 
 def components():
     names = ('writing_host.py', 'writing_host.js', 'review_wire.py')
-    if policy()['skill'] == 'writer-pen':
+    if policy()['skill'] in LITERARY_SKILLS:
         names += ('review_findings.py',)
     return {name: ref(ROOT / 'scripts' / name) for name in names}
 
@@ -330,7 +332,7 @@ def validate_native_return(run, body, role, packet_path):
                 depth = evaluation.get('depth_fit')
                 need(isinstance(depth, dict) and {'mode', 'status', 'reason', 'source_quote', 'reader_quote'} <= set(depth),
                      'Source depth evaluation is incomplete')
-    elif skill == 'writer-pen':
+    elif skill in LITERARY_SKILLS:
         import writing_lifecycle
         import source_attribution
         with writing_lifecycle.session(run) as state:
@@ -438,9 +440,9 @@ def _invoke_claude(prompt, directory, timeout):
 
 
 def _invoke_custom(prompt, directory, timeout, runner=None):
-    """Capture one fresh custom CLI runner configured by WRITER_PEN_CUSTOM_RUNNER."""
+    """Capture one fresh custom CLI runner configured by LITBAR_CUSTOM_RUNNER (or legacy WRITER_PEN_CUSTOM_RUNNER)."""
     import shlex
-    raw_runner = runner if runner is not None else os.environ.get('WRITER_PEN_CUSTOM_RUNNER', '')
+    raw_runner = runner if runner is not None else (os.environ.get('LITBAR_CUSTOM_RUNNER') or os.environ.get('WRITER_PEN_CUSTOM_RUNNER', ''))
     if isinstance(raw_runner, str) and raw_runner.strip().startswith('['):
         command = json.loads(raw_runner)
     elif isinstance(raw_runner, str) and raw_runner.strip():
@@ -450,13 +452,15 @@ def _invoke_custom(prompt, directory, timeout, runner=None):
     else:
         command = []
     need(isinstance(command, list) and command and all(isinstance(part, str) and part for part in command),
-         'Custom CLI backend requires WRITER_PEN_CUSTOM_RUNNER to specify an executable command')
+         'Custom CLI backend requires LITBAR_CUSTOM_RUNNER (or WRITER_PEN_CUSTOM_RUNNER) to specify an executable command')
     executable = shutil.which(command[0]) or (command[0] if Path(command[0]).is_file() else None)
     need(executable, 'Custom CLI executable is unavailable')
     directory = Path(directory)
     directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     answer = directory / 'answer.json'
     env = dict(os.environ)
+    env['LITBAR_ANSWER_PATH'] = str(answer)
+    env['LITBAR_WORKDIR'] = str(directory)
     env['WRITER_PEN_ANSWER_PATH'] = str(answer)
     env['WRITER_PEN_WORKDIR'] = str(directory)
     full_command = [executable, *command[1:]]
@@ -474,7 +478,7 @@ def _invoke_custom(prompt, directory, timeout, runner=None):
 
 def _invoke(prompt, directory, timeout, backend=None):
     """Capture one genuinely fresh CLI review process; no resume or parent context."""
-    selected = backend or os.environ.get('WRITER_PEN_REVIEW_CLI') or 'codex'
+    selected = backend or os.environ.get('LITBAR_REVIEW_CLI') or os.environ.get('WRITER_PEN_REVIEW_CLI') or 'codex'
     if selected == 'claude':
         return _invoke_claude(prompt, directory, timeout)
     if selected == 'custom':
@@ -527,7 +531,7 @@ def _stamp_identity(body, context, role, packet, dependencies=None, native_conte
             evaluation['manifest_sha256'] = reader_answers.object_digest(load(native_packet['answer_manifest']))
             responses = load(next(iter((dependencies or {}).values()))).get('answer_responses', [])
             evaluation['response_sha256'] = reader_answers.object_digest(responses)
-    elif rules['skill'] == 'writer-pen':
+    elif rules['skill'] in LITERARY_SKILLS:
         body.update(role=role, context_id=context, packet_sha256=ref(packet)['sha256'])
         if native_context:
             body['draft_id'] = native_context['draft_id']
@@ -543,7 +547,7 @@ def review_prompt(packet, dependencies):
               + (' ' + wire_guidance if wire_guidance else '') + '\n\n' + packet_text)
     if policy()['skill'] == 'reader-seat':
         prompt += '\n\nNative result schema:\n' + (ROOT / 'config/reader-review-result.schema.json').read_text()
-    if policy()['skill'] == 'writer-pen':
+    if policy()['skill'] in LITERARY_SKILLS:
         import review_findings
         prompt += ('\n\n' + review_findings.GUIDANCE + '\n\nNative result schema:\n' +
                    json.dumps(review_findings.result_schema(load(packet).get('role'), compact=True), ensure_ascii=False))
@@ -625,10 +629,10 @@ def prepare_dispatch(run, packets, native_run=None):
         number, artifact = current['round'], state['candidates'][-1]['artifact']['path']
     for role, filename in packets.items():
         raw = Path(filename).read_text(encoding='utf-8')
-        if rules['skill'] in {'reader-seat', 'writer-pen'}:
+        if rules['skill'] in {'reader-seat', *LITERARY_SKILLS}:
             packet = load(filename)
             need(packet.get('dimension', packet.get('role')) == role, 'Packet belongs to another reviewer role')
-            if rules['skill'] == 'writer-pen':
+            if rules['skill'] in LITERARY_SKILLS:
                 need(packet.get('artifact_sha256') == ref(artifact)['sha256'], 'Literary packet is stale')
                 if role == 'reader':
                     need(set(packet) - {'literary_methods'} == {'artifact_sha256', 'text', 'role', 'known_context', 'task', 'reading_response_template',
@@ -646,7 +650,7 @@ def prepare_dispatch(run, packets, native_run=None):
             valid = (load(filename).get('role') == role) if raw.lstrip().startswith('{') else ('Role key: `' + role + '`' in raw)
             need(valid, '3080 packet belongs to another reviewer role')
     actual_packets = {r: ref(p) for r, p in packets.items()}
-    if rules['skill'] == 'writer-pen':
+    if rules['skill'] in LITERARY_SKILLS:
         with lifecycle.session(run) as state:
             need(actual_packets == state['rounds'][-1]['packets'], 'Literary dispatch must use the exact native packets')
     else:
@@ -658,8 +662,8 @@ def prepare_dispatch(run, packets, native_run=None):
     reserve_batch(run, number, ref(artifact)['sha256'])
     dependencies = rules.get('dependencies', {})
     native_context = None
-    if rules['skill'] == 'writer-pen':
-        need(native_run, 'Writer-pen review requires its native run directory')
+    if rules['skill'] in LITERARY_SKILLS:
+        need(native_run, 'LitBar review requires its native run directory')
         import writing_run
         with writing_run.session(native_run) as state:
             current_draft = writing_run.current(state)
@@ -775,7 +779,7 @@ def verify_reviews(run, result_paths, method='independent', scoped_bindings=None
                     job.get('native_context'), captured.get('agent_id'))
                 need(native_body == stamped, 'Native review was changed instead of importing the original return')
                 included = bindings.get(role) == job['result']
-                if policy()['skill'] == 'writer-pen':
+                if policy()['skill'] in LITERARY_SKILLS:
                     included = any(digest(r) == digest(native_body) for a in aggregates for r in a.get('reviewer_records', []))
                 if included:
                     need(captured['context_id'] not in contexts, 'Independent roles reused a process context')
@@ -824,7 +828,7 @@ def packet_map(run, source=None):
     """Derive role paths from the native owner instead of hand-maintaining them."""
     import writing_lifecycle as lifecycle
     skill = policy()['skill']
-    if skill == 'writer-pen':
+    if skill in LITERARY_SKILLS:
         with lifecycle.session(run) as state:
             need(state['rounds'] and state['rounds'][-1]['verdict'] is None, 'Start a literary review batch first')
             result = {role: item['path'] for role, item in state['rounds'][-1]['packets'].items()}
@@ -847,7 +851,7 @@ def deliver(run, arguments):
          'The execution controller owns the lifecycle binding')
     with task(run):
         pass
-    script = 'writing_run.py' if policy()['skill'] == 'writer-pen' else 'deliver.py'
+    script = 'writing_run.py' if policy()['skill'] in LITERARY_SKILLS else 'deliver.py'
     if script == 'writing_run.py':
         need(arguments and arguments[0] in {'check', 'deliver'}, 'Only checked literary exits are allowed')
     command = [sys.executable, '-B', str(ROOT / 'scripts' / script), *arguments, '--lifecycle-run', str(Path(run).resolve())]
@@ -872,8 +876,8 @@ def main():
     review = subs.add_parser('review'); review.add_argument('run')
     review.add_argument('--packets', required=True, help='JSON object mapping exact role names to native packet paths')
     review.add_argument('--timeout', type=int, default=420)
-    review.add_argument('--native-run', help='Writer-pen native run; other profiles omit it')
-    review.add_argument('--backend', choices=('codex', 'claude', 'custom'), help='Isolated CLI backend (defaults to WRITER_PEN_REVIEW_CLI or codex)')
+    review.add_argument('--native-run', help='LitBar native run; other profiles omit it')
+    review.add_argument('--backend', choices=('codex', 'claude', 'custom'), help='Isolated CLI backend (defaults to LITBAR_REVIEW_CLI or codex)')
     output = subs.add_parser('deliver'); output.add_argument('run')
     output.add_argument('--arguments', required=True, help='JSON array of the original native checked-exit arguments')
     packets = subs.add_parser('packets'); packets.add_argument('run')

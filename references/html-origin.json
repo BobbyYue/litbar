@@ -9,5 +9,5 @@
     {"path": "references/reading-path-layout.md", "sha256": "2de189c415ead425446f307487bdd8e4dc54977a47297738cf7eee3b1dc0062f", "use": "Adjacency, hierarchy and spacing relationships only"}
   ],
   "not_transferred": ["Functional report scenarios", "Conclusion-first literary body", "Four business-document reviewers", "Factual reporting constraints on fiction", "Mandatory evidence visuals or source lists", "Unused fonts and chart libraries"],
-  "boundaries": ["No publication permission", "Static checks do not establish browser rendering", "Version binding does not establish literary merit", "New or changed prose still uses writer-pen's existing review process"]
+  "boundaries": ["No publication permission", "Static checks do not establish browser rendering", "Version binding does not establish literary merit", "New or changed prose still uses litbar's existing review process"]
 }

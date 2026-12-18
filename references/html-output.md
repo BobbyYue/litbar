@@ -42,14 +42,14 @@
 便捷生成器不擅自补题、改字或重新分段。多版本各有自己的文本、人物基准与审读状态。
 
 ```bash
-python3 <writer-pen>/scripts/render_html.py --text 稿件.txt --output output/作品/作品.html --lang zh-CN
-python3 <writer-pen>/scripts/validate_html_output.py output/作品/作品.html --text 稿件.txt --expected-language zh-CN
+python3 <litbar>/scripts/render_html.py --text 稿件.txt --output output/作品/作品.html --lang zh-CN
+python3 <litbar>/scripts/validate_html_output.py output/作品/作品.html --text 稿件.txt --expected-language zh-CN
 ```
 
 多版本重复`--text`，并提供集合名：
 
 ```bash
-python3 <writer-pen>/scripts/render_html.py --text A.txt --text B.txt --text C.txt --collection-title "三种写法" --output output/作品/作品.html
+python3 <litbar>/scripts/render_html.py --text A.txt --text B.txt --text C.txt --collection-title "三种写法" --output output/作品/作品.html
 ```
 
 集合名是导航标题，不取代各篇文学题名。生成器拒绝覆盖已有文件；要更新现有文档，按授权窄改，
@@ -79,7 +79,7 @@ python3 <writer-pen>/scripts/render_html.py --text A.txt --text B.txt --text C.t
 4. 原生`writing_run.py check`通过后，对实际HTML执行带记录的最终核对：
 
 ```bash
-python3 <writer-pen>/scripts/validate_html_output.py output/作品/作品.html --text 稿件.txt --run RUN --lifecycle-run LIFE
+python3 <litbar>/scripts/validate_html_output.py output/作品/作品.html --text 稿件.txt --run RUN --lifecycle-run LIFE
 ```
 
 多版本按同样顺序重复`--text`、`--run`和`--lifecycle-run`，每篇必须对应自己的当前稿和记录，
@@ -131,7 +131,7 @@ reading_effect可以为unchanged、changed或uncertain。后两者阻止沿用�
 有可用Node与Playwright时可直接运行本包浏览器检查，`NODE_PATH`指向宿主实际提供的模块目录，不下载或硬编码本机路径：
 
 ```bash
-node <writer-pen>/scripts/check_html_render.cjs --html output/作品/作品.html --out .work/本轮页面检查
+node <litbar>/scripts/check_html_render.cjs --html output/作品/作品.html --out .work/本轮页面检查
 ```
 
 它实际打开桌面、手机、禁用JS和打印页面，检查正文可见性、溢出、锚点、基本键盘访问及资源，输出截图、PDF与结果。

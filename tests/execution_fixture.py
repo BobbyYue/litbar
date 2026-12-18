@@ -72,5 +72,5 @@ def seed_fixture(run, result_path):
                          'stderr': execution.ref(stderr), 'command': ['SYNTHETIC-NOT-AN-INVOCATION']}}
     with execution.task(run, True) as task:
         task['batches'][str(number)].update(jobs=jobs, status='captured')
-    if rules['skill'] != 'writer-pen':
+    if rules['skill'] not in {'litbar', 'writer-pen'}:
         execution.register_packets(run, {r: j['packet']['path'] for r, j in jobs.items()}, result_path)

@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from render_html import MARKER, manuscript
+from render_html import ACCEPTED_MARKERS, MARKER, manuscript
 
 
 VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
@@ -214,8 +214,8 @@ def main() -> int:
 
     text = html_path.read_text(encoding="utf-8")
     lines = text.splitlines()
-    if not lines or lines[0] != MARKER:
-        errors.append('Missing Writer Pen provenance comment on line 1')
+    if not lines or lines[0] not in ACCEPTED_MARKERS:
+        errors.append('Missing LitBar provenance comment on line 1')
     if "<html" not in text or not re.search(r"<html\b[^>]*\blang=", text, re.IGNORECASE):
         errors.append("html element must declare lang")
     if not args.scaffold:

@@ -1,6 +1,6 @@
-# 作家那支笔 | Writer Pen
+# LitBar · 文学线
 
-在 Codex 或支持子 Agent / 独立 CLI 的 AI 宿主里写中文小说、散文、纪实人物特写和创意文案，也可以拿已有的稿子来改。
+把素材与初稿托举过文学门槛——在 Codex 或支持子 Agent / 独立 CLI 的 AI 宿主里写中文小说、散文、纪实人物特写和创意文案，也可以拿已有的稿子来改（原名：作家那支笔 / `writer-pen`）。
 
 [看作品](#作品示例) · [安装并试写](#安装并试写) · [怎么改稿](#怎么改稿)
 
@@ -18,17 +18,17 @@
 
 ## 安装并试写
 
-**1. 在终端安装。** 已经安装过 writer-pen 的读者直接看第 2 步。首次安装，在终端运行：
+**1. 在终端安装。** 已经安装过 `litbar`（或旧名 `writer-pen`）的读者直接看第 2 步。首次安装，在终端运行：
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/BobbyYue/writer-pen.git ~/.agents/skills/writer-pen
+git clone https://github.com/BobbyYue/litbar.git ~/.agents/skills/litbar
 ```
 
-**2. 打开 Codex，把下面整段发到对话里。** 不需要先准备素材。
+**2. 打开 Codex 或 AI 宿主，把下面整段发到对话里。** 不需要先准备素材。
 
 ```text
-用 writer-pen 写一篇 300 字以内的短篇，只在对话里给正文。
+用 litbar 写一篇 300 字以内的短篇，只在对话里给正文。
 素材：合租三年，室友搬走前把两把钥匙都留在了桌上。我下班回家，还是按了门铃。
 ```
 
@@ -37,9 +37,9 @@ git clone https://github.com/BobbyYue/writer-pen.git ~/.agents/skills/writer-pen
 <details>
 <summary>已安装，怎样更新？找不到技能怎么办？</summary>
 
-用 Git 安装且没有待保留的修改时，在**原安装目录**运行 `git pull --ff-only`。早期按本仓库说明安装的副本可能在 `~/.codex/skills/writer-pen`，不必再克隆第二份。手动安装的副本请先备份本地改动，不要直接覆盖。
+用 Git 安装且没有待保留的修改时，在**原安装目录**运行 `git pull --ff-only`。早期按旧名安装的副本可能在 `~/.agents/skills/writer-pen` 或 `~/.codex/skills/writer-pen`，可直接重命名为 `litbar`，不必再克隆第二份。手动安装的副本请先备份本地改动，不要直接覆盖。
 
-首次安装后若没有出现 writer-pen，重启 Codex 再试。参见 [Codex 的技能目录说明](https://developers.openai.com/codex/skills/)。
+首次安装后若没有出现 `litbar`，重启 Codex 或宿主再试。参见 [Codex 的技能目录说明](https://developers.openai.com/codex/skills/)。
 
 </details>
 

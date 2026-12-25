@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>默认地址</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <style>
+    /* WeRead 4 Signature Eye-Care Book Paper Palettes + Per-Preset Authentic Stock Overrides */
+    #reader-root[data-paper="stone"] {
+      --bg: #e2dfd7; --paper: #f7f6f2; --paper-edge: #ebe8e0; --card: #efede7;
+      --ink: #2b2a28; --title: #171715; --muted: #868279;
+      --line: #e3e0d7; --accent: #4d6453; --active: #e6e3da;
+      --dock-bg: rgba(247, 246, 242, 0.92); --dock-border: #d8d4ca;
+      --spine-mid: rgba(24, 20, 14, 0.095); --spine-soft: rgba(24, 20, 14, 0.03); --spine-hi: rgba(255, 255, 255, 0.42);
+    }
+    #reader-root[data-preset="duku"][data-paper="stone"] {
+      --bg: #e2dacb; --paper: #f4efe4; --paper-edge: #e8dfd0; --card: #ebe3d3;
+      --ink: #2f2a24; --title: #1d1915; --muted: #7d7264;
+      --line: #dcd2c0; --accent: #8a6440; --active: #e2d8c6;
+      --dock-bg: rgba(244, 239, 228, 0.92); --dock-border: #cfc4b0;
+    }
+    #reader-root[data-preset="modern"][data-paper="stone"] {
+      --bg: #e6e8ea; --paper: #f9f9f8; --paper-edge: #eceeef; --card: #f0f1f2;
+      --ink: #242628; --title: #111315; --muted: #72767b;
+      --line: #e1e3e6; --accent: #2c587c; --active: #e5e8eb;
+      --dock-bg: rgba(249, 249, 248, 0.92); --dock-border: #d5d8dc;
+    }
+    #reader-root[data-preset="vertical"][data-paper="stone"] {
+      --bg: #dfd7c6; --paper: #f3ede0; --paper-edge: #e6decb; --card: #eae1cf;
+      --ink: #2b251f; --title: #191511; --muted: #7b7062;
+      --line: #d9ceb9; --accent: #9b3d30; --active: #e1d7c3;
+      --dock-bg: rgba(243, 237, 224, 0.92); --dock-border: #cec2ab;
+    }
+    #reader-root[data-paper="warm"] {
+      --bg: #dcd2c0; --paper: #f2eadb; --paper-edge: #e6dcc9; --card: #eae0ce;
+      --ink: #332e28; --title: #1f1b17; --muted: #857b6d;
+      --line: #dfd5c3; --accent: #7b5d3e; --active: #e3d8c5;
+      --dock-bg: rgba(242, 234, 219, 0.92); --dock-border: #cfc4b0;
+      --spine-mid: rgba(34, 24, 12, 0.11); --spine-soft: rgba(34, 24, 12, 0.035); --spine-hi: rgba(255, 252, 245, 0.36);
+    }
+    #reader-root[data-paper="green"] {
+      --bg: #cedbcf; --paper: #e4ede2; --paper-edge: #d7e3d5; --card: #dbe6d9;
+      --ink: #263128; --title: #162018; --muted: #6c7c6f;
+      --line: #cfe0cd; --accent: #3d6647; --active: #d3e1d1;
+      --dock-bg: rgba(228, 237, 226, 0.92); --dock-border: #bfd0bd;
+      --spine-mid: rgba(16, 30, 18, 0.095); --spine-soft: rgba(16, 30, 18, 0.03); --spine-hi: rgba(255, 255, 255, 0.34);
+    }
+    #reader-root[data-paper="night"] {
+      --bg: #121316; --paper: #1e1e21; --paper-edge: #18191c; --card: #26272b;
+      --ink: #b9bbc2; --title: #dfe1e7; --muted: #787a84;
+      --line: #2d2e34; --accent: #86a38c; --active: #2e3037;
+      --dock-bg: rgba(32, 33, 37, 0.94); --dock-border: #34363d;
+      --spine-mid: rgba(0, 0, 0, 0.52); --spine-soft: rgba(0, 0, 0, 0.2); --spine-hi: rgba(255, 255, 255, 0.035);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; text-rendering: optimizeLegibility; }
+    body.paged-lock { overflow: hidden; height: 100vh; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
+    .serif { font-family: "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "STZhongsong", "Songti SC", "SimSun", Georgia, serif; -webkit-font-smoothing: auto; }
+    .kaiti { font-family: "Kaiti SC", "STKaiti", "BiauKai", "Source Han Serif SC", "Songti SC", serif; -webkit-font-smoothing: auto; }
+    .poem-font { font-family: "Kaiti SC", "STKaiti", "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif; -webkit-font-smoothing: auto; }
+
+    /* Optional Top Proofing Studio Bar (--showcase Mode Only; Hidden by Default) */
+    .studio-bar {
+      position: sticky; top: 0; z-index: 62; width: 100%;
+      background: #201f1d; color: #ddd8ce; border-bottom: 1px solid #35332f;
+      padding: 8px 16px 7px; flex-shrink: 0;
+    }
+    .studio-bar.hidden { display: none; }
+    .studio-inner { max-width: 1040px; margin: 0 auto; }
+    .preset-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    button.preset-tab {
+      font-family: inherit; font-size: 12px; line-height: 1.35;
+      padding: 4px 10px; border-radius: 4px;
+      border: 1px solid #3b3934; background: #2a2825; color: #b7b1a6;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    button.preset-tab:hover { color: #f2eee6; border-color: #57534b; }
+    button.preset-tab.active {
+      background: #ebe4d6; color: #1b1916; border-color: #ebe4d6; font-weight: 600;
+    }
+    .studio-spec {
+      margin-top: 5px; font-size: 11.5px; color: #9f998e; line-height: 1.45;
+    }
+
+    #reader-root {
+      --fs: 16.5px;
+      --lh: 31px;
+      width: 100%; min-height: 100vh; background: var(--bg); color: var(--ink);
+      transition: background 0.24s ease, color 0.24s ease;
+      display: flex; flex-direction: column;
+    }
+    #reader-root.is-paged,
+    #reader-root.is-vertical {
+      height: 100vh; overflow: hidden;
+    }
+
+    /* Hairline Reading Progress Bar */
+    .prog-wrap { position: fixed; top: 0; left: 0; right: 0; z-index: 55; height: 2px; background: transparent; pointer-events: none; }
+    .studio-bar:not(.hidden) + .prog-wrap { position: relative; flex-shrink: 0; }
+    #progress-bar { height: 100%; width: 0; background: var(--accent); opacity: 0.68; transition: width 0.16s ease-out; }
+
+    /* Desk Canvas: Holds Open Book + Side Floating WeRead Dock (Zero Overlap!) */
+    .desk-wrap {
+      flex: 1; min-height: 0; width: 100%; max-width: 1120px; margin: 0 auto;
+      padding: 18px 18px 20px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    #reader-root:not(.is-paged):not(.is-vertical) .desk-wrap {
+      align-items: flex-start; padding: 28px 18px 56px;
+    }
+
+    /* ==========================================================================
+       OPEN-BOOK HARDCOVER SHEET & 5 PUBLICATION PRESET SHEETS
+       ========================================================================== */
+    .book-sheet {
+      flex: 1; min-width: 0; max-width: 980px; background: var(--paper);
+      border: 1px solid var(--line); border-radius: 6px; position: relative;
+      transition: background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    #reader-root:not(.is-paged):not(.is-vertical) .book-sheet {
+      max-width: 740px; padding: 34px 68px 76px;
+      box-shadow: 0 2px 6px rgba(18, 15, 10, 0.04), 0 20px 48px -20px rgba(18, 15, 10, 0.12);
+    }
+    #reader-root[data-preset="classic"]:not(.is-paged) .book-sheet {
+      max-width: 750px; border-radius: 3px;
+    }
+    #reader-root[data-preset="duku"]:not(.is-paged) .book-sheet {
+      max-width: 840px; padding: 34px 64px 80px; border-radius: 4px;
+    }
+    #reader-root[data-preset="modern"] .book-sheet {
+      border-radius: 0;
+    }
+    #reader-root[data-preset="modern"]:not(.is-paged) .book-sheet {
+      max-width: 720px; padding: 30px 58px 72px;
+    }
+    #reader-root.is-paged .book-sheet {
+      height: 100%; max-height: 820px; min-height: 460px;
+      padding: 18px 52px 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      /* Stacked multi-leaf physical book edge effect */
+      box-shadow:
+        -3px 0 0 -1px var(--paper-edge), -4px 0 0 -1px var(--line),
+        -6px 0 0 -2px var(--paper-edge), -7px 0 0 -2px var(--line),
+        3px 0 0 -1px var(--paper-edge), 4px 0 0 -1px var(--line),
+        6px 0 0 -2px var(--paper-edge), 7px 0 0 -2px var(--line),
+        0 22px 52px -18px rgba(15, 12, 8, 0.2);
+    }
+    #reader-root.is-paged[data-spread-cols="1"] .book-sheet {
+      max-width: 680px; padding: 20px 56px 18px;
+    }
+    #reader-root.is-vertical .book-sheet {
+      height: 100%; max-height: 820px; min-height: 460px; max-width: 980px;
+      padding: 20px 38px 16px; border-radius: 4px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 20px 48px -18px rgba(18, 15, 10, 0.16);
+    }
+
+    /* Central Book Spine Crease & Subtle 3D Page Curvature (2-Column Spread Only) */
+    .spine-overlay { display: none; }
+    #reader-root.is-paged[data-spread-cols="2"] .spine-overlay {
+      display: block; pointer-events: none;
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 64px;
+      transform: translateX(-50%); z-index: 16;
+      background: linear-gradient(90deg,
+        rgba(0,0,0,0) 0%,
+        var(--spine-soft) 32%,
+        var(--spine-mid) 49.5%,
+        var(--spine-hi) 51%,
+        var(--spine-soft) 68%,
+        rgba(0,0,0,0) 100%);
+    }
+    #reader-root.is-paged[data-spread-cols="2"] .spine-overlay::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+      background: var(--line); opacity: 0.85;
+    }
+
+    /* Outer Margin Tactile Page-Turn Paddles (Subtle Always-Visible Ear Buttons, Never Cover Text!) */
+    .margin-zone { display: none; }
+    #reader-root.is-paged .margin-zone {
+      display: flex; align-items: center; justify-content: center;
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 34px; height: 72px; border-radius: 17px; z-index: 24;
+      border: 1px solid transparent; background: transparent;
+      cursor: pointer; user-select: none; color: var(--muted);
+      font-size: 18px; opacity: 0.34;
+      transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    #reader-root.is-paged .margin-zone:hover {
+      opacity: 0.92; color: var(--title); background: var(--card); border-color: var(--line);
+    }
+    #reader-root.is-paged .margin-zone.disabled { pointer-events: none; opacity: 0 !important; }
+    .margin-prev { left: 7px; }
+    .margin-next { right: 7px; }
+
+    /* ==========================================================================
+       TRUE SYMMETRIC RUNNING HEADERS & VISIBLE FOOTER NAV BARS (书眉与地脚页码翻页栏)
+       ========================================================================== */
+    .book-head {
+      display: grid; grid-template-columns: 1fr 68px 1fr; align-items: center;
+      min-height: 24px; font-size: 12px; color: var(--muted);
+      letter-spacing: 0.06em; flex-shrink: 0; user-select: none; z-index: 18;
+    }
+    #reader-root:not(.is-paged) .book-head,
+    #reader-root.is-paged[data-spread-cols="1"] .book-head {
+      display: flex; justify-content: space-between;
+    }
+    .head-left {
+      text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      opacity: 0; transition: opacity 0.2s ease;
+    }
+    .head-left.visible { opacity: 0.72; }
+    .head-gutter { pointer-events: none; }
+    #reader-root:not(.is-paged) .head-gutter,
+    #reader-root.is-paged[data-spread-cols="1"] .head-gutter { display: none; }
+    .head-right {
+      text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      opacity: 0.68; font-size: 11.5px;
+    }
+
+    .book-foot, .vertical-foot {
+      display: none; align-items: center;
+      min-height: 34px; padding-top: 8px; border-top: 1px solid var(--line);
+      font-size: 12px; color: var(--muted);
+      letter-spacing: 0.04em; flex-shrink: 0; user-select: none; z-index: 22;
+    }
+    .book-foot { grid-template-columns: 1fr 68px 1fr; }
+    #reader-root.is-paged .book-foot { display: grid; }
+    #reader-root.is-paged[data-spread-cols="1"] .book-foot {
+      display: flex; justify-content: space-between; gap: 12px;
+    }
+    #reader-root.is-vertical .vertical-foot {
+      display: flex; justify-content: space-between; gap: 12px;
+    }
+    .foot-side {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
+    }
+    #reader-root.is-paged[data-spread-cols="1"] .foot-side-left { flex: 0 0 auto; }
+    #reader-root.is-paged[data-spread-cols="1"] .foot-side-right { flex: 1; justify-content: space-between; }
+    #reader-root.is-paged[data-spread-cols="1"] .folio-left { display: none; }
+    #reader-root.is-paged[data-spread-cols="1"] .folio-right { margin: 0 auto; }
+    .folio-gutter { pointer-events: none; }
+    #reader-root.is-paged[data-spread-cols="1"] .folio-gutter { display: none; }
+
+    .folio-left, .folio-right {
+      font-size: 12px; color: var(--muted); opacity: 0.86;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    button.foot-page-btn {
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      padding: 4px 12px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+    button.foot-page-btn:hover:not(:disabled) {
+      background: var(--active); color: var(--title); border-color: var(--muted);
+    }
+    button.foot-page-btn:disabled {
+      opacity: 0.32; cursor: default; background: transparent;
+    }
+
+    /* ==========================================================================
+       BASELINE-SNAPPED READING STAGE, GENTLE 3D SPINE FLIP & 5 PRESET GRIDS
+       ========================================================================== */
+    .stage-center {
+      flex: 1; min-height: 0; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #reader-root:not(.is-paged):not(.is-vertical) .stage-center { display: block; }
+
+    .reading-viewport {
+      width: 100%; max-width: 31em; margin: 0 auto; position: relative;
+      font-size: var(--fs);
+    }
+    #reader-root[data-preset="duku"]:not(.is-paged) .reading-viewport { max-width: 660px; }
+    #reader-root[data-preset="modern"]:not(.is-paged) .reading-viewport { max-width: 32em; }
+    @media (min-width: 740px) {
+      #reader-root[data-preset="duku"]:not(.is-paged) .edition-pane {
+        padding-left: 148px; position: relative;
+      }
+    }
+    #reader-root.is-paged .reading-viewport {
+      max-width: 100%; overflow: visible;
+    }
+    #reader-root.is-paged[data-spread-cols="1"] .reading-viewport {
+      max-width: 32em;
+    }
+    .flow-clip { width: 100%; height: 100%; }
+    #reader-root.is-paged .flow-clip { overflow: hidden; position: relative; }
+
+    #reader-root.is-paged .reading-flow {
+      width: var(--stage-w, 100%);
+      height: var(--stage-h, 100%);
+      column-width: var(--col-w, 380px);
+      column-gap: var(--col-gap, 68px);
+      column-fill: auto;
+      will-change: transform;
+    }
+
+    /* Preset 5: Taiwan Vertical Right-to-Left Literary Paperback (洪范古典直排) */
+    #reader-root.is-vertical .reading-viewport {
+      max-width: 100%; width: 100%; height: 100%;
+      margin: 6px 0;
+      overflow-x: auto; overflow-y: hidden;
+      writing-mode: vertical-rl; text-orientation: mixed;
+      scrollbar-width: thin;
+    }
+    #reader-root.is-vertical .flow-clip { width: auto; height: 100%; overflow: visible; }
+    #reader-root.is-vertical .reading-flow { height: 100%; padding: 8px 16px 8px 28px; }
+
+    /* Smooth 3D Physical Book-Leaf Turn Overlay */
+    .flip-stage {
+      position: absolute; inset: 0; pointer-events: none; z-index: 20;
+      perspective: 2600px; overflow: visible;
+    }
+    .flip-base-cover {
+      position: absolute; top: 0; bottom: 0; overflow: hidden;
+      background: var(--paper); z-index: 1;
+    }
+    .flip-under-shadow {
+      position: absolute; top: 0; bottom: 0; pointer-events: none; z-index: 2;
+      transition: opacity 0.54s cubic-bezier(0.30, 0.06, 0.18, 1);
+    }
+    .flip-spine-crease {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 64px;
+      transform: translateX(-50%); pointer-events: none; z-index: 3;
+      background: linear-gradient(90deg,
+        rgba(0,0,0,0) 0%,
+        var(--spine-soft) 32%,
+        var(--spine-mid) 49.5%,
+        var(--spine-hi) 51%,
+        var(--spine-soft) 68%,
+        rgba(0,0,0,0) 100%);
+    }
+    .flip-spine-crease::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+      background: var(--line); opacity: 0.85;
+    }
+    .flip-leaf {
+      position: absolute; top: 0; bottom: 0; z-index: 4;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.54s cubic-bezier(0.30, 0.06, 0.18, 1), opacity 0.46s ease;
+    }
+    .leaf-face {
+      position: absolute; inset: 0; overflow: hidden;
+      background: var(--paper);
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    }
+    .leaf-back {
+      transform: rotateY(180deg);
+    }
+    .leaf-edge-shadow {
+      position: absolute; inset: 0; pointer-events: none; z-index: 3;
+      transition: opacity 0.54s cubic-bezier(0.30, 0.06, 0.18, 1);
+    }
+    .reading-flow-clone {
+      width: var(--stage-w, 100%);
+      height: var(--stage-h, 100%);
+      column-width: var(--col-w, 380px);
+      column-gap: var(--col-gap, 68px);
+      column-fill: auto;
+    }
+
+    .edition-pane.hidden { display: none; }
+    .edition-pane.stacked-sep {
+      margin-top: calc(3 * var(--lh)); padding-top: var(--lh); border-top: 1px solid var(--line);
+    }
+    #reader-root.is-paged .edition-pane.stacked-sep {
+      break-before: column; margin-top: 0; padding-top: 0; border-top: none;
+    }
+    #reader-root.is-vertical .edition-pane.stacked-sep {
+      margin-top: 0; padding-top: 0; border-top: none;
+      margin-right: 3.2em; padding-right: 1.6em; border-right: 1px solid var(--line);
+    }
+
+    /* Title Page Sinkage — Snapped to Exact 7 * var(--lh) Rows in Paged Mode, Customized per Preset */
+    .title-page {
+      padding: 58px 0 44px; text-align: center; break-inside: avoid; break-after: avoid;
+    }
+    #reader-root.is-paged .title-page {
+      height: calc(7 * var(--lh)); padding: var(--lh) 0 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .genre-stamp, .vertical-seal { display: none; }
+    .edition-kicker {
+      font-size: 11px; color: var(--muted); letter-spacing: 0.16em;
+      padding-left: 0.16em; margin-bottom: 10px; line-height: 1.4;
+    }
+    h1.book-title {
+      color: var(--title); font-size: 1.68em; line-height: 1.35;
+      margin: 0; font-weight: 600; letter-spacing: 0.18em; padding-left: 0.18em;
+    }
+    h1.book-title.long-title { letter-spacing: 0.05em; padding-left: 0.05em; font-size: 1.48em; }
+    .book-subtitle {
+      font-size: 0.84em; line-height: 1.7; color: var(--muted);
+      margin: 10px auto 0; max-width: 24em;
+    }
+    .title-meta-whisper {
+      font-size: 11.5px; color: var(--muted); opacity: 0.68;
+      letter-spacing: 0.14em; padding-left: 0.14em; margin-top: 14px; line-height: 1;
+    }
+    .title-rule {
+      width: 24px; height: 1px; background: var(--accent);
+      opacity: 0.45; margin: 14px auto 0;
+    }
+
+    /* Duku Title Page: Flush-left modernist sinkage + heavy short top rule */
+    #reader-root[data-preset="duku"]:not(.is-paged) .title-page {
+      text-align: left; padding: 44px 0 38px;
+    }
+    #reader-root[data-preset="duku"]:not(.is-paged) .title-page::before {
+      content: ""; display: block; width: 34px; height: 2.5px;
+      background: var(--title); margin-bottom: 18px; opacity: 0.82;
+    }
+    #reader-root[data-preset="duku"]:not(.is-paged) h1.book-title {
+      padding-left: 0; letter-spacing: 0.1em; font-size: 1.8em;
+    }
+    #reader-root[data-preset="duku"]:not(.is-paged) .book-subtitle { margin-left: 0; }
+    #reader-root[data-preset="duku"]:not(.is-paged) .title-meta-whisper { padding-left: 0; }
+    #reader-root[data-preset="duku"]:not(.is-paged) .title-rule { display: none; }
+
+    /* Modern Magazine Title Page: Sans masthead + full bottom border */
+    #reader-root[data-preset="modern"]:not(.is-paged) .title-page {
+      text-align: left; padding: 30px 0 24px; margin-bottom: 26px;
+      border-bottom: 1.5px solid var(--title);
+    }
+    #reader-root[data-preset="modern"]:not(.is-paged) .genre-stamp {
+      display: block; font-size: 11px; letter-spacing: 0.18em;
+      color: var(--accent); font-weight: 600; margin-bottom: 10px;
+    }
+    #reader-root[data-preset="modern"] h1.book-title {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      padding-left: 0; letter-spacing: 0.01em; font-size: 1.84em; font-weight: 600;
+    }
+    #reader-root[data-preset="modern"]:not(.is-paged) .book-subtitle { margin-left: 0; }
+    #reader-root[data-preset="modern"]:not(.is-paged) .title-meta-whisper { padding-left: 0; }
+    #reader-root[data-preset="modern"]:not(.is-paged) .title-rule { display: none; }
+
+    /* Taiwan Vertical Title Page: Right-side vertical sinkage + Cinnabar Red Seal */
+    #reader-root.is-vertical .title-page {
+      display: block; height: auto; text-align: left; padding: 24px 18px 0 44px;
+    }
+    #reader-root.is-vertical h1.book-title {
+      display: block; padding-left: 0; letter-spacing: 0.22em; font-size: 1.72em;
+    }
+    #reader-root.is-vertical .vertical-seal {
+      display: inline-block; margin-right: 12px; margin-top: 8px;
+      border: 1px solid var(--accent); color: var(--accent);
+      font-size: 11px; letter-spacing: 0.18em; padding: 6px 3px 4px;
+      border-radius: 1px; line-height: 1.25; opacity: 0.88;
+    }
+    #reader-root.is-vertical .title-meta-whisper {
+      margin-top: 0; margin-right: 12px; padding-left: 0;
+    }
+    #reader-root.is-vertical .title-rule { display: none; }
+
+    /* W3C clreq Book Prose + Exact Integer Baseline Registration + Per-Preset Rhythms */
+    .book-prose p {
+      margin: 0;
+      text-indent: 2em;
+      font-size: var(--fs);
+      line-height: var(--lh);
+      letter-spacing: 0.014em;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      line-break: strict;
+      word-break: normal;
+      overflow-wrap: break-word;
+      text-spacing-trim: trim-start;
+      text-autospace: normal;
+      widows: 2;
+      orphans: 2;
+    }
+    #reader-root[data-spacing="airy"] .book-prose p {
+      margin-bottom: 0.28em;
+    }
+    #reader-root:not(.is-paged):not(.is-vertical) .book-prose p {
+      hanging-punctuation: first allow-end;
+    }
+    /* Classic《收获》Single-Column Literary Rhythm */
+    #reader-root[data-preset="classic"]:not(.is-paged) .book-prose p {
+      line-height: 1.84;
+      margin-bottom: 0.26em;
+    }
+    /* Duku《读库》Airy 1.98 Line-Height + Flush Act-Start + 2-Line Drop Cap */
+    #reader-root[data-preset="duku"]:not(.is-paged) .book-prose p {
+      line-height: 1.98;
+      letter-spacing: 0.025em;
+      margin-bottom: 0.38em;
+    }
+    #reader-root[data-preset="duku"]:not(.is-paged) .book-prose p.act-start {
+      text-indent: 0;
+    }
+    #reader-root[data-preset="duku"]:not(.is-paged) .book-prose p.act-start::first-letter {
+      float: left; font-size: 2.38em; line-height: 0.88;
+      padding: 0.07em 0.14em 0.02em 0; color: var(--title); font-weight: 600;
+    }
+    /* Modern《单读》Flush-Left Zero-Indent + Clustered Dialogue */
+    #reader-root[data-preset="modern"] .book-prose p {
+      text-indent: 0;
+    }
+    #reader-root[data-preset="modern"]:not(.is-paged) .book-prose p {
+      line-height: 1.78;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.84em;
+    }
+    #reader-root[data-preset="modern"]:not(.is-paged) .book-prose p.short-dialogue {
+      margin-bottom: 0.36em;
+    }
+    /* Taiwan Vertical《洪范》Right-to-Left Columns */
+    #reader-root.is-vertical .book-prose p {
+      margin: 0 0 0 0.42em;
+      text-indent: 2em;
+      line-height: 1.94;
+      letter-spacing: 0.03em;
+    }
+
+    /* Scene Breaks & Preset Marginalia — Snapped to Exact 2 * var(--lh) Rows in Paged Mode! */
+    .act-marker { position: relative; break-after: avoid; }
+    .margin-tag, .mod-act { display: none; }
+    .act-marker.act-first { height: 0; overflow: hidden; margin: 0; padding: 0; }
+    .act-marker:not(.act-first) {
+      height: calc(2 * var(--lh)); margin: 0;
+      display: flex; align-items: center; justify-content: center;
+      break-inside: avoid; break-after: avoid;
+    }
+    .scene-break {
+      text-align: center; color: var(--muted); font-size: 0.86em;
+      letter-spacing: 0.65em; padding-left: 0.65em;
+      line-height: 1; opacity: 0.72; user-select: none;
+    }
+    /* Duku Left Marginalia & 2-Line Air Transition */
+    #reader-root[data-preset="duku"]:not(.is-paged) .act-marker.act-first {
+      height: auto; overflow: visible;
+    }
+    #reader-root[data-preset="duku"]:not(.is-paged) .act-marker:not(.act-first) {
+      display: block; height: 2.1em;
+    }
+    #reader-root[data-preset="duku"]:not(.is-paged) .scene-break { display: none; }
+    #reader-root[data-preset="duku"]:not(.is-paged) .margin-tag {
+      display: block; font-size: 11.5px; line-height: 1.55;
+      color: var(--muted); letter-spacing: 0.04em;
+    }
+    @media (min-width: 740px) {
+      #reader-root[data-preset="duku"]:not(.is-paged) .margin-tag {
+        position: absolute; left: -148px; bottom: -1.65em; width: 120px;
+        text-align: right; border-top: 1px solid var(--line); padding-top: 6px;
+      }
+      #reader-root[data-preset="duku"]:not(.is-paged) .act-first .margin-tag {
+        bottom: -1.75em;
+      }
+    }
+    @media (max-width: 739px) {
+      #reader-root[data-preset="duku"]:not(.is-paged) .margin-tag {
+        margin: 1.2em 0 0.5em; padding-top: 6px; border-top: 1px solid var(--line);
+        display: inline-block;
+      }
+    }
+    #reader-root[data-preset="duku"] .margin-tag small {
+      display: block; font-size: 10.5px; opacity: 0.75; margin-top: 2px;
+    }
+    /* Modern Magazine Geometric 01 / 02 / 03 / 04 Section Headers */
+    #reader-root[data-preset="modern"]:not(.is-paged) .act-marker.act-first {
+      height: auto; overflow: visible;
+    }
+    #reader-root[data-preset="modern"]:not(.is-paged) .act-marker:not(.act-first) {
+      display: block; height: auto;
+    }
+    #reader-root[data-preset="modern"]:not(.is-paged) .scene-break { display: none; }
+    #reader-root[data-preset="modern"]:not(.is-paged) .mod-act {
+      display: flex; align-items: center; gap: 10px;
+      margin: 2.1em 0 1em; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.14em; color: var(--accent);
+    }
+    #reader-root[data-preset="modern"]:not(.is-paged) .act-first .mod-act { margin-top: 0; }
+    #reader-root[data-preset="modern"]:not(.is-paged) .mod-act::after {
+      content: ""; width: 24px; height: 1px; background: var(--line);
+    }
+    /* Taiwan Vertical Scene Break */
+    #reader-root.is-vertical .act-marker:not(.act-first) {
+      height: auto; width: calc(2 * var(--lh));
+    }
+    #reader-root.is-vertical .scene-break {
+      padding-left: 0; padding-top: 0.65em; letter-spacing: 0.65em;
+    }
+
+    blockquote.poem {
+      margin: var(--lh) 0; padding: calc(0.5 * var(--lh)) 1.1em; background: var(--card);
+      border-left: 2px solid var(--line); border-radius: 2px;
+      text-indent: 0; text-align: center; letter-spacing: 0.08em;
+      line-height: var(--lh); font-size: 0.95em; break-inside: avoid;
+    }
+
+    /* Full-Length Lyric / Rap / Verse Anthology Stanzas (Baseline-Registered Flush Left) */
+    .verse-head {
+      height: calc(2 * var(--lh)); margin: 0;
+      display: flex; align-items: center;
+      font-size: 0.82em; font-weight: 600; color: var(--accent);
+      letter-spacing: 0.12em; user-select: none;
+      break-inside: avoid; break-after: avoid;
+    }
+    #reader-root.is-vertical .verse-head {
+      height: auto; width: calc(2 * var(--lh));
+      justify-content: flex-start; letter-spacing: 0.16em;
+    }
+    .verse-stanza {
+      margin: 0 0 var(--lh) 0; padding: 0;
+      break-inside: avoid;
+    }
+    #reader-root.is-vertical .verse-stanza {
+      margin: 0 0 0 1.35em;
+    }
+    .book-prose .verse-stanza p.verse-line {
+      margin: 0 !important;
+      text-indent: 0 !important;
+      text-align: left !important;
+      font-size: var(--fs);
+      line-height: var(--lh);
+      letter-spacing: 0.018em;
+    }
+    #reader-root:not(.is-paged):not(.is-vertical) .book-prose .verse-stanza p.verse-line {
+      line-height: 1.9;
+    }
+
+    /* Ending Silence Ornament + Dedicated Back-Matter Colophon Leaf (封底独立版记页) */
+    .end-ornament {
+      height: calc(2 * var(--lh));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 11px; opacity: 0.45;
+      letter-spacing: 0.3em; padding-left: 0.3em; user-select: none;
+      break-before: avoid;
+    }
+    #reader-root.is-vertical .end-ornament {
+      height: auto; width: calc(2 * var(--lh)); padding-left: 0; padding-top: 0.3em;
+    }
+    .colophon-leaf {
+      margin-top: var(--lh); padding-top: 20px; border-top: 1px solid var(--line);
+      font-size: 12.5px; color: var(--muted); line-height: 1.8;
+    }
+    #reader-root.is-paged .colophon-leaf {
+      break-before: column;
+      margin-top: 0; padding-top: var(--lh); border-top: none;
+    }
+    #reader-root.is-vertical .colophon-leaf {
+      margin-top: 0; padding-top: 0; border-top: none;
+      margin-right: 1.6em; padding-right: 18px; border-right: 1px solid var(--line);
+    }
+    .colophon-head {
+      font-size: 14px; color: var(--title); font-weight: 600;
+      letter-spacing: 0.22em; margin: 0 0 14px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    #reader-root.is-vertical .colophon-head {
+      border-bottom: none; border-left: 1px solid var(--line);
+      padding-bottom: 0; padding-left: 10px; margin: 0 0 0 14px;
+    }
+    .colophon-stat { font-size: 12px; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
+    .colophon-ed-note { margin: 0 0 12px; color: var(--muted); line-height: 1.78; text-align: justify; }
+    .colophon-list { margin: 10px 0 0; padding-left: 16px; }
+    #reader-root.is-vertical .colophon-list { padding-left: 0; padding-top: 16px; }
+    .colophon-list li + li { margin-top: 6px; }
+    #reader-root.is-vertical .colophon-list li + li { margin-top: 0; margin-left: 6px; }
+
+    /* ==========================================================================
+       WEREAD FLOATING SIDE DOCK & POPOVER DRAWERS (微信读书右侧悬浮工具坞)
+       ========================================================================== */
+    .weread-dock {
+      width: 46px; flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      position: relative; z-index: 45; user-select: none;
+    }
+    #reader-root:not(.is-paged):not(.is-vertical) .weread-dock {
+      position: sticky; top: 36px;
+    }
+    .dock-group {
+      width: 46px; background: var(--dock-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--dock-border); border-radius: 23px;
+      padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      box-shadow: 0 6px 20px -6px rgba(15, 12, 8, 0.12);
+    }
+    button.dock-btn {
+      width: 36px; height: 36px; border-radius: 18px; border: none;
+      background: transparent; color: var(--muted); cursor: pointer;
+      font-family: inherit; font-size: 11.5px; font-weight: 500; line-height: 1.15;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0; transition: background 0.15s ease, color 0.15s ease;
+    }
+    button.dock-btn:hover:not(:disabled) { background: var(--card); color: var(--title); }
+    button.dock-btn.active, button.dock-btn.open {
+      background: var(--active); color: var(--title); font-weight: 600;
+    }
+    button.dock-btn:disabled { opacity: 0.28; cursor: default; }
+    .dock-arrow { font-size: 16px; line-height: 1; }
+
+    /* Popover Panels Anchored Beside the Dock */
+    .dock-item-wrap { position: relative; display: flex; justify-content: center; width: 100%; }
+    .popover {
+      position: absolute; right: calc(100% + 14px); top: -6px; z-index: 60;
+      background: var(--paper); border: 1px solid var(--dock-border); border-radius: 10px;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.18); padding: 14px 16px;
+      min-width: 264px; color: var(--ink);
+    }
+    .popover.hidden { display: none; }
+    .pop-title {
+      font-size: 12px; font-weight: 600; color: var(--title);
+      letter-spacing: 0.06em; margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* TOC Drawer (目录 + 动态页码) */
+    .toc-popover { min-width: 268px; }
+    .toc-list { display: flex; flex-direction: column; gap: 3px; max-height: 320px; overflow-y: auto; }
+    button.toc-row {
+      width: 100%; text-align: left; font-family: inherit; font-size: 12.5px;
+      padding: 8px 10px; border-radius: 6px; border: none; background: transparent;
+      color: var(--ink); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      transition: background 0.14s ease;
+    }
+    button.toc-row:hover { background: var(--card); }
+    button.toc-row.current { background: var(--active); color: var(--title); font-weight: 600; }
+    .toc-pg { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Progress Scrubber Popover (进度滑块) */
+    .prog-popover { min-width: 272px; top: auto; bottom: -6px; }
+    .scrub-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 8px; }
+    input.scrub-range { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .scrub-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); }
+    button.text-link-btn {
+      font-family: inherit; font-size: 11.5px; border: none; background: transparent;
+      color: var(--accent); cursor: pointer; padding: 2px 4px;
+    }
+    button.text-link-btn:disabled { opacity: 0.35; cursor: default; }
+
+    /* Aa Typography, 5-Preset Switcher & Paper Panel */
+    .aa-popover { min-width: 308px; }
+    .aa-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; }
+    .aa-row + .aa-row { border-top: 1px solid var(--line); }
+    .aa-lbl { font-size: 12px; color: var(--muted); white-space: nowrap; align-self: flex-start; padding-top: 4px; }
+    .btn-group { display: inline-flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    button.pill {
+      font-family: inherit; font-size: 11.5px; padding: 4px 9px; border-radius: 5px;
+      border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    button.pill:hover { color: var(--title); }
+    button.pill.active { background: var(--active); color: var(--title); border-color: var(--muted); font-weight: 600; }
+
+    /* WeRead 4 Color Swatches */
+    .swatch-group { display: inline-flex; gap: 8px; align-items: center; }
+    button.swatch {
+      width: 26px; height: 26px; border-radius: 13px; cursor: pointer;
+      border: 1.5px solid rgba(0, 0, 0, 0.14); padding: 0; position: relative;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    button.swatch:hover { transform: scale(1.06); }
+    button.swatch.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--accent);
+    }
+    .sw-stone { background: #f7f6f2; }
+    .sw-warm { background: #f2eadb; }
+    .sw-green { background: #e4ede2; }
+    .sw-night { background: #1e1e21; border-color: rgba(255,255,255,0.22); }
+
+    /* Edition Switcher Popover */
+    .ed-popover { min-width: 286px; padding: 10px; }
+    .ed-item {
+      width: 100%; text-align: left; font-family: inherit; background: transparent;
+      border: 1px solid transparent; border-radius: 6px; padding: 8px 10px;
+      cursor: pointer; display: block; color: var(--ink);
+    }
+    .ed-item + .ed-item { margin-top: 3px; }
+    .ed-item:hover { background: var(--card); }
+    .ed-item.active { background: var(--active); border-color: var(--line); }
+    .ed-item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--title); }
+    .ed-item-cnt { font-size: 11px; color: var(--muted); font-weight: 400; }
+    .ed-item-tag { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+    /* Responsive Narrow Window / Mobile Layout (< 740px: Dock Moves Cleanly to Bottom Bar) */
+    @media (max-width: 740px) {
+      .margin-zone { display: none !important; }
+      .desk-wrap {
+        flex-direction: column; padding: 0; gap: 0;
+      }
+      #reader-root:not(.is-paged):not(.is-vertical) .desk-wrap { padding: 0 0 56px; }
+      .book-sheet,
+      #reader-root:not(.is-paged):not(.is-vertical) .book-sheet,
+      #reader-root[data-preset="classic"]:not(.is-paged) .book-sheet,
+      #reader-root[data-preset="duku"]:not(.is-paged) .book-sheet,
+      #reader-root[data-preset="modern"]:not(.is-paged) .book-sheet,
+      #reader-root.is-paged .book-sheet,
+      #reader-root.is-paged[data-spread-cols="1"] .book-sheet,
+      #reader-root.is-vertical .book-sheet {
+        width: 100%; max-width: 100%; max-height: none; border-radius: 0;
+        border-left: none; border-right: none; border-top: none; box-shadow: none;
+        padding: 14px 22px 12px;
+      }
+      #reader-root:not(.is-paged):not(.is-vertical) .book-sheet { padding: 20px 22px 44px; }
+      .weread-dock {
+        width: 100%; flex-direction: row; justify-content: center;
+        padding: 6px 10px 8px; background: var(--dock-bg);
+        border-top: 1px solid var(--line);
+      }
+      #reader-root:not(.is-paged):not(.is-vertical) .weread-dock {
+        position: fixed; bottom: 0; top: auto; left: 0; right: 0;
+      }
+      .dock-group {
+        width: auto; flex-direction: row; border-radius: 20px; padding: 3px 6px; box-shadow: none;
+      }
+      .dock-item-wrap { width: auto; }
+      .popover, .prog-popover {
+        right: auto; left: 50%; transform: translateX(-50%);
+        top: auto; bottom: calc(100% + 12px); min-width: 286px;
+      }
+    }
+  </style>
+</head>
+<body class="paged-lock">
+  <div id="reader-root" class="is-paged" data-paper="stone" data-preset="weread" data-mode="paged" data-spread-cols="2" data-spacing="grid">
+    <nav class="studio-bar sans hidden" id="studio-bar" aria-label="出版物五套版式打样切换台">
+      <div class="studio-inner">
+        <div class="preset-tabs" role="tablist">
+          <button type="button" class="preset-tab" data-preset-opt="weread" onclick="setPreset('weread')">★ 微信读书·双页对开（默认）</button>
+          <button type="button" class="preset-tab" data-preset-opt="classic" onclick="setPreset('classic')">① 《收获》经典单栏</button>
+          <button type="button" class="preset-tab" data-preset-opt="duku" onclick="setPreset('duku')">② 《读库》宽边眉注</button>
+          <button type="button" class="preset-tab" data-preset-opt="modern" onclick="setPreset('modern')">③ 《单读》都会杂志</button>
+          <button type="button" class="preset-tab" data-preset-opt="vertical" onclick="setPreset('vertical')">④ 台版洪范·古典直排</button>
+        </div>
+        <div class="studio-spec" id="preset-spec-text"></div>
+      </div>
+    </nav>
+    <div class="prog-wrap"><div id="progress-bar"></div></div>
+
+    <div class="desk-wrap">
+      <main class="book-sheet" id="book-sheet">
+        <div class="spine-overlay" aria-hidden="true"></div>
+        <div class="margin-zone margin-prev sans" id="margin-prev" onclick="turnPage(-1)" title="上一页 (←)">‹</div>
+        <div class="margin-zone margin-next sans" id="margin-next" onclick="turnPage(1)" title="下一页 (→)">›</div>
+
+        <header class="book-head sans" id="book-head">
+          <div class="head-left serif" id="head-left-title">默认地址</div>
+          <div class="head-gutter" aria-hidden="true"></div>
+          <div class="head-right sans" id="head-right-scene"></div>
+        </header>
+
+        <div class="stage-center" id="stage-center">
+          <div class="reading-viewport" id="reading-viewport">
+            <div class="flow-clip" id="flow-clip">
+              <div class="reading-flow serif" id="reading-flow">
+            <section class="edition-pane" id="pane-main" data-edition="main" data-is-draft="0">
+              <header class="title-page">
+                <div class="genre-stamp sans" aria-hidden="true">LITBAR · 现代文学特辑</div>
+                <h1 class="book-title serif">默认地址</h1>
+                <div class="vertical-seal serif" aria-hidden="true">文学精排</div>
+                <div class="title-rule" aria-hidden="true"></div>
+                <div class="title-meta-whisper sans">3,343 字 · 约 8 分钟</div>
+              </header>
+              <article class="book-prose">
+            <div class="act-marker act-first" data-act="1" data-act-head="第一幕" data-toc-label="第一幕"><div class="margin-tag sans" aria-hidden="true">第一幕</div><div class="mod-act sans" aria-hidden="true">01 · 第一幕</div></div>
+            <p class="act-start">中午十二点二十，茶水间的微波炉响了一声。陈宁没去热饭，坐在工位上盯着置顶的对话框。输入框里的字删改了两次，最后停在一行字上：“我们先分开一段时间吧，大家都冷静一下。”</p>
+            <p>拇指按下去，消息滑进屏幕右侧。她立刻锁了屏，把手机面朝下扣在鼠标垫边。今天蒋诚请了假，这会儿应该还在那间屋子里。</p>
+            <p>她抬手揉了揉太阳穴，左手腕滑下一截K金手链，搭扣硌在腕骨上。那是上个月蒋诚挑了两个晚上买的。收到那天她嫌链条细，说勾一下毛衣就得断，第二天早上出门前，还是对着镜子扣好戴来了公司。</p>
+            <p class="short-dialogue">昨晚七点整，也是这只戴着手链的手，在出租车后座给蒋诚发去消息：“临时要加班。”</p>
+            <p>昨天蒋诚生日，订好了两人第一次约会去的老火锅店。下午六点半，陈宁刚关了电脑准备下楼，何嘉打来电话，嗓音沙哑，说刚跟那边分了手，一个人在以前常去的湘菜馆喝酒。</p>
+            <p>陈宁站在写字楼旋转门边看了眼表。湘菜馆隔着三站地，打车过去坐半小时劝几句，八点半赶去火锅店完全来得及。蒋诚脾气好，晚一会儿顶多念叨两句。</p>
+            <p class="short-dialogue">消息发出去不到五秒，蒋诚回了过来：“没事，我等你。”</p>
+            <p>车停在路边，她推门进了湘菜馆。何嘉坐在靠窗的小桌边，面前摆着两副碗筷。见她坐下，这个以前在一起时极少低头的男人，眼眶一下子红了。</p>
+            <p>菜端上来，何嘉没怎么动筷，一杯接一杯倒茶，翻出刚毕业时的旧事讲。陈宁忘了看表，左手支在桌沿托着脸听他说，腕上那圈细手链垂下来，在射灯下晃着光。</p>
+            <p>中途何嘉拿手机对着桌面拍了一张照，她以为只是拍菜，连手都没挪。</p>
+            <p>桌角手机震起来时，墙上的挂钟已经指着十点半了。</p>
+            <p>屏幕上跳出“蒋诚”两个字。陈宁心口一缩，看了眼对面的何嘉，划过红键挂断了。不到二十秒，第二通又追过来。她手心冒汗，再次按掉，起身往过道偏了两步。</p>
+            <p class="short-dialogue">第三通紧跟着响起，她深吸一口气接通，没等那边出声就先开口：“你先别生气，回去跟你解释。”</p>
+            <p class="short-dialogue">听筒里安静得反常，听不见半点火锅店的喧闹。蒋诚问：“你在哪儿？”</p>
+            <p class="short-dialogue">“在吃饭。”她喉咙发干。</p>
+            <p class="short-dialogue">“我看见了。”蒋诚说。</p>
+            <p>陈宁下意识望向临街的玻璃窗，外面只有空荡荡的行道树。电话两边同时没了声音。偏偏这时何嘉端着水杯走过来，凑近半步压低声音问她：“要不我跟他说？”</p>
+            <p>听筒里“咔”的一声断了线，急促的忙音扎在耳膜上。陈宁站在穿堂风里，后背一点点凉透。在她逼问下，何嘉才讪讪地解锁手机递过来——照片里是一桌菜、两副碗筷和她托着脸的手腕，配着一句“兜兜转转，还是你”，底下已经有了两个共同熟人的点赞。</p>
+            <p>她没让何嘉送，跑到路口拦车往回赶。快到小区时，街角蛋糕店的卷帘门已经拉下一半。她弯腰钻进去，冷柜空了大半，只剩角落里最后一块抹茶慕斯，并非蒋诚爱吃的口味。她还是让人装了盒，拎在手里跑上楼。</p>
+            <p>十一点出头推开家门，客厅只亮着一盏落地灯。她换了鞋，把巴掌大的小方盒搁在茶几边，低声说：“店快关门了，只剩这个口味。”</p>
+            <p class="short-dialogue">蒋诚坐在沙发中间没动，抬头问她：“你是不是准备跟他复合？”</p>
+            <p>“没有。”她手指还勾着蛋糕盒的塑料绳，视线往旁边避了避，“他最近刚分手，状态很差，想找人聊聊。”</p>
+            <p class="short-dialogue">“今天我过生日。”蒋诚看着她。</p>
+            <p class="short-dialogue">“我知道，我这不是回来了吗？”</p>
+            <p>争吵从这一句开始失控。对上蒋诚发红的眼眶，她被逼急了，脱口说自己也不知道到底想要什么。起初她咬定只见过这一回，话赶话兜不住了，才改口说吃过两次饭。</p>
+            <p>挂钟滑过凌晨四点，茶几边充电的手机“叮”地亮了一下。锁屏横幅直挺挺弹在两人眼皮底下——何嘉发来微信：“上次落我这儿的睡衣，给你洗好了。”</p>
+            <p>屋里瞬间没了声音。陈宁僵在原地，连伸手翻扣手机的力气都没有。那是半个月前她借口去女同事家过周末带出去的睡衣。她抬起眼，目光正好撞在蒋诚胸前的深灰格纹绒布上。</p>
+            <p>去年冬天她说家里冷，蒋诚买了两套加厚法兰绒睡衣，一套浅粉格纹她的，一套深灰格纹他的。此刻男款那套还穿在蒋诚身上，袖口洗得微微起球。</p>
+            <p class="short-dialogue">过了很久，蒋诚哑着嗓子问：“上次是什么时候？”</p>
+            <p class="short-dialogue">陈宁膝盖一软，坐倒在沙发边，眼泪大颗大颗砸在手背上：“你别再问了。”</p>
+            <p>头顶没再落下质问，只响起两声抽纸的轻响。一只手伸到她视线底下，捏着两张纸巾，在半空顿了一秒，终究没收回去。陈宁接过来攥在掌心，直到天亮也没敢抬头。</p>
+            <div class="act-marker" data-act="2" data-act-head="第二幕" data-toc-label="第二幕"><div class="scene-break" role="separator" aria-label="场景转换">· · ·</div><div class="margin-tag sans" aria-hidden="true">第二幕</div><div class="mod-act sans" aria-hidden="true">02 · 第二幕</div></div>
+            <p class="act-start">下午五点半，工位上的显示器暗了下去。中午发过去的那条消息，蒋诚只回了一个“好”字。陈宁提前半小时打卡下了楼。</p>
+            <p>推开家门时屋里没人。她走进卧室，拖出两只行李箱摊在地上，拉开左边衣柜。两年零十八天的四季衣物挂得满满当当，以前蒋诚嫌她衣服占地方，两人为这事吵过好几回。</p>
+            <p>她一摞摞把大衣、毛衣从衣架上撸下来，胡乱折两下往箱子里按，空塑料衣架撞得叮当作响。她没翻洗漱台，也没找随手丢在客厅的零碎，只跪在箱盖上用力拽着卡住的拉链。</p>
+            <p>拉链拉到顶时，防盗门开了。蒋诚从外面回来，站在门口看着空了一半的衣柜和立在地板上的两只箱子，脚步顿了两秒，什么也没问。</p>
+            <p>陈宁攥着拉杆往外走。玄关墙根下摞着两箱橘子，上面那箱拆了一半，露出带绿蒂的橘皮。那是前几天蒋诚妈妈从老家寄来的，老太太记得她喜欢吃酸的，特意嘱咐给陈宁留一箱。</p>
+            <p class="short-dialogue">“橘子还要不要？”蒋诚站在鞋柜旁问。</p>
+            <p>纸箱里透出淡淡的果皮酸香，陈宁移开视线，摇了摇头。</p>
+            <p class="short-dialogue">“那行，放久了也容易坏。”蒋诚说，弯腰一手提起一只箱子，转身先下了楼。</p>
+            <p>路边停着叫好的白色网约车，双闪灯在夜色里一明一灭。后备厢重重合上，司机转头看了看窗外站着的两人，随口问蒋诚：“兄弟，一起走吗？”</p>
+            <p class="short-dialogue">“不了。”蒋诚往路牙上退了半步。</p>
+            <p>陈宁拉开门坐进后座。车门刚合上，她忽然伸手按住升降键，车窗降下一半，晚风猛地灌进车厢。她看着路灯底下的蒋诚，嘴唇动了动，只交代出一句：“冰箱里那盒牛肉快过期了，你记得吃。”</p>
+            <p>蒋诚点了点头，站在原地没动，像她只是出门去上几天班。车窗重新升起，车子滑入车道，后视镜里的人影很快缩成了街角的一点暗影。</p>
+            <div class="act-marker" data-act="3" data-act-head="第三幕" data-toc-label="第三幕"><div class="scene-break" role="separator" aria-label="场景转换">· · ·</div><div class="margin-tag sans" aria-hidden="true">第三幕</div><div class="mod-act sans" aria-hidden="true">03 · 第三幕</div></div>
+            <p class="act-start">陈宁搬进了公司后街一间月付公寓开间，是下午在工位上用手机订好的。进屋第一晚，箱子没拆，她先坐在床沿解下左手腕那根戴了一个多月的细手链，收进床头柜深处。少了那点细微的坠感，冷空气贴上腕骨，空落落的。</p>
+            <p>搬出来第三天傍晚，何嘉约她过去吃晚饭，顺便拿回那套睡衣。</p>
+            <p>没有了时间的催促和瞒着人的紧绷，坐到何嘉家的小餐桌前时，话反倒接不上了。何嘉已经缓过劲来，不再提失恋，夹菜时低头回着工作消息，抱怨年底考核太严。那条“兜兜转转，还是你”的朋友圈早就不见了。</p>
+            <p>桌角留着一道油印，水煮肉片里花椒太多，呛得人喉咙发紧。两年前分开时那些憋闷的细枝末节，在顶灯下原封不动地浮了出来。一顿饭吃了不到四十分钟，两人都陷入了看手机的冷场。</p>
+            <p>陈宁放下筷子说新住处还得回去收拾，何嘉也没多留，转身从阳台柜子里拎出一只敞口纸袋递给她：“洗干净烘干了。”</p>
+            <p>袋子里折着那套浅粉格纹冬睡衣。陈宁接过来，指尖触到法兰绒包边，一股陌生的甜腻洗衣液味扑进鼻端。</p>
+            <p>走出单元门，夜风吹得脖子发凉。她右手拇指习惯性地往左手腕上一摸，只摸到光秃秃的一截骨头。</p>
+            <div class="act-marker" data-act="4" data-act-head="第四幕" data-toc-label="第四幕"><div class="scene-break" role="separator" aria-label="场景转换">· · ·</div><div class="margin-tag sans" aria-hidden="true">第四幕</div><div class="mod-act sans" aria-hidden="true">04 · 第四幕</div></div>
+            <p class="act-start">分开第四天晚上，开间的空调出了故障，吹出的风带着凉意。陈宁下班回来懒得出门，靠在床头从外卖软件的历史订单里找到常吃的那家肥牛米线，点了“再来一单”，顺手勾上“多加香菜”，付完款把手机丢在被子上。</p>
+            <p>洗脸拢头发时，手头那根细皮筋忽然崩断了。她往大衣兜里摸了一圈，没找着平时随手塞的黑色头绳——多半全落在那边客厅的沙发缝里了。水花溅湿了额角，她站在陌生窄小的镜子前，湿着手把碎发别到耳后。</p>
+            <p>等了四十多分钟，没等来骑手敲门，床上的手机先震了一下。点开微信，竟是蒋诚发来的一张照片。</p>
+            <p>熟悉的大理石纹玄关鞋柜上，搁着一只还没拆开的外卖袋，袋口钉着长条机打小票，印着她刚点的那家米线店名。照片底下没有附一句话。</p>
+            <p>陈宁愣了两秒，切回外卖软件一看，顶部的默认收货地址还挂着住了两年零十八天的那个门牌号，配送一栏也沿用着“放门口敲门、免电话”的旧设置。</p>
+            <p class="short-dialogue">她切回聊天框，敲下一行字发过去：“地址忘改了，你吃吧。”</p>
+            <p>屋里越来越冷。她放下手机，在床尾还没拆完的行李箱盖上扯过那件浅粉格纹睡衣上衣，套在身上。陌生的甜腻洗衣液味裹着凉气贴上后颈，宽大的绒布袖口滑过空荡荡的左手腕。</p>
+            <p>她拢着绒布衣领坐在床沿，手指忽然停住了。</p>
+            <p>蒋诚不吃香菜。以前每次在火锅店调油碟、在家拆外卖，碗里但凡有一点香菜，他都要挑得干干净净。被子上的手机屏幕还亮着，对话框停在她那句“你吃吧”下面，安安静静，再没有新消息弹出来。</p>
+              </article>
+              <div class="end-ornament" aria-hidden="true">◇</div>
+              <aside class="colophon-leaf sans" data-act-head="版记" data-toc-label="附 · 版记与审校记录">
+                <div class="colophon-head serif">版记</div>
+                <div class="colophon-stat">《默认地址》 · 全文 3,343 字 · 约 8 分钟阅读</div>
+                <ul class="colophon-list"><li>素材来源：来自网络（按虚构短篇小说重构，不指认任何现实人物或机构）</li><li>叙事视角：角度二 · 女方出走视角（第三人称贴身限知：夹层失重、旧情祛魅与迟到的地址，全文 3,334 字）</li><li>本轮实读原著音叉（6 篇跨 6 位作者）：乔伊斯《伊芙琳》、契诃夫《带小狗的女人》、海明威《雨中的猫》（1954 诺奖）、曼斯菲尔德《园会》、黑塞《悉达多·船夫》（1946 诺奖）、鲁迅《伤逝》</li><li>审校流水线记录：三切口隔离起草 → 6 席普通读者×专业编辑双拉丁方盲选（5/6 首选票、11/12 分胜出） → 2 轮原班评委回访销项 → 4 票双视角正反双盲守门 4:0 全票通过</li></ul>
+              </aside>
+            </section>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="book-foot sans" id="book-foot" aria-label="书页页码与翻页导航">
+          <div class="foot-side foot-side-left">
+            <button type="button" class="foot-page-btn" id="btn-foot-prev" onclick="turnPage(-1)">‹ 上一页</button>
+            <span class="folio-left serif" id="folio-left">第 1 页</span>
+          </div>
+          <div class="folio-gutter" aria-hidden="true"></div>
+          <div class="foot-side foot-side-right">
+            <span class="folio-right serif" id="folio-right">第 2 页 / 共 2 页</span>
+            <button type="button" class="foot-page-btn" id="btn-foot-next" onclick="turnPage(1)">下一页 ›</button>
+          </div>
+        </footer>
+
+        <footer class="vertical-foot sans" id="vertical-foot" aria-label="直排卷轴导航">
+          <button type="button" class="foot-page-btn" onclick="scrollVertical(-1)">← 向左展读</button>
+          <span class="folio-right serif" id="vertical-folio">直排右起 · 支持滚轮与方向键展卷</span>
+          <button type="button" class="foot-page-btn" onclick="scrollVertical(1)">向右回卷 →</button>
+        </footer>
+      </main>
+
+      <aside class="weread-dock sans" aria-label="阅读工具坞">
+        <div class="dock-group">
+          <div class="dock-item-wrap">
+            <button type="button" class="dock-btn pop-trig" onclick="togglePop('toc-pop', event)" title="目录与页码跳转">目录</button>
+            <div class="popover toc-popover hidden" id="toc-pop">
+              <div class="pop-title"><span>目录</span><span id="toc-total-lbl" style="font-weight:400;color:var(--muted);"></span></div>
+              <div class="toc-list" id="toc-list"></div>
+            </div>
+          </div>
+
+
+
+          <button type="button" class="dock-btn" id="btn-col-toggle" onclick="toggleSpreadCols()" title="切换双页对开 / 单页宽幅">双栏</button>
+          <button type="button" class="dock-btn" id="btn-mode-toggle" onclick="toggleScrollPaged()" title="切换仿真翻页 / 上下滚动">滚屏</button>
+
+          <div class="dock-item-wrap">
+            <button type="button" class="dock-btn pop-trig" onclick="togglePop('aa-pop', event)" title="出版范式、字体、字号与护眼纸色">Aa</button>
+            <div class="popover aa-popover hidden" id="aa-pop">
+              <div class="pop-title"><span>版式与纸色</span><span id="paper-name-lbl" style="font-weight:400;color:var(--muted);">羊皮白</span></div>
+              <div class="aa-row">
+                <span class="aa-lbl">范式</span>
+                <div class="btn-group">
+                  <button type="button" class="pill" data-preset-opt="weread" onclick="setPreset('weread')" title="默认：微信读书双页仿真对开 + 3D平缓翻页">微信对开</button>
+                  <button type="button" class="pill" data-preset-opt="classic" onclick="setPreset('classic')" title="备选：《收获》经典纯文学单栏">收获单栏</button>
+                  <button type="button" class="pill" data-preset-opt="duku" onclick="setPreset('duku')" title="备选：《读库》左宽右窄眉注精装">读库眉注</button>
+                  <button type="button" class="pill" data-preset-opt="modern" onclick="setPreset('modern')" title="备选：《单读》现代都会无缩进电子刊">单读杂志</button>
+                  <button type="button" class="pill" data-preset-opt="vertical" onclick="setPreset('vertical')" title="备选：台版洪范古典直排右翻">洪范直排</button>
+                </div>
+              </div>
+              <div class="aa-row">
+                <span class="aa-lbl">主题</span>
+                <div class="swatch-group">
+                  <button type="button" class="swatch sw-stone active" data-tone="stone" onclick="setPaper('stone')" title="羊皮白 / 原书纸"></button>
+                  <button type="button" class="swatch sw-warm" data-tone="warm" onclick="setPaper('warm')" title="麦秸黄"></button>
+                  <button type="button" class="swatch sw-green" data-tone="green" onclick="setPaper('green')" title="豆沙绿"></button>
+                  <button type="button" class="swatch sw-night" data-tone="night" onclick="setPaper('night')" title="深邃夜"></button>
+                </div>
+              </div>
+              <div class="aa-row">
+                <span class="aa-lbl">字体</span>
+                <div class="btn-group">
+                  <button type="button" class="pill" data-fn="serif" onclick="setFont('serif')">书刊宋</button>
+                  <button type="button" class="pill" data-fn="kaiti" onclick="setFont('kaiti')">人文楷</button>
+                  <button type="button" class="pill" data-fn="sans" onclick="setFont('sans')">屏显黑</button>
+                </div>
+              </div>
+              <div class="aa-row">
+                <span class="aa-lbl">字号</span>
+                <div class="btn-group">
+                  <button type="button" class="pill" data-sz="small" onclick="setSizeTier('small')">小</button>
+                  <button type="button" class="pill" data-sz="std" onclick="setSizeTier('std')">标准</button>
+                  <button type="button" class="pill" data-sz="med" onclick="setSizeTier('med')">适中</button>
+                  <button type="button" class="pill" data-sz="large" onclick="setSizeTier('large')">大</button>
+                </div>
+              </div>
+              <div class="aa-row" id="aa-spacing-row">
+                <span class="aa-lbl">排法</span>
+                <div class="btn-group">
+                  <button type="button" class="pill" data-sp="grid" onclick="setSpacing('grid')">印前对行</button>
+                  <button type="button" class="pill" data-sp="airy" onclick="setSpacing('airy')">微距呼吸</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="dock-btn" id="btn-quick-night" onclick="toggleQuickNight()" title="日间 / 墨夜护眼切换">墨夜</button>
+        </div>
+
+        <div class="dock-group" id="dock-nav-group">
+          <div class="dock-item-wrap">
+            <button type="button" class="dock-btn pop-trig" id="btn-prog-trig" onclick="togglePop('prog-pop', event)" title="阅读进度跳页">进度</button>
+            <div class="popover prog-popover hidden" id="prog-pop">
+              <div class="pop-title"><span>跳转书页</span><span id="scrub-page-lbl" style="font-weight:400;color:var(--muted);">1 / 1</span></div>
+              <div class="scrub-row">
+                <input type="range" class="scrub-range" id="scrub-range" min="1" max="1" value="1" oninput="onScrubInput(this.value)" />
+              </div>
+              <div class="scrub-foot">
+                <span id="scrub-pct-lbl">0%</span>
+                <button type="button" class="text-link-btn" id="btn-scrub-back" onclick="restoreBeforeScrub()" disabled>回到刚才页</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="dock-btn dock-arrow" id="btn-dock-prev" onclick="turnPage(-1)" title="上一页 (←)">‹</button>
+          <button type="button" class="dock-btn dock-arrow" id="btn-dock-next" onclick="turnPage(1)" title="下一页 (→)">›</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script>
+    const EDITION_META = {"main": {"shortLabel": "默认地址", "title": "默认地址"}};
+    const PAPER_NAMES = { stone: '羊皮白', warm: '麦秸黄', green: '豆沙绿', night: '深邃夜' };
+    const SIZE_TIERS = {
+      small: { fs: 15.5, lh: 29 },
+      std:   { fs: 16.5, lh: 31 },
+      med:   { fs: 18.0, lh: 34 },
+      large: { fs: 19.5, lh: 37 }
+    };
+    const PRESET_SPECS = {
+      weread: {
+        mode: 'paged', preferTwoCols: true, font: 'serif', tier: 'std', spacing: 'grid',
+        desc: '默认 · 微信读书双页仿真对开：印前整数基线对行 · 540ms 双面 3D 书脊平缓翻页 · 地脚对称页码翻页栏 + 外白边耳标'
+      },
+      classic: {
+        mode: 'scroll', preferTwoCols: false, font: 'serif', tier: 'med', spacing: 'airy',
+        desc: '备选① ·《收获》经典文学单栏：书刊宋 18px · 31字黄金行宽 · 首行缩进两字 + 微段距 · W3C clreq 两端对齐与标点挤压'
+      },
+      duku: {
+        mode: 'scroll', preferTwoCols: false, font: 'serif', tier: 'med', spacing: 'airy',
+        desc: '备选② ·《读库》宽边眉注精装：左宽右窄不对称版心 · 左侧悬挂场次眉批 · 节首顶格双行首字下沉 · 27字短行大行距'
+      },
+      modern: {
+        mode: 'scroll', preferTwoCols: false, font: 'sans', tier: 'std', spacing: 'airy',
+        desc: '备选③ ·《单读》都会电子杂志：屏显黑体 · 杂志刊头线 + 01–04 几何章号 · 全篇顶格无缩进 + 连续短对话自动聚拢'
+      },
+      vertical: {
+        mode: 'vertical', preferTwoCols: false, font: 'serif', tier: 'med', spacing: 'airy',
+        desc: '备选④ · 台版洪范古典直排：传统直排右起（vertical-rl）· 24字短列不累颈 · 朱砂书印扉页 + 道林暖纸横卷展读'
+      }
+    };
+
+    let userPickedPaper = false;
+    let lastDayPaper = 'stone';
+    let currentPreset = 'weread';
+    let currentMode = 'paged';
+    let currentEdition = 'main';
+    let preferTwoCols = true;
+    let currentFont = 'serif';
+    let currentTier = 'std';
+    let currentSpacing = 'grid';
+    let pageIdx = 0;
+    let totalUnits = 1;
+    let totalCols = 1;
+    let spreadCols = 2;
+    let currStageW = 760;
+    let currStageH = 589;
+    let currColW = 346;
+    let currColGap = 68;
+    let unitStride = 828;
+    let activeFlipCleanup = null;
+    let tocAnchors = [];
+    let preScrubPageIdx = null;
+    let wheelCooldownUntil = 0;
+    let touchStartX = null;
+    let touchStartY = null;
+
+    function lumFromColor(s) {
+      if (!s) return null;
+      s = s.trim();
+      if (s.startsWith('#')) {
+        const h = s.slice(1);
+        const f = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+        if (f.length >= 6) {
+          return (0.299 * parseInt(f.slice(0,2),16) + 0.587 * parseInt(f.slice(2,4),16) + 0.114 * parseInt(f.slice(4,6),16)) / 255;
+        }
+      }
+      const m = s.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+      return m ? (0.299 * Number(m[1]) + 0.587 * Number(m[2]) + 0.114 * Number(m[3])) / 255 : null;
+    }
+    function isHostDark() {
+      const r = document.documentElement;
+      if (r.classList.contains('dark')) return true;
+      if (r.classList.contains('light')) return false;
+      const lum = lumFromColor(getComputedStyle(r).getPropertyValue('--background'));
+      if (lum !== null) return lum < 0.45;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function applyPaper(tone) {
+      if (tone !== 'night') lastDayPaper = tone;
+      document.getElementById('reader-root').setAttribute('data-paper', tone);
+      document.querySelectorAll('[data-tone]').forEach(b => b.classList.toggle('active', b.dataset.tone === tone));
+      const lbl = document.getElementById('paper-name-lbl');
+      if (lbl) lbl.textContent = PAPER_NAMES[tone] || '';
+      const qn = document.getElementById('btn-quick-night');
+      if (qn) {
+        qn.textContent = tone === 'night' ? '日间' : '墨夜';
+        qn.classList.toggle('active', tone === 'night');
+      }
+    }
+    function setPaper(tone) { userPickedPaper = true; applyPaper(tone); }
+    function toggleQuickNight() {
+      const curr = document.getElementById('reader-root').getAttribute('data-paper');
+      setPaper(curr === 'night' ? lastDayPaper : 'night');
+    }
+
+    function applyFontRaw(fn) {
+      currentFont = fn;
+      const flow = document.getElementById('reading-flow');
+      flow.classList.toggle('serif', fn === 'serif');
+      flow.classList.toggle('kaiti', fn === 'kaiti');
+      flow.classList.toggle('sans', fn === 'sans');
+      document.querySelectorAll('[data-fn]').forEach(x => x.classList.toggle('active', x.dataset.fn === fn));
+    }
+    function setFont(fn) {
+      const ratio = getReadingRatio();
+      applyFontRaw(fn);
+      if (currentMode === 'paged') recalcPages(ratio);
+    }
+
+    function applySizeTierRaw(tier) {
+      if (!SIZE_TIERS[tier]) return;
+      currentTier = tier;
+      const root = document.getElementById('reader-root');
+      root.style.setProperty('--fs', SIZE_TIERS[tier].fs + 'px');
+      root.style.setProperty('--lh', SIZE_TIERS[tier].lh + 'px');
+      document.querySelectorAll('[data-sz]').forEach(x => x.classList.toggle('active', x.dataset.sz === tier));
+    }
+    function setSizeTier(tier) {
+      if (!SIZE_TIERS[tier]) return;
+      const ratio = getReadingRatio();
+      applySizeTierRaw(tier);
+      if (currentMode === 'paged') recalcPages(ratio);
+    }
+
+    function applySpacingRaw(sp) {
+      currentSpacing = sp;
+      document.getElementById('reader-root').setAttribute('data-spacing', sp);
+      document.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('active', x.dataset.sp === sp));
+    }
+    function setSpacing(sp) {
+      const ratio = getReadingRatio();
+      applySpacingRaw(sp);
+      if (currentMode === 'paged') recalcPages(ratio);
+    }
+
+    function syncPresetPills() {
+      document.querySelectorAll('[data-preset-opt]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-preset-opt') === currentPreset);
+      });
+      const specEl = document.getElementById('preset-spec-text');
+      if (specEl && PRESET_SPECS[currentPreset]) {
+        specEl.textContent = PRESET_SPECS[currentPreset].desc;
+      }
+      const spRow = document.getElementById('aa-spacing-row');
+      if (spRow) {
+        spRow.style.display = (currentPreset === 'weread' || currentMode === 'paged') ? '' : 'none';
+      }
+    }
+
+    function closeAllPops() {
+      document.querySelectorAll('.popover').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.pop-trig').forEach(b => b.classList.remove('open'));
+    }
+    function togglePop(id, ev) {
+      if (ev) ev.stopPropagation();
+      const el = document.getElementById(id);
+      if (!el) return;
+      const willOpen = el.classList.contains('hidden');
+      closeAllPops();
+      if (willOpen) {
+        if (id === 'prog-pop') preScrubPageIdx = pageIdx;
+        if (id === 'toc-pop') renderTocList();
+        el.classList.remove('hidden');
+        const btn = el.parentElement.querySelector('.pop-trig');
+        if (btn) btn.classList.add('open');
+      }
+    }
+
+    function getVerticalProgress() {
+      const vp = document.getElementById('reading-viewport');
+      const flow = document.getElementById('reading-flow');
+      const maxRange = Math.max(1, vp.scrollWidth - vp.clientWidth);
+      const vpRect = vp.getBoundingClientRect();
+      const flowRect = flow.getBoundingClientRect();
+      const traveled = Math.max(0, flowRect.right - vpRect.right);
+      return Math.min(1, Math.max(0, traveled / maxRange));
+    }
+
+    function snapVerticalToElement(el) {
+      const vp = document.getElementById('reading-viewport');
+      if (!vp || !el) return;
+      const vpRect = vp.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      vp.scrollLeft += (eRect.right - vpRect.right) + 12;
+      updateChrome();
+    }
+
+    function snapVerticalToStart(targetRatio) {
+      const vp = document.getElementById('reading-viewport');
+      const activePane = document.querySelector('.edition-pane:not(.hidden)');
+      const anchor = activePane ? (activePane.querySelector('.title-page') || activePane) : vp.firstElementChild;
+      if (!anchor) return;
+      snapVerticalToElement(anchor);
+      if (typeof targetRatio === 'number' && targetRatio > 0) {
+        const maxRange = Math.max(0, vp.scrollWidth - vp.clientWidth);
+        vp.scrollLeft -= Math.round(targetRatio * maxRange);
+      }
+      updateChrome();
+    }
+
+    function scrollVertical(dir) {
+      if (currentMode !== 'vertical') return;
+      const vp = document.getElementById('reading-viewport');
+      const step = Math.max(200, Math.round(vp.clientWidth * 0.82));
+      vp.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    function getReadingRatio() {
+      if (currentMode === 'vertical') return getVerticalProgress();
+      if (currentMode === 'paged') {
+        return totalUnits <= 1 ? 0 : pageIdx / (totalUnits - 1);
+      }
+      const d = document.documentElement;
+      const maxScroll = Math.max(1, d.scrollHeight - window.innerHeight);
+      return Math.min(1, Math.max(0, (window.scrollY || d.scrollTop) / maxScroll));
+    }
+
+    function collectActiveTocAnchors() {
+      const panes = Array.from(document.querySelectorAll('.edition-pane:not(.hidden)'));
+      const list = [];
+      panes.forEach(pane => {
+        const multi = panes.length > 1;
+        const pTitle = pane.querySelector('h1.book-title');
+        const prefix = multi && pTitle ? ('《' + pTitle.textContent.trim() + '》 ') : '';
+        pane.querySelectorAll('[data-toc-label]').forEach(el => {
+          list.push({
+            el,
+            label: prefix + el.getAttribute('data-toc-label'),
+            headLabel: el.getAttribute('data-act-head') || el.getAttribute('data-toc-label'),
+            colIdx: 0,
+            unitIdx: 0
+          });
+        });
+      });
+      return list;
+    }
+
+    function getActiveSceneForRightCol(rightColIdx) {
+      if (!tocAnchors.length) return '';
+      let active = tocAnchors[0].headLabel || '';
+      for (const a of tocAnchors) {
+        if (a.colIdx <= rightColIdx) active = a.headLabel || a.label;
+        else break;
+      }
+      return active;
+    }
+
+    function renderTocList() {
+      const box = document.getElementById('toc-list');
+      const totLbl = document.getElementById('toc-total-lbl');
+      if (!box) return;
+      if (totLbl) {
+        totLbl.textContent = currentMode === 'paged'
+          ? ('共 ' + totalCols + ' 页')
+          : (currentMode === 'vertical' ? '直排右起' : '滚动模式');
+      }
+      const currRightCol = spreadCols === 2 ? Math.min(totalCols - 1, pageIdx * 2 + 1) : pageIdx;
+      let currentAnchorIdx = 0;
+      if (currentMode === 'paged') {
+        tocAnchors.forEach((a, i) => { if (a.colIdx <= currRightCol) currentAnchorIdx = i; });
+      }
+      box.innerHTML = '';
+      tocAnchors.forEach((a, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toc-row' + (currentMode === 'paged' && i === currentAnchorIdx ? ' current' : '');
+        const sp1 = document.createElement('span');
+        sp1.textContent = a.label;
+        const sp2 = document.createElement('span');
+        sp2.className = 'toc-pg';
+        sp2.textContent = currentMode === 'paged' ? ('第 ' + (a.colIdx + 1) + ' 页') : '';
+        btn.appendChild(sp1);
+        btn.appendChild(sp2);
+        btn.onclick = () => {
+          closeAllPops();
+          if (currentMode === 'paged') {
+            goToUnit(a.unitIdx, true);
+          } else if (currentMode === 'vertical') {
+            snapVerticalToElement(a.el);
+          } else {
+            a.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function updateChrome() {
+      const headL = document.getElementById('head-left-title');
+      const headR = document.getElementById('head-right-scene');
+      const folioL = document.getElementById('folio-left');
+      const folioR = document.getElementById('folio-right');
+      const vFolio = document.getElementById('vertical-folio');
+      const bar = document.getElementById('progress-bar');
+      const mPrev = document.getElementById('margin-prev');
+      const mNext = document.getElementById('margin-next');
+      const fPrev = document.getElementById('btn-foot-prev');
+      const fNext = document.getElementById('btn-foot-next');
+      const dPrev = document.getElementById('btn-dock-prev');
+      const dNext = document.getElementById('btn-dock-next');
+      const colBtn = document.getElementById('btn-col-toggle');
+      const modeBtn = document.getElementById('btn-mode-toggle');
+      const navGrp = document.getElementById('dock-nav-group');
+
+      if (modeBtn) {
+        modeBtn.style.display = currentMode === 'vertical' ? 'none' : '';
+        modeBtn.textContent = currentMode === 'paged' ? '滚屏' : '翻页';
+      }
+      if (colBtn) {
+        colBtn.style.display = currentMode === 'paged' ? '' : 'none';
+        colBtn.textContent = preferTwoCols ? '双栏' : '单栏';
+        colBtn.classList.toggle('active', preferTwoCols && spreadCols === 2);
+      }
+      if (navGrp) navGrp.style.display = currentMode === 'paged' ? '' : 'none';
+
+      if (currentMode === 'paged') {
+        const atStart = pageIdx <= 0;
+        const atEnd = pageIdx >= totalUnits - 1;
+        if (headL) headL.classList.toggle('visible', pageIdx >= 1);
+
+        const leftPageNum = spreadCols === 2 ? (pageIdx * 2 + 1) : (pageIdx + 1);
+        const rightPageNum = spreadCols === 2 ? (pageIdx * 2 + 2) : null;
+        const rightColIdx = spreadCols === 2 ? Math.min(totalCols - 1, pageIdx * 2 + 1) : pageIdx;
+
+        if (headR) headR.textContent = getActiveSceneForRightCol(rightColIdx);
+
+        if (spreadCols === 2) {
+          if (folioL) folioL.textContent = '第 ' + leftPageNum + ' 页';
+          if (folioR) {
+            folioR.textContent = (rightPageNum && rightPageNum <= totalCols)
+              ? ('第 ' + rightPageNum + ' 页 · 共 ' + totalCols + ' 页')
+              : ('共 ' + totalCols + ' 页');
+          }
+        } else {
+          if (folioL) folioL.textContent = '';
+          if (folioR) folioR.textContent = '第 ' + (pageIdx + 1) + ' / ' + totalUnits + ' 页';
+        }
+
+        const pct = totalUnits <= 1 ? 100 : Math.round(((pageIdx + 1) / totalUnits) * 100);
+        if (bar) bar.style.width = pct + '%';
+
+        if (mPrev) mPrev.classList.toggle('disabled', atStart);
+        if (mNext) mNext.classList.toggle('disabled', atEnd);
+        if (fPrev) fPrev.disabled = atStart;
+        if (fNext) fNext.disabled = atEnd;
+        if (dPrev) dPrev.disabled = atStart;
+        if (dNext) dNext.disabled = atEnd;
+
+        const rng = document.getElementById('scrub-range');
+        if (rng) { rng.max = String(totalUnits); rng.value = String(pageIdx + 1); }
+        const sLbl = document.getElementById('scrub-page-lbl');
+        if (sLbl) {
+          sLbl.textContent = spreadCols === 2
+            ? ('第 ' + leftPageNum + (rightPageNum && rightPageNum <= totalCols ? '–' + rightPageNum : '') + ' / ' + totalCols + ' 页')
+            : ((pageIdx + 1) + ' / ' + totalUnits + ' 页');
+        }
+        const sPct = document.getElementById('scrub-pct-lbl');
+        if (sPct) sPct.textContent = pct + '%';
+      } else if (currentMode === 'vertical') {
+        const ratio = getVerticalProgress();
+        const pct = Math.round(ratio * 100);
+        if (headL) headL.classList.toggle('visible', ratio > 0.04);
+        if (headR) headR.textContent = '古典直排 · 右起';
+        if (vFolio) vFolio.textContent = '直排右起 · 已读 ' + pct + '%（支持滚轮与 ←/→ 展卷）';
+        if (bar) bar.style.width = pct + '%';
+      } else {
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        if (headL) headL.classList.toggle('visible', y > 160);
+        if (headR) headR.textContent = '全文连读';
+        const d = document.documentElement;
+        const pct = Math.min(100, Math.max(0, (y / Math.max(1, d.scrollHeight - window.innerHeight)) * 100));
+        if (bar) bar.style.width = pct + '%';
+      }
+    }
+
+    function cancelActiveFlip() {
+      if (activeFlipCleanup) {
+        activeFlipCleanup();
+        activeFlipCleanup = null;
+      }
+    }
+
+    function createFlowCloneForCol(colIdx) {
+      const flow = document.getElementById('reading-flow');
+      const wrap = document.createElement('div');
+      wrap.className = flow.className.replace('reading-flow', 'reading-flow-clone');
+      wrap.style.setProperty('--stage-w', currStageW + 'px');
+      wrap.style.setProperty('--stage-h', currStageH + 'px');
+      wrap.style.setProperty('--col-w', currColW + 'px');
+      wrap.style.setProperty('--col-gap', currColGap + 'px');
+      const colPitch = currColW + currColGap;
+      wrap.style.transform = 'translate3d(' + (-colIdx * colPitch) + 'px, 0, 0)';
+      document.querySelectorAll('#reading-flow > .edition-pane:not(.hidden)').forEach(sec => {
+        const c = sec.cloneNode(true);
+        c.removeAttribute('id');
+        wrap.appendChild(c);
+      });
+      return wrap;
+    }
+
+    function buildHalfPageContent(colIdx, side) {
+      const box = document.createElement('div');
+      box.style.position = 'absolute';
+      box.style.inset = '0';
+      box.style.background = 'var(--paper)';
+      box.style.overflow = 'hidden';
+      if (colIdx >= 0 && colIdx < totalCols) {
+        const inner = document.createElement('div');
+        inner.style.position = 'absolute';
+        inner.style.top = '0';
+        inner.style.height = currStageH + 'px';
+        inner.style.width = currColW + 'px';
+        inner.style.overflow = 'hidden';
+        inner.style.left = (side === 'right' ? Math.round(currColGap / 2) : 0) + 'px';
+        inner.appendChild(createFlowCloneForCol(colIdx));
+        box.appendChild(inner);
+      }
+      return box;
+    }
+
+    function runRealisticPageTurn(oldIdx, newIdx) {
+      cancelActiveFlip();
+      const vp = document.getElementById('reading-viewport');
+      const flow = document.getElementById('reading-flow');
+      if (!vp || !flow) return;
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isNight = document.getElementById('reader-root').getAttribute('data-paper') === 'night';
+      const forward = newIdx > oldIdx;
+
+      // Position live reading-flow immediately at destination spread underneath
+      flow.style.transform = 'translate3d(' + (-newIdx * unitStride) + 'px, 0, 0)';
+      updateChrome();
+      if (reducedMotion) return;
+
+      const stage = document.createElement('div');
+      stage.className = 'flip-stage';
+
+      if (spreadCols === 2) {
+        const halfW = currStageW / 2;
+        const oldLeftCol = oldIdx * 2;
+        const oldRightCol = oldIdx * 2 + 1;
+        const newLeftCol = newIdx * 2;
+        const newRightCol = newIdx * 2 + 1;
+
+        // 1. Cover the half that only gets covered at the second half of the flip
+        const baseCover = document.createElement('div');
+        baseCover.className = 'flip-base-cover';
+        baseCover.style.width = halfW + 'px';
+        baseCover.style.left = forward ? '0px' : (halfW + 'px');
+        baseCover.appendChild(
+          forward
+            ? buildHalfPageContent(oldLeftCol, 'left')
+            : buildHalfPageContent(oldRightCol, 'right')
+        );
+        stage.appendChild(baseCover);
+
+        // 2. Soft ambient shadow on the uncovered half underneath the lifting page
+        const underShadow = document.createElement('div');
+        underShadow.className = 'flip-under-shadow';
+        underShadow.style.width = halfW + 'px';
+        underShadow.style.left = forward ? (halfW + 'px') : '0px';
+        const shAlpha = isNight ? 0.34 : 0.10;
+        underShadow.style.background = forward
+          ? ('linear-gradient(90deg, rgba(0,0,0,' + shAlpha + ') 0%, rgba(0,0,0,0.02) 65%, rgba(0,0,0,0) 100%)')
+          : ('linear-gradient(270deg, rgba(0,0,0,' + shAlpha + ') 0%, rgba(0,0,0,0.02) 65%, rgba(0,0,0,0) 100%)');
+        underShadow.style.opacity = '1';
+        stage.appendChild(underShadow);
+
+        const spineCrease = document.createElement('div');
+        spineCrease.className = 'flip-spine-crease';
+        stage.appendChild(spineCrease);
+
+        // 3. Dual-sided 3D turning leaf hinged directly along the central book spine!
+        const leaf = document.createElement('div');
+        leaf.className = 'flip-leaf';
+        leaf.style.width = halfW + 'px';
+        if (forward) {
+          leaf.style.left = halfW + 'px';
+          leaf.style.transformOrigin = 'left center';
+          leaf.style.transform = 'rotateY(0deg)';
+        } else {
+          leaf.style.left = '0px';
+          leaf.style.transformOrigin = 'right center';
+          leaf.style.transform = 'rotateY(0deg)';
+        }
+
+        const front = document.createElement('div');
+        front.className = 'leaf-face leaf-front';
+        front.appendChild(
+          forward
+            ? buildHalfPageContent(oldRightCol, 'right')
+            : buildHalfPageContent(oldLeftCol, 'left')
+        );
+        const frontShade = document.createElement('div');
+        frontShade.className = 'leaf-edge-shadow';
+        frontShade.style.background = forward
+          ? 'linear-gradient(90deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0.04) 100%)'
+          : 'linear-gradient(270deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0.04) 100%)';
+        frontShade.style.opacity = '0';
+        front.appendChild(frontShade);
+
+        const back = document.createElement('div');
+        back.className = 'leaf-face leaf-back';
+        back.appendChild(
+          forward
+            ? buildHalfPageContent(newLeftCol, 'left')
+            : buildHalfPageContent(newRightCol, 'right')
+        );
+        const backShade = document.createElement('div');
+        backShade.className = 'leaf-edge-shadow';
+        backShade.style.background = forward
+          ? 'linear-gradient(270deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0) 30%)'
+          : 'linear-gradient(90deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0) 30%)';
+        backShade.style.opacity = '1';
+        back.appendChild(backShade);
+
+        leaf.appendChild(front);
+        leaf.appendChild(back);
+        stage.appendChild(leaf);
+        vp.appendChild(stage);
+
+        void leaf.offsetWidth;
+        requestAnimationFrame(() => {
+          leaf.style.transform = forward ? 'rotateY(-180deg)' : 'rotateY(180deg)';
+          underShadow.style.opacity = '0';
+          frontShade.style.opacity = '1';
+          backShade.style.opacity = '0';
+        });
+      } else {
+        // Single-column book sheet gentle left-hinged page turn
+        const leaf = document.createElement('div');
+        leaf.className = 'flip-leaf';
+        leaf.style.left = '0px';
+        leaf.style.width = currStageW + 'px';
+        leaf.style.transformOrigin = 'left center';
+
+        const front = document.createElement('div');
+        front.className = 'leaf-face leaf-front';
+        front.appendChild(buildHalfPageContent(forward ? oldIdx : newIdx, 'left'));
+        front.style.boxShadow = isNight
+          ? '12px 0 28px rgba(0,0,0,0.45)'
+          : '10px 0 24px rgba(20,16,10,0.12)';
+        leaf.appendChild(front);
+
+        if (forward) {
+          leaf.style.transform = 'rotateY(0deg)';
+          leaf.style.opacity = '1';
+        } else {
+          const baseCover = document.createElement('div');
+          baseCover.className = 'flip-base-cover';
+          baseCover.style.left = '0px';
+          baseCover.style.width = currStageW + 'px';
+          baseCover.appendChild(buildHalfPageContent(oldIdx, 'left'));
+          stage.appendChild(baseCover);
+          leaf.style.transform = 'rotateY(-92deg)';
+          leaf.style.opacity = '0.4';
+        }
+        stage.appendChild(leaf);
+        vp.appendChild(stage);
+
+        void leaf.offsetWidth;
+        requestAnimationFrame(() => {
+          if (forward) {
+            leaf.style.transform = 'rotateY(-96deg)';
+            leaf.style.opacity = '0';
+          } else {
+            leaf.style.transform = 'rotateY(0deg)';
+            leaf.style.opacity = '1';
+          }
+        });
+      }
+
+      let timer = null;
+      const cleanup = () => {
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (stage.parentNode) stage.parentNode.removeChild(stage);
+      };
+      timer = setTimeout(() => {
+        cleanup();
+        if (activeFlipCleanup === cleanup) activeFlipCleanup = null;
+      }, 560);
+      activeFlipCleanup = cleanup;
+    }
+
+    function applyPageTransform(animate) {
+      cancelActiveFlip();
+      const flow = document.getElementById('reading-flow');
+      flow.style.transform = 'translate3d(' + (-pageIdx * unitStride) + 'px, 0, 0)';
+      updateChrome();
+    }
+
+    function recalcPages(targetRatio) {
+      cancelActiveFlip();
+      const root = document.getElementById('reader-root');
+      const stageCenter = document.getElementById('stage-center');
+      const vp = document.getElementById('reading-viewport');
+      const flow = document.getElementById('reading-flow');
+      tocAnchors = collectActiveTocAnchors();
+
+      if (currentMode !== 'paged') {
+        vp.style.width = '';
+        vp.style.height = '';
+        flow.style.transform = '';
+        flow.style.removeProperty('--stage-w');
+        flow.style.removeProperty('--stage-h');
+        flow.style.removeProperty('--col-w');
+        flow.style.removeProperty('--col-gap');
+        updateChrome();
+        return;
+      }
+
+      // 1. Measure available stage dimensions & snap height to exact integer multiple of --lh!
+      vp.scrollLeft = 0;
+      vp.style.width = '';
+      vp.style.height = '100%';
+      const cRect = stageCenter.getBoundingClientRect();
+      const availH = Math.max(240, Math.floor(cRect.height || stageCenter.clientHeight));
+      const sheetW = Math.max(240, Math.floor(cRect.width || stageCenter.clientWidth));
+
+      const canTwoCols = preferTwoCols && sheetW >= 540;
+      spreadCols = canTwoCols ? 2 : 1;
+      root.setAttribute('data-spread-cols', String(spreadCols));
+
+      const vpRect = vp.getBoundingClientRect();
+      const rawW = Math.max(220, Math.floor(canTwoCols ? sheetW : Math.min(sheetW, vpRect.width || sheetW)));
+      const lh = SIZE_TIERS[currentTier] ? SIZE_TIERS[currentTier].lh : 31;
+      const rows = Math.max(7, Math.floor(availH / lh));
+      const stageH = rows * lh;
+
+      const gap = canTwoCols ? 68 : 64;
+      const stageW = canTwoCols ? (Math.floor(rawW / 2) * 2) : rawW;
+      const colW = canTwoCols ? ((stageW - gap) / 2) : stageW;
+      currStageW = stageW;
+      currStageH = stageH;
+      currColW = colW;
+      currColGap = gap;
+      vp.style.width = stageW + 'px';
+      vp.style.height = stageH + 'px';
+
+      flow.style.transform = 'translate3d(0, 0, 0)';
+      flow.style.setProperty('--stage-w', stageW + 'px');
+      flow.style.setProperty('--stage-h', stageH + 'px');
+      flow.style.setProperty('--col-w', colW + 'px');
+      flow.style.setProperty('--col-gap', gap + 'px');
+
+      const colPitch = colW + gap;
+      const sw = flow.scrollWidth;
+      totalCols = Math.max(1, Math.round((sw + gap) / colPitch));
+      if (canTwoCols) {
+        totalUnits = Math.max(1, Math.ceil(totalCols / 2));
+        unitStride = stageW + gap;
+      } else {
+        totalUnits = totalCols;
+        unitStride = colPitch;
+      }
+
+      // 2. Map every TOC scene & colophon leaf to its exact column & spread index!
+      const flowLeft = flow.getBoundingClientRect().left;
+      tocAnchors.forEach(item => {
+        const r = item.el.getBoundingClientRect();
+        const cIdx = Math.max(0, Math.min(totalCols - 1, Math.floor((r.left - flowLeft + colW * 0.5) / colPitch)));
+        item.colIdx = cIdx;
+        item.unitIdx = canTwoCols ? Math.floor(cIdx / 2) : cIdx;
+      });
+
+      if (typeof targetRatio === 'number' && !Number.isNaN(targetRatio)) {
+        pageIdx = Math.min(totalUnits - 1, Math.max(0, Math.round(targetRatio * (totalUnits - 1))));
+      } else {
+        pageIdx = Math.min(totalUnits - 1, Math.max(0, pageIdx));
+      }
+      applyPageTransform(false);
+    }
+
+    function goToUnit(idx, animate) {
+      if (currentMode !== 'paged') return;
+      const clamped = Math.min(totalUnits - 1, Math.max(0, idx));
+      if (clamped === pageIdx) return;
+      const prevIdx = pageIdx;
+      pageIdx = clamped;
+      if (animate) {
+        runRealisticPageTurn(prevIdx, clamped);
+      } else {
+        applyPageTransform(false);
+      }
+    }
+
+    function turnPage(delta) {
+      goToUnit(pageIdx + delta, true);
+    }
+
+    function onScrubInput(val) {
+      const target = Math.max(0, parseInt(val, 10) - 1);
+      const backBtn = document.getElementById('btn-scrub-back');
+      if (backBtn && preScrubPageIdx !== null) backBtn.disabled = (target === preScrubPageIdx);
+      goToUnit(target, false);
+    }
+
+    function restoreBeforeScrub() {
+      if (preScrubPageIdx === null) return;
+      goToUnit(preScrubPageIdx, true);
+      const backBtn = document.getElementById('btn-scrub-back');
+      if (backBtn) backBtn.disabled = true;
+    }
+
+    function toggleSpreadCols() {
+      if (currentMode !== 'paged') return;
+      const ratio = getReadingRatio();
+      preferTwoCols = !preferTwoCols;
+      closeAllPops();
+      recalcPages(ratio);
+    }
+
+    function applyModeState(mode, ratio) {
+      currentMode = mode;
+      const root = document.getElementById('reader-root');
+      root.setAttribute('data-mode', mode);
+      root.classList.toggle('is-paged', mode === 'paged');
+      root.classList.toggle('is-vertical', mode === 'vertical');
+      document.body.classList.toggle('paged-lock', mode === 'paged' || mode === 'vertical');
+      syncPresetPills();
+      if (mode === 'paged') {
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => recalcPages(ratio));
+      } else if (mode === 'vertical') {
+        recalcPages(null);
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => snapVerticalToStart(ratio));
+      } else {
+        document.getElementById('reading-viewport').scrollLeft = 0;
+        recalcPages(null);
+        requestAnimationFrame(() => {
+          const d = document.documentElement;
+          const r = (typeof ratio === 'number' && !Number.isNaN(ratio)) ? ratio : 0;
+          const targetY = Math.round(r * Math.max(0, d.scrollHeight - window.innerHeight));
+          window.scrollTo({ top: targetY, behavior: 'auto' });
+          updateChrome();
+        });
+      }
+    }
+
+    function setMode(mode) {
+      if (mode !== 'scroll' && mode !== 'paged' && mode !== 'vertical') return;
+      const ratio = getReadingRatio();
+      closeAllPops();
+      applyModeState(mode, ratio);
+    }
+
+    function toggleScrollPaged() {
+      if (currentMode === 'vertical') return;
+      setMode(currentMode === 'paged' ? 'scroll' : 'paged');
+    }
+
+    function setPreset(preset) {
+      if (preset === 'spread') preset = 'weread';
+      const spec = PRESET_SPECS[preset];
+      if (!spec) return;
+      const ratio = getReadingRatio();
+      currentPreset = preset;
+      preferTwoCols = spec.preferTwoCols;
+      const root = document.getElementById('reader-root');
+      root.setAttribute('data-preset', preset);
+      applyFontRaw(spec.font);
+      applySizeTierRaw(spec.tier);
+      applySpacingRaw(spec.spacing);
+      closeAllPops();
+      applyModeState(spec.mode, ratio);
+    }
+
+    function setEdition(target) {
+      currentEdition = target;
+      document.querySelectorAll('.ed-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === target);
+      });
+      const panes = document.querySelectorAll('.edition-pane');
+      let shownDrafts = 0;
+      panes.forEach(p => {
+        p.classList.remove('stacked-sep');
+        const kickerEl = p.querySelector('.edition-kicker');
+        if (target === 'all_drafts') {
+          const isDraft = p.dataset.isDraft === '1';
+          p.classList.toggle('hidden', !isDraft);
+          if (kickerEl) kickerEl.style.display = '';
+          if (isDraft) {
+            if (shownDrafts > 0) p.classList.add('stacked-sep');
+            shownDrafts += 1;
+          }
+        } else {
+          const active = p.dataset.edition === target;
+          p.classList.toggle('hidden', !active);
+          if (kickerEl) kickerEl.style.display = p.dataset.isDraft === '1' ? '' : 'none';
+        }
+      });
+      const meta = EDITION_META[target] || { shortLabel: '版本', title: '' };
+      const rt = document.getElementById('head-left-title');
+      if (rt && meta.title) rt.textContent = meta.title;
+      closeAllPops();
+      pageIdx = 0;
+      if (currentMode === 'paged') {
+        recalcPages(0);
+      } else if (currentMode === 'vertical') {
+        requestAnimationFrame(() => snapVerticalToStart(0));
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateChrome();
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.dock-item-wrap')) closeAllPops();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeAllPops(); return; }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (currentMode === 'vertical') {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); scrollVertical(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); scrollVertical(1); }
+        return;
+      }
+      if (currentMode !== 'paged') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) {
+        e.preventDefault(); turnPage(1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) {
+        e.preventDefault(); turnPage(-1);
+      } else if (e.key === 'Home') {
+        e.preventDefault(); goToUnit(0, true);
+      } else if (e.key === 'End') {
+        e.preventDefault(); goToUnit(totalUnits - 1, true);
+      }
+    });
+
+    document.getElementById('book-sheet').addEventListener('wheel', (e) => {
+      if (currentMode === 'vertical') {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          document.getElementById('reading-viewport').scrollLeft -= e.deltaY;
+          updateChrome();
+        }
+        return;
+      }
+      if (currentMode !== 'paged') return;
+      const mag = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(mag) < 12) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now < wheelCooldownUntil) return;
+      wheelCooldownUntil = now + 420;
+      turnPage(mag > 0 ? 1 : -1);
+    }, { passive: false });
+
+    document.getElementById('reading-viewport').addEventListener('scroll', () => {
+      if (currentMode === 'vertical') updateChrome();
+    }, { passive: true });
+
+    document.getElementById('book-sheet').addEventListener('touchstart', (e) => {
+      if (currentMode !== 'paged' || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.getElementById('book-sheet').addEventListener('touchend', (e) => {
+      if (currentMode !== 'paged' || touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartX = null; touchStartY = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        turnPage(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    function syncTheme() { if (!userPickedPaper) applyPaper(isHostDark() ? 'night' : 'stone'); }
+    syncTheme();
+    window.addEventListener('themechange', syncTheme);
+    window.addEventListener('scroll', updateChrome, { passive: true });
+
+    if (window.ResizeObserver) {
+      let roTimer = null;
+      const ro = new ResizeObserver(() => {
+        if (currentMode !== 'paged') return;
+        clearTimeout(roTimer);
+        roTimer = setTimeout(() => recalcPages(null), 50);
+      });
+      ro.observe(document.getElementById('stage-center'));
+    } else {
+      window.addEventListener('resize', () => { if (currentMode === 'paged') recalcPages(null); });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { if (currentMode === 'paged') recalcPages(null); });
+    }
+
+    applyFontRaw(currentFont);
+    applySizeTierRaw(currentTier);
+    applySpacingRaw(currentSpacing);
+    applyModeState(currentMode, 0);
+  </script>
+</body>
+</html>

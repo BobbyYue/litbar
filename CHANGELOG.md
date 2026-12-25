@@ -7,6 +7,7 @@
 - **Anti-collision & organic-ending hard gates**: add `check_cut_brief_independence()` in `record-study` and `detect_cross_cut_collisions()` in `prepare-vote` to block shared coordinator outlines and opening/ending convergence across parallel cuts, and prohibit reusing primary-source closing quirks as boilerplate endings.
 - **WeRead-style dual-page fine-press HTML typesetting**: default `--preset weread` 3D spine page-turn reader with 5 live publication presets (`weread`, `classic`, `duku`, `modern`, `vertical`) and `--editions-json` multi-edition comparison support.
 - **Expand Deng Yu nonfiction profile collection (`examples/deng-yu/`)**: add two independently angled LitBar v3 profiles — *《八行与两百页》* (`ba-hang-yu-liang-bai-ye.md` + HTML) and *《追一列火车》* (`zhui-yi-lie-huo-che.md` + HTML), plus a unified dual-edition HTML reader (`deng-yu-dual.html`) linked from the root `README.md`.
+- **Replace fiction showcase with dual-perspective short-story collection (`examples/guo-qi-yi-tian/`)**: retire the legacy v2 `examples/zhou-yi-jian/` sample and publish two LitBar v3 short stories built from the same web-sourced material across contrasting viewpoints — *《过期一天》* (`README.md` + `guo-qi-yi-tian.html`, male stay-behind perspective) and *《默认地址》* (`mo-ren-di-zhi.md` + `mo-ren-di-zhi.html`, female departure perspective), plus the combined dual-story WeRead reader (`dual-stories.html`).
 
 ## 2.10.0 - 2026-12-18
 

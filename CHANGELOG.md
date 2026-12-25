@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.0 - 2026-12-25
+
+- **Major architecture upgrade — Live Exemplar Reading × Dual Reader/Editor Blind Panel**: replace static rule-card shortcuts with a built-in 75-work modern & Nobel full-text corpus (`corpus/profile`, `corpus/fiction`, `corpus/creative`, 25 works per genre, zero classical-Chinese prose) and substring-verified `record-study` (`>= 5` originals across `>= 3` authors per `race` run).
+- **6-seat dual Latin-square blind voting + 3-round callback + 4-vote A/B guard**: unify all workflows into `scripts/litbar_cli.py` (`race` / `trim` / `diagnose` tracks), pairing 3 zero-theory ordinary readers with 3 specialized editors, capped 3-round original-panel callback verification, and 4-vote forward/reverse blind guard against over-trimming.
+- **Anti-collision & organic-ending hard gates**: add `check_cut_brief_independence()` in `record-study` and `detect_cross_cut_collisions()` in `prepare-vote` to block shared coordinator outlines and opening/ending convergence across parallel cuts, and prohibit reusing primary-source closing quirks as boilerplate endings.
+- **WeRead-style dual-page fine-press HTML typesetting**: default `--preset weread` 3D spine page-turn reader with 5 live publication presets (`weread`, `classic`, `duku`, `modern`, `vertical`) and `--editions-json` multi-edition comparison support.
+- **Expand Deng Yu nonfiction profile collection (`examples/deng-yu/`)**: add two independently angled LitBar v3 profiles — *《八行与两百页》* (`ba-hang-yu-liang-bai-ye.md` + HTML) and *《追一列火车》* (`zhui-yi-lie-huo-che.md` + HTML), plus a unified dual-edition HTML reader (`deng-yu-dual.html`) linked from the root `README.md`.
+
 ## 2.10.0 - 2026-12-18
 
 - Rename the skill package and display identity to `LitBar` (`litbar` / `文学线`) across `SKILL.md`, `agents/openai.yaml`, `config/package.json`, `config/execution-policy.json`, `README.md`, HTML provenance comments and reference commands, while preserving trigger compatibility for legacy `writer-pen` / `作家那支笔` requests.

@@ -1,7 +1,0 @@
-{
-  "name": "litbar",
-  "version": "2.10.0",
-  "runtime_format": 1,
-  "distribution": "self-contained, per-task pinned runtime",
-  "shared_runtime_policy": "Do not mutate sibling skills or rely on their installed files. Package exact local sources and verify the file manifest."
-}

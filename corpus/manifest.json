@@ -1,0 +1,1416 @@
+{
+  "version": 2,
+  "min_read_per_run": 5,
+  "classical_chinese_count": 0,
+  "nobel_works_count": 36,
+  "nobel_laureates_count": 32,
+  "nobel_by_genre": {
+    "creative": 16,
+    "fiction": 10,
+    "profile": 10
+  },
+  "counts_by_genre": {
+    "creative": 25,
+    "fiction": 25,
+    "profile": 25
+  },
+  "total_exemplars": 75,
+  "exemplars": [
+    {
+      "id": "cre_24_kipling_tommy",
+      "genre": "creative",
+      "title": "Tommy",
+      "author": "Rudyard Kipling",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1907,
+      "tags": [
+        "诺贝尔文学奖",
+        "市井俚语韵文吐槽",
+        "阶层双标暴击"
+      ],
+      "char_count": 2149,
+      "sha256": "fbcf1fd355cbcc4e589929ec7544368cb1cfac22e6fcbd00bc9ebf4b1d766c2c",
+      "path": "creative/cre_24_kipling_tommy.txt",
+      "source_url": "https://en.wikisource.org/wiki/Departmental%20Ditties%20and%20Ballads%20and%20Barrack-Room%20Ballads/Tommy"
+    },
+    {
+      "id": "cre_26_shaw_pygmalion_act2",
+      "genre": "creative",
+      "title": "Pygmalion: Act II Verbal Battle（卖花女 · 第二幕毒舌交锋）",
+      "author": "George Bernard Shaw（萧伯纳）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1925,
+      "tags": [
+        "诺贝尔文学奖",
+        "现代毒舌台词对决",
+        "底层清洁工赖账诡辩",
+        "句句带刺不端水"
+      ],
+      "char_count": 27754,
+      "sha256": "809946d457244c3ca331c2100b94aebcb71a9897bc0d095ad47d736f58647037",
+      "path": "creative/cre_26_shaw_pygmalion_act2.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/3825/pg3825.txt"
+    },
+    {
+      "id": "cre_27_shaw_mrs_warren",
+      "genre": "creative",
+      "title": "Mrs. Warren’s Profession: Mother-Daughter Showdown（华伦夫人的职业 · 摊牌对决）",
+      "author": "George Bernard Shaw（萧伯纳）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1925,
+      "tags": [
+        "诺贝尔文学奖",
+        "高张力双人撕破脸重场戏",
+        "生存算账压倒道德说教"
+      ],
+      "char_count": 27425,
+      "sha256": "70f1dfd4dd687d63bd5b7f80dbb376e0baaa98af88e58e687d7a408d6dcad49c",
+      "path": "creative/cre_27_shaw_mrs_warren.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/1097/pg1097.txt"
+    },
+    {
+      "id": "cre_28_dylan_nobel_song_craft",
+      "genre": "creative",
+      "title": "Nobel Lecture（现代歌词与口语韵律叙事手艺）",
+      "author": "Bob Dylan（鲍勃·迪伦）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2016,
+      "tags": [
+        "诺贝尔文学奖",
+        "说唱民谣词作节奏",
+        "口语听感优先",
+        "意象撞击不解释"
+      ],
+      "char_count": 18548,
+      "sha256": "6470af377fc3b32843b372f1d76b74041ce131a525cb164c0b0211682d0e7f2e",
+      "path": "creative/cre_28_dylan_nobel_song_craft.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2016/dylan/lecture/"
+    },
+    {
+      "id": "cre_29_eliot_prufrock",
+      "genre": "creative",
+      "title": "The Love Song of J. Alfred Prufrock（普鲁弗洛克的情歌）",
+      "author": "T. S. Eliot（艾略特）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1948,
+      "tags": [
+        "诺贝尔文学奖",
+        "现代都市自嘲独白",
+        "手术台黄昏降维比喻",
+        "咖啡勺量人生"
+      ],
+      "char_count": 4877,
+      "sha256": "d98a3c5c7eb902b46d23a8b81777c16285f20d29ec8ca112beafd3920db38fb5",
+      "path": "creative/cre_29_eliot_prufrock.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/1459/pg1459.txt"
+    },
+    {
+      "id": "cre_30_oneill_anna_christie",
+      "genre": "creative",
+      "title": "Anna Christie（安娜·克里斯蒂 · 码头酒馆俚语交锋）",
+      "author": "Eugene O’Neill（尤金·奥尼尔）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1936,
+      "tags": [
+        "诺贝尔文学奖",
+        "粗粝市井口语台词",
+        "开口即人物脾气",
+        "底层酒馆冲突"
+      ],
+      "char_count": 22628,
+      "sha256": "994bfc669fbbb3028c4586080bf5cfea85c9625e77a73646bc38225bc5797ff1",
+      "path": "creative/cre_30_oneill_anna_christie.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/4015/pg4015.txt"
+    },
+    {
+      "id": "cre_31_russell_free_thought",
+      "genre": "creative",
+      "title": "Free Thought and Official Propaganda（自由思想与官方宣传）",
+      "author": "Bertrand Russell（伯特兰·罗素）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1950,
+      "tags": [
+        "诺贝尔文学奖",
+        "现代犀利冷嘲杂文",
+        "逻辑手术刀拆穿套话",
+        "冷面英式幽默"
+      ],
+      "char_count": 28154,
+      "sha256": "f87ba5d0ee8f762092e0950a447cf160f12481024d69ff058a498aef89f82695",
+      "path": "creative/cre_31_russell_free_thought.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/44932/pg44932.txt"
+    },
+    {
+      "id": "cre_32_lewis_babbitt_satire",
+      "genre": "creative",
+      "title": "Babbitt: Chapter I（巴比特 · 现代职场中产精致日常讽刺）",
+      "author": "Sinclair Lewis（辛克莱·刘易斯）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1930,
+      "tags": [
+        "诺贝尔文学奖",
+        "现代商业中产吐槽",
+        "起床穿衣道具讽刺",
+        "标准化人生荒诞感"
+      ],
+      "char_count": 18893,
+      "sha256": "ef889ef7d24620831d24818e75232f1e58da85f0be523c6d2f261b44248dbf77",
+      "path": "creative/cre_32_lewis_babbitt_satire.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/1156/pg1156.txt"
+    },
+    {
+      "id": "cre_33_france_crainquebille",
+      "genre": "creative",
+      "title": "Crainquebille（菜贩克蓝克比尔 · 荒诞官僚讽刺）",
+      "author": "Anatole France（法朗士）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1921,
+      "tags": [
+        "诺贝尔文学奖",
+        "街头小贩冤案荒诞剧",
+        "冷面讽刺官腔废话"
+      ],
+      "char_count": 15602,
+      "sha256": "f9ccf1a9e02114527b4400bc9b219fd19a7849f289b36a7f92a5d5e3325bcc7f",
+      "path": "creative/cre_33_france_crainquebille.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/20715/pg20715.txt"
+    },
+    {
+      "id": "cre_34_szymborska_poet_world",
+      "genre": "creative",
+      "title": "The Poet and the World（诗人与世界 · “我不知道”的力量）",
+      "author": "Wisława Szymborska（辛波丝卡）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1996,
+      "tags": [
+        "诺贝尔文学奖",
+        "四两拨千斤反鸡汤随笔",
+        "机智轻盈口吻",
+        "拆解宏大确定性"
+      ],
+      "char_count": 9868,
+      "sha256": "9ed03449d825804076b0f1894409fae5a9736a47973445d7649123d24dd185cd",
+      "path": "creative/cre_34_szymborska_poet_world.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/1996/szymborska/lecture/"
+    },
+    {
+      "id": "cre_35_marquez_solitude_latam",
+      "genre": "creative",
+      "title": "The Solitude of Latin America（拉丁美洲的孤独）",
+      "author": "Gabriel García Márquez（马尔克斯）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1982,
+      "tags": [
+        "诺贝尔文学奖",
+        "魔幻数字与残酷现实并置",
+        "滚烫叙事气口",
+        "第一句直接抓人"
+      ],
+      "char_count": 9330,
+      "sha256": "c022926f10902c13ba522a6077e2089bada65ffdf4a9a00369cfa38a2bf39376",
+      "path": "creative/cre_35_marquez_solitude_latam.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/1982/marquez/lecture/"
+    },
+    {
+      "id": "cre_36_faulkner_stockholm_speech",
+      "genre": "creative",
+      "title": "Banquet Speech（人类心灵的自我搏斗 · 高密度排比演说）",
+      "author": "William Faulkner（福克纳）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1949,
+      "tags": [
+        "诺贝尔文学奖",
+        "五百词演讲节奏天花板",
+        "短促重锤落拍"
+      ],
+      "char_count": 2759,
+      "sha256": "e8a7202373a304c7d8f0545c5d77db1c8eb6536419404f83d0b74a98bb8aed05",
+      "path": "creative/cre_36_faulkner_stockholm_speech.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/1949/faulkner/speech/"
+    },
+    {
+      "id": "cre_37_camus_banquet_speech",
+      "genre": "creative",
+      "title": "Banquet Speech（为沉默者发声 · 冷峻立场宣言）",
+      "author": "Albert Camus（加缪）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1957,
+      "tags": [
+        "诺贝尔文学奖",
+        "克制锋利现代文案",
+        "不居高临下说教"
+      ],
+      "char_count": 8753,
+      "sha256": "1701e8219b2f5a0c69ae66a88d251ab521acc111ab8f15b4f2cc10676ecf622b",
+      "path": "creative/cre_37_camus_banquet_speech.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/1957/camus/speech/"
+    },
+    {
+      "id": "cre_38_fosse_silent_language",
+      "genre": "creative",
+      "title": "A Silent Language（沉默的语言 · 极简戏剧气口与停顿）",
+      "author": "Jon Fosse（约恩·福瑟）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2023,
+      "tags": [
+        "诺贝尔文学奖",
+        "当代极简戏剧独白",
+        "没说出口的停顿张力"
+      ],
+      "char_count": 10925,
+      "sha256": "c9e542cd4ff32b6c2f3f0d3e41e502b01f330e4d918b9cc5c3c14e2ccd42dace",
+      "path": "creative/cre_38_fosse_silent_language.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2023/fosse/lecture/"
+    },
+    {
+      "id": "cre_39_gao_case_for_literature",
+      "genre": "creative",
+      "title": "文学的理由（The Case for Literature · 个人冷冽声音对抗口号）",
+      "author": "高行健（Gao Xingjian）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2000,
+      "tags": [
+        "诺贝尔文学奖",
+        "现代白话",
+        "拒绝群体口号套话",
+        "冷静态个人声音"
+      ],
+      "char_count": 25913,
+      "sha256": "ca83cbb174e2d8329da87ec0cc0a827aa59beefb15939e13a590fc984726250d",
+      "path": "creative/cre_39_gao_case_for_literature.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2000/gao/lecture/"
+    },
+    {
+      "id": "cre_40_tokarczuk_tender_narrator",
+      "genre": "creative",
+      "title": "The Tender Narrator（温柔的讲述者）",
+      "author": "Olga Tokarczuk（托卡尔丘克）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2018,
+      "tags": [
+        "诺贝尔文学奖",
+        "当代创意叙事视角",
+        "打破自恋碎片"
+      ],
+      "char_count": 29795,
+      "sha256": "aefc77740e87a05f4a13a3b03e35a8f1ae50abc5b5f16f055864f0c5ff33fc94",
+      "path": "creative/cre_40_tokarczuk_tender_narrator.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2018/tokarczuk/lecture/"
+    },
+    {
+      "id": "cre_01_luxun_youbang",
+      "genre": "creative",
+      "title": "“友邦惊诧”论",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话杂文",
+        "辛辣吐槽",
+        "排比蓄势掀桌"
+      ],
+      "char_count": 1217,
+      "sha256": "a45665897bcb096bf8be6b3970c1228c4aa1964c91e57d9a34c6591181da9da5",
+      "path": "creative/cre_01_luxun_youbang.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E3%80%8C%E5%8F%8B%E9%82%A6%E9%A9%9A%E8%A9%AB%E3%80%8D%E8%AB%96"
+    },
+    {
+      "id": "cre_02_luxun_nalai",
+      "genre": "creative",
+      "title": "拿来主义",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话杂文",
+        "跨界降维比喻",
+        "市井画面讲道理"
+      ],
+      "char_count": 1374,
+      "sha256": "634d2d316e7f13c4ae5e0fac723de5d4acb8e9d15cdacf9e7247067f1d09510f",
+      "path": "creative/cre_02_luxun_nalai.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E6%8B%BF%E6%9D%A5%E4%B8%BB%E4%B9%89"
+    },
+    {
+      "id": "cre_03_luxun_tamade",
+      "genre": "creative",
+      "title": "论“他妈的！”",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话杂文",
+        "俚语粗口解构",
+        "冷面幽默"
+      ],
+      "char_count": 2216,
+      "sha256": "a895808cf8fe0a1fbf0191f75c4fd69460cf77d01ef2105e327dc28361ad2a96",
+      "path": "creative/cre_03_luxun_tamade.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AB%96%E3%80%8C%E4%BB%96%E5%AA%BD%E7%9A%84%EF%BC%81%E3%80%8D"
+    },
+    {
+      "id": "cre_04_luxun_lilun",
+      "genre": "creative",
+      "title": "立论",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话杂文",
+        "专刺端水废话",
+        "反公关套话"
+      ],
+      "char_count": 1177,
+      "sha256": "4dff85d09d1e853bdb5e2a11a2a58e87829316cf04cae5eb7138acd6a0d9a61c",
+      "path": "creative/cre_04_luxun_lilun.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E9%87%8E%E8%89%B8"
+    },
+    {
+      "id": "cre_06_luxun_liuhezhen",
+      "genre": "creative",
+      "title": "记念刘和珍君",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "高张力演说",
+        "反复咏叹重音"
+      ],
+      "char_count": 2450,
+      "sha256": "a028d68101992575194f686159c00c42cd6e3f0418af16b8cffcad90bb574f22",
+      "path": "creative/cre_06_luxun_liuhezhen.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E8%A8%98%E5%BF%B5%E5%8A%89%E5%92%8C%E7%8F%8D%E5%90%9B"
+    },
+    {
+      "id": "cre_18_swift_modest_proposal",
+      "genre": "creative",
+      "title": "A Modest Proposal",
+      "author": "Jonathan Swift",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "终极黑色毒舌",
+        "冷面算账反讽"
+      ],
+      "char_count": 16129,
+      "sha256": "99d58a849009c6e8d5e4cb5ea2d7b55517d361eaddfa3137a2e0b8418e914224",
+      "path": "creative/cre_18_swift_modest_proposal.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/1080/pg1080.txt"
+    },
+    {
+      "id": "cre_20_twain_war_prayer",
+      "genre": "creative",
+      "title": "The War Prayer",
+      "author": "Mark Twain",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "潜台词撕皮演说",
+        "狂热现场浇冰水"
+      ],
+      "char_count": 6396,
+      "sha256": "15febe1e2c4cce8471f2e9b85eee6c2b481065b709bb92dbb498e86a167e82b6",
+      "path": "creative/cre_20_twain_war_prayer.txt",
+      "source_url": "https://en.wikisource.org/wiki/Harper%27s%20Magazine/The%20War%20Prayer"
+    },
+    {
+      "id": "cre_21_wilde_earnest_act1",
+      "genre": "creative",
+      "title": "The Importance of Being Earnest (Act I Dialogue Duel)",
+      "author": "Oscar Wilde",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "毒舌金句交锋",
+        "审讯式喜剧台词"
+      ],
+      "char_count": 29220,
+      "sha256": "2e94da0141d81b181b686d9dd7305adec59ca3499db3e05ede460c7b7490f911",
+      "path": "creative/cre_21_wilde_earnest_act1.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/844/pg844.txt"
+    },
+    {
+      "id": "cre_23_poe_the_raven",
+      "genre": "creative",
+      "title": "The Raven",
+      "author": "Edgar Allan Poe",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "内韵双押教科书",
+        "副歌重音递进"
+      ],
+      "char_count": 991,
+      "sha256": "1e342b234d32cf1f655bcfccc65b2b4d0a61def409252afe3f184d071fd7c212",
+      "path": "creative/cre_23_poe_the_raven.txt",
+      "source_url": "https://en.wikisource.org/wiki/The%20Raven%20%28Poe%29"
+    },
+    {
+      "id": "fic_30_hemingway_white_elephants",
+      "genre": "fiction",
+      "title": "Hills Like White Elephants（白象似的群山）",
+      "author": "Ernest Hemingway（海明威）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1954,
+      "tags": [
+        "诺贝尔文学奖",
+        "冰山理论巅峰",
+        "纯对白零心理解释",
+        "小车站候车重场戏"
+      ],
+      "char_count": 6292,
+      "sha256": "aa2990be0d70551536033f88e4fba2eca67fa55230186371cdbe951335b574bc",
+      "path": "fiction/fic_30_hemingway_white_elephants.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/69683/pg69683.txt"
+    },
+    {
+      "id": "fic_31_hemingway_the_killers",
+      "genre": "fiction",
+      "title": "The Killers（杀手）",
+      "author": "Ernest Hemingway（海明威）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1954,
+      "tags": [
+        "诺贝尔文学奖",
+        "快餐店柜台紧绷现场",
+        "冷硬白描动作",
+        "绝望躺平反高潮"
+      ],
+      "char_count": 27260,
+      "sha256": "a332ba96163ca8a668459afd5e019ec9e8cb357653334caba8b7f89ba48d8cde",
+      "path": "fiction/fic_31_hemingway_the_killers.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/69683/pg69683.txt"
+    },
+    {
+      "id": "fic_32_hemingway_cat_in_rain",
+      "genre": "fiction",
+      "title": "Cat in the Rain（雨中的猫）",
+      "author": "Ernest Hemingway（海明威）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1954,
+      "tags": [
+        "诺贝尔文学奖",
+        "两千字极简短篇",
+        "夫妻旅馆暗流",
+        "道具错位收尾"
+      ],
+      "char_count": 13519,
+      "sha256": "d64b1e15c11ccbd3c7444672aacb684e01392301aa903454e69b32dcdcceed7b",
+      "path": "fiction/fic_32_hemingway_cat_in_rain.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/61085/pg61085.txt"
+    },
+    {
+      "id": "fic_33_bunin_san_francisco",
+      "genre": "fiction",
+      "title": "The Gentleman from San Francisco（旧金山来的绅士）",
+      "author": "Ivan Bunin（伊万·蒲宁）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1933,
+      "tags": [
+        "诺贝尔文学奖",
+        "冷冽感官写实",
+        "豪华邮轮阶级反讽",
+        "无名尸体冷收束"
+      ],
+      "char_count": 22875,
+      "sha256": "ece106f8f4737025b1971920d76e7a8f863d741a38e02c342119420fd41cc45c",
+      "path": "fiction/fic_33_bunin_san_francisco.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/61529/pg61529.txt"
+    },
+    {
+      "id": "fic_34_tagore_cabuliwallah",
+      "genre": "fiction",
+      "title": "The Cabuliwallah（喀布尔人）",
+      "author": "Rabindranath Tagore（泰戈尔）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1913,
+      "tags": [
+        "诺贝尔文学奖",
+        "异乡小贩与小女孩",
+        "煤烟小手印纸片",
+        "婚礼重逢克制催泪"
+      ],
+      "char_count": 16167,
+      "sha256": "49cecbd32818713668dcf252d60a8402ceb729f99167e0a09d1749cb527b49ac",
+      "path": "fiction/fic_34_tagore_cabuliwallah.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/28722/pg28722.txt"
+    },
+    {
+      "id": "fic_35_galsworthy_quality",
+      "genre": "fiction",
+      "title": "Quality（品质）",
+      "author": "John Galsworthy（高尔斯华绥）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1932,
+      "tags": [
+        "诺贝尔文学奖",
+        "靴匠手艺人悲歌",
+        "皮革气味微距",
+        "慢死于体面坚守"
+      ],
+      "char_count": 21633,
+      "sha256": "d97524b5f0d6ad192c8c7ba74c28a1e8146ff4f8b976fe42d3ac7efc0c3a16db",
+      "path": "fiction/fic_35_galsworthy_quality.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/4764/pg4764.txt"
+    },
+    {
+      "id": "fic_36_hesse_siddhartha_river",
+      "genre": "fiction",
+      "title": "Siddhartha: The Ferryman & The Son（悉达多·船夫与儿子）",
+      "author": "Hermann Hesse（赫尔曼·黑塞）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1946,
+      "tags": [
+        "诺贝尔文学奖",
+        "现代哲理叙事",
+        "河水倾听留白",
+        "父子执念放手"
+      ],
+      "char_count": 5595,
+      "sha256": "be43e6b02ffb6019770d43d7deddc060060c2c05934c6e8abf16a1bdcafda93f",
+      "path": "fiction/fic_36_hesse_siddhartha_river.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/2500/pg2500.txt"
+    },
+    {
+      "id": "fic_37_mann_death_in_venice",
+      "genre": "fiction",
+      "title": "Death in Venice（威尼斯之死 · 开篇与海滨）",
+      "author": "Thomas Mann（托马斯·曼）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1929,
+      "tags": [
+        "诺贝尔文学奖",
+        "现代主义中短篇经典",
+        "自律作家失序潜流",
+        "精密空间氛围"
+      ],
+      "char_count": 26747,
+      "sha256": "245ad9f0b55b3fc658f742896ad7e8cb6f2e93d4c87657b3ac4ebca5016022bd",
+      "path": "fiction/fic_37_mann_death_in_venice.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/12108/pg12108.txt"
+    },
+    {
+      "id": "fic_38_kipling_man_would_be_king",
+      "genre": "fiction",
+      "title": "The Man Who Would Be King（想要成为国王的男人）",
+      "author": "Rudyard Kipling（吉卜林）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1907,
+      "tags": [
+        "诺贝尔文学奖",
+        "火车车厢偶遇开场",
+        "荒诞野心崩塌",
+        "报馆框架口述"
+      ],
+      "char_count": 27355,
+      "sha256": "21900c90c2849709bcdd42c6bdbd918f7cdbbce9da2cf2f8eb3d648e2c88dcf5",
+      "path": "fiction/fic_38_kipling_man_would_be_king.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/8147/pg8147.txt"
+    },
+    {
+      "id": "fic_39_han_kang_light_and_thread",
+      "genre": "fiction",
+      "title": "Light and Thread（光与线 · 当代感官散文叙事）",
+      "author": "Han Kang（韩江）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2024,
+      "tags": [
+        "诺贝尔文学奖",
+        "当代东亚散文",
+        "童年日记微距",
+        "脆弱身体与光感"
+      ],
+      "char_count": 16976,
+      "sha256": "80bcb3065fb2cf51ab280003eb790932fd5e517da87f38b9006a05336894d6a9",
+      "path": "fiction/fic_39_han_kang_light_and_thread.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2024/han/lecture/"
+    },
+    {
+      "id": "fic_01_luxun_kongyiji",
+      "genre": "fiction",
+      "title": "孔乙己",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "单一柜台视角",
+        "体面与困窘",
+        "笑声冷收尾"
+      ],
+      "char_count": 3224,
+      "sha256": "5582c5456af8da21fbe05bd21fc65afccd2ca31cb81ed2356f57700fb0bed3ed",
+      "path": "fiction/fic_01_luxun_kongyiji.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E5%AD%94%E4%B9%99%E5%B7%B1"
+    },
+    {
+      "id": "fic_02_luxun_zhufu",
+      "genre": "fiction",
+      "title": "祝福",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "重逢对白开篇",
+        "第一人称限知视角"
+      ],
+      "char_count": 9251,
+      "sha256": "96f629eebf4832b652e11b01ee7ca7e827fab30941e3718a02dc0f97f7fa2866",
+      "path": "fiction/fic_02_luxun_zhufu.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E7%A5%9D%E7%A6%8F"
+    },
+    {
+      "id": "fic_04_luxun_shangshi",
+      "genre": "fiction",
+      "title": "伤逝",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "合租生计账目",
+        "亲密关系崩解",
+        "不可靠独白"
+      ],
+      "char_count": 10823,
+      "sha256": "a8ff73fdbe87cb33f1a769d645fd61dbc86326786424ba1b357438d37291a4d1",
+      "path": "fiction/fic_04_luxun_shangshi.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E5%82%B7%E9%80%9D%20%28%E9%AD%AF%E8%BF%85%29"
+    },
+    {
+      "id": "fic_06_luxun_lihun",
+      "genre": "fiction",
+      "title": "离婚",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "厅堂谈判重场戏",
+        "体面算计"
+      ],
+      "char_count": 5140,
+      "sha256": "b245580cd670d91018e52a0a36caa6c786ecdd2bbf3c1b349cb28b9ce1def0b9",
+      "path": "fiction/fic_06_luxun_lihun.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E9%9B%A2%E5%A9%9A"
+    },
+    {
+      "id": "fic_08_yudafu_chunfeng",
+      "genre": "fiction",
+      "title": "春风沉醉的晚上",
+      "author": "郁达夫",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "城市底层合租",
+        "克制温情"
+      ],
+      "char_count": 8198,
+      "sha256": "ba8abd8457969a2416b0ba994cab98586623cfac48b908f88152114892fa755a",
+      "path": "fiction/fic_08_yudafu_chunfeng.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E6%98%A5%E9%A2%A8%E6%B2%89%E9%86%89%E7%9A%84%E6%99%9A%E4%B8%8A"
+    },
+    {
+      "id": "fic_09_luxun_shexi",
+      "genre": "fiction",
+      "title": "社戏",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "少年夜航",
+        "日常闲笔",
+        "反高潮收尾"
+      ],
+      "char_count": 6454,
+      "sha256": "06d15902a7bd2bfeb6fef6bb45795a594997a8f903b315a3db5171d95fc97fee",
+      "path": "fiction/fic_09_luxun_shexi.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E7%A4%BE%E6%88%B2"
+    },
+    {
+      "id": "fic_10_luxun_孤独者",
+      "genre": "fiction",
+      "title": "孤独者",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "理想破灭",
+        "冷峻对话"
+      ],
+      "char_count": 11983,
+      "sha256": "7fd635752cf26c0fe240d2a2a084b2785888db7c57e7d82560a7a9252c81a70c",
+      "path": "fiction/fic_10_luxun_孤独者.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E5%AD%A4%E7%8D%A8%E8%80%85"
+    },
+    {
+      "id": "fic_18_chekhov_lady_with_dog",
+      "genre": "fiction",
+      "title": "The Lady with the Dog",
+      "author": "Anton Chekhov",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代短篇鼻祖",
+        "成年情感暗流",
+        "未完开放式结尾"
+      ],
+      "char_count": 29387,
+      "sha256": "d047e1625888367277e73ab48610e93d4fb4cdfa330d3b457a21060d00eff78e",
+      "path": "fiction/fic_18_chekhov_lady_with_dog.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/13415/pg13415.txt"
+    },
+    {
+      "id": "fic_19_maupassant_necklace",
+      "genre": "fiction",
+      "title": "The Necklace",
+      "author": "Guy de Maupassant",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "面子虚荣算计",
+        "十年苦役",
+        "硬切收尾"
+      ],
+      "char_count": 13073,
+      "sha256": "6b492ff4b4b85a78f6bc4d1917c8c8fe64537868d4260ab1e66f058a57a629e8",
+      "path": "fiction/fic_19_maupassant_necklace.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/3090/pg3090.txt"
+    },
+    {
+      "id": "fic_20_joyce_araby",
+      "genre": "fiction",
+      "title": "Araby (from Dubliners)",
+      "author": "James Joyce",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代主义",
+        "少年幻灭",
+        "夜市熄灯顿悟"
+      ],
+      "char_count": 10047,
+      "sha256": "ab6728239e87adf090d1a5ac87021c326e647bea4de6071b1454fb49bcffd99e",
+      "path": "fiction/fic_20_joyce_araby.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/2814/pg2814.txt"
+    },
+    {
+      "id": "fic_21_joyce_eveline",
+      "genre": "fiction",
+      "title": "Eveline (from Dubliners)",
+      "author": "James Joyce",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代主义",
+        "离家抉择",
+        "码头栏杆僵住"
+      ],
+      "char_count": 7904,
+      "sha256": "ce855a7bbd2f57717cc07500f704dae9eca50bc434612de09d873ce2eb75d0fb",
+      "path": "fiction/fic_21_joyce_eveline.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/2814/pg2814.txt"
+    },
+    {
+      "id": "fic_22_mansfield_garden_party",
+      "genre": "fiction",
+      "title": "The Garden Party",
+      "author": "Katherine Mansfield",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代主义",
+        "日常道具闲笔",
+        "半截话留白收尾"
+      ],
+      "char_count": 29301,
+      "sha256": "717c71b0821d4f3fa4878949acdf27e670a9d217bbd05ef46e5552e78479ef19",
+      "path": "fiction/fic_22_mansfield_garden_party.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/1429/pg1429.txt"
+    },
+    {
+      "id": "fic_25_ohenry_magi",
+      "genre": "fiction",
+      "title": "The Gift of the Magi",
+      "author": "O. Henry",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "算账开篇",
+        "贫贱夫妻温情",
+        "双错位反讽"
+      ],
+      "char_count": 9178,
+      "sha256": "82c92ebf4756eb50b7c55a9bdfa79a46514d6a31967f7f1019fcca2337e621cb",
+      "path": "fiction/fic_25_ohenry_magi.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/7256/pg7256.txt"
+    },
+    {
+      "id": "fic_40_kafka_metamorphosis",
+      "genre": "fiction",
+      "title": "The Metamorphosis（变形记 · 第一章）",
+      "author": "Franz Kafka（卡夫卡）",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代主义基石",
+        "第一句直接抛荒诞事实",
+        "赶火车上班生计算计",
+        "零煽情公文白描"
+      ],
+      "char_count": 27376,
+      "sha256": "6efe68d29e6ef8da23685ab4d72f9954933bceaef6f3df25a8cbb9c6887a640b",
+      "path": "fiction/fic_40_kafka_metamorphosis.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/5200/pg5200.txt"
+    },
+    {
+      "id": "fic_41_woolf_kew_gardens",
+      "genre": "fiction",
+      "title": "Kew Gardens & The Mark on the Wall（邱园记与墙上的斑点）",
+      "author": "Virginia Woolf（弗吉尼亚·伍尔夫）",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代意识流短篇",
+        "花坛蜗牛微距镜头",
+        "漫游思绪忽然落回现实冷收尾"
+      ],
+      "char_count": 26135,
+      "sha256": "4c86fba2758f0c9d8ad6aa1a90b246ecd16507b7a418158f5470a7d2d250ab56",
+      "path": "fiction/fic_41_woolf_kew_gardens.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/29220/pg29220.txt"
+    },
+    {
+      "id": "prof_25_pamuk_fathers_suitcase",
+      "genre": "profile",
+      "title": "My Father’s Suitcase（我父亲的手提箱）",
+      "author": "Orhan Pamuk（帕慕克）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2006,
+      "tags": [
+        "诺贝尔文学奖",
+        "父亲人物特写",
+        "手提箱手稿微距",
+        "嫉妒与温情"
+      ],
+      "char_count": 27386,
+      "sha256": "7683c9e7aff95325e9333d6326f45acc13624338bad4eb1f0577a01630b573fb",
+      "path": "profile/prof_25_pamuk_fathers_suitcase.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2006/pamuk/lecture/"
+    },
+    {
+      "id": "prof_26_alexievich_battle_lost",
+      "genre": "profile",
+      "title": "On the Battle Lost（切尔诺贝利与战场目击者纪实）",
+      "author": "Svetlana Alexievich（阿列克谢耶维奇）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2015,
+      "tags": [
+        "诺贝尔文学奖",
+        "非虚构口述纪实",
+        "他者原声目击",
+        "普通人苦难"
+      ],
+      "char_count": 23495,
+      "sha256": "9e6743164d6eefd7c26b5d283a44451bc1a2d5a1ff959413a26455d5981bd5f0",
+      "path": "profile/prof_26_alexievich_battle_lost.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2015/alexievich/lecture/"
+    },
+    {
+      "id": "prof_27_moyan_storytellers",
+      "genre": "profile",
+      "title": "讲故事的人（Storytellers · 母亲与乡人肖像）",
+      "author": "莫言（Mo Yan）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2012,
+      "tags": [
+        "诺贝尔文学奖",
+        "现代白话",
+        "母亲特写",
+        "捡麦穗微距动作",
+        "平民白描"
+      ],
+      "char_count": 24018,
+      "sha256": "faf6a415f65c68e421103fa4c8e7cbfb07269f91a7ec5683b9af19bf46c14894",
+      "path": "profile/prof_27_moyan_storytellers.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2012/yan/lecture/"
+    },
+    {
+      "id": "prof_28_ernaux_nobel_memoir",
+      "genre": "profile",
+      "title": "Nobel Lecture（冷白描非虚构记忆与阶层自传）",
+      "author": "Annie Ernaux（安妮·埃尔诺）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2022,
+      "tags": [
+        "诺贝尔文学奖",
+        "现代非虚构大师",
+        "零修辞手术刀白描",
+        "私密记忆"
+      ],
+      "char_count": 12560,
+      "sha256": "d0458572c3a8e5de04fd7892028c343ca751e6b8b46b5bfa5f17ad6c03a7c59d",
+      "path": "profile/prof_28_ernaux_nobel_memoir.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2022/ernaux/lecture/"
+    },
+    {
+      "id": "prof_29_ishiguro_twentieth_century",
+      "genre": "profile",
+      "title": "My Twentieth Century Evening（二十世纪的夜晚）",
+      "author": "Kazuo Ishiguro（石黑一雄）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2017,
+      "tags": [
+        "诺贝尔文学奖",
+        "自传人物切片",
+        "长崎母亲记忆",
+        "青年低谷转折"
+      ],
+      "char_count": 28655,
+      "sha256": "5d5ed1816b29b69a4d1cefab1a7d961aabe06a506735b9d565b8e273514fc570",
+      "path": "profile/prof_29_ishiguro_twentieth_century.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2017/ishiguro/lecture/"
+    },
+    {
+      "id": "prof_30_naipaul_two_worlds",
+      "genre": "profile",
+      "title": "Two Worlds（两个世界 · 家族人物纪实）",
+      "author": "V. S. Naipaul（奈保尔）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2001,
+      "tags": [
+        "诺贝尔文学奖",
+        "移民家族纪实",
+        "冷峻观察细节",
+        "故乡与身份"
+      ],
+      "char_count": 24709,
+      "sha256": "f2e4a03efed9a20ae4bb4e694073e046d3bebb7dbc3b0f8213406ba0e70d229a",
+      "path": "profile/prof_30_naipaul_two_worlds.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2001/naipaul/lecture/"
+    },
+    {
+      "id": "prof_31_rolland_beethoven",
+      "genre": "profile",
+      "title": "Beethoven（《贝多芬传》肖像与失聪低谷）",
+      "author": "Romain Rolland（罗曼·罗兰）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1915,
+      "tags": [
+        "诺贝尔文学奖",
+        "艺术家传记经典",
+        "外貌身体微距",
+        "耳聋孤立低谷"
+      ],
+      "char_count": 23744,
+      "sha256": "153368a7c773bbb1f2a1f65b53321afc5c3e33fcfc23a11fb2ab5cf64dad5f20",
+      "path": "profile/prof_31_rolland_beethoven.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/45726/pg45726.txt"
+    },
+    {
+      "id": "prof_32_yeats_reveries",
+      "genre": "profile",
+      "title": "Reveries over Childhood and Youth（童年与青年回忆人物志）",
+      "author": "W. B. Yeats（叶芝）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1923,
+      "tags": [
+        "诺贝尔文学奖",
+        "外祖父怪杰肖像",
+        "感官碎片起笔",
+        "不对称记忆"
+      ],
+      "char_count": 27247,
+      "sha256": "dcc08d90c78a6e54c04b7e4e645e4e5bfda4d31212f66e1d93fe5c25abb6fcda",
+      "path": "profile/prof_32_yeats_reveries.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/49611/pg49611.txt"
+    },
+    {
+      "id": "prof_33_tagore_reminiscences",
+      "genre": "profile",
+      "title": "My Reminiscences（我的回忆 · 师长与日常人物速写）",
+      "author": "Rabindranath Tagore（泰戈尔）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 1913,
+      "tags": [
+        "诺贝尔文学奖",
+        "东方现代自传",
+        "家塾先生趣事",
+        "温和幽默"
+      ],
+      "char_count": 27940,
+      "sha256": "ed4b4cf7701ac3a288da600328a85e64d50173f04738ffd6c81be20f5eb42d37",
+      "path": "profile/prof_33_tagore_reminiscences.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/22217/pg22217.txt"
+    },
+    {
+      "id": "prof_34_modiano_memory_traces",
+      "genre": "profile",
+      "title": "Nobel Lecture（追寻失踪小人物的档案痕迹）",
+      "author": "Patrick Modiano（莫迪亚诺）",
+      "lang": "en",
+      "nobel": true,
+      "nobel_year": 2014,
+      "tags": [
+        "诺贝尔文学奖",
+        "巴黎街头档案寻踪",
+        "边缘人物侧影",
+        "留白悬念"
+      ],
+      "char_count": 21320,
+      "sha256": "f3817aa4b2ca51b8ef6e8c2a1ceed7e73a63df3fc0e859e5c02c4373fc3dc566",
+      "path": "profile/prof_34_modiano_memory_traces.txt",
+      "source_url": "https://www.nobelprize.org/prizes/literature/2014/modiano/lecture/"
+    },
+    {
+      "id": "prof_01_keynes_newton",
+      "genre": "profile",
+      "title": "Newton, the Man",
+      "author": "John Maynard Keynes",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "科学家",
+        "物理数学",
+        "去神圣化",
+        "悖论脊梁",
+        "手稿目击"
+      ],
+      "char_count": 19999,
+      "sha256": "ae0bd11db943b507e92eb638fe8f7f008317a9ad2b22ad674c5419735f96147f",
+      "path": "profile/prof_01_keynes_newton.txt",
+      "source_url": "https://mathshistory.st-andrews.ac.uk/Extras/Keynes_Newton/"
+    },
+    {
+      "id": "prof_02_quanta_yu_deng",
+      "genre": "profile",
+      "title": "Amid Life’s Chaos, a Meticulous Mathematician Finds Stability",
+      "author": "Jordana Cepelewicz",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "科学家",
+        "数学家",
+        "内向沉静",
+        "格律与随机",
+        "低谷慢镜头",
+        "反高潮收尾"
+      ],
+      "char_count": 25079,
+      "sha256": "c064c31973a2c360f6d193aa806ab266944beddefac2de8aa5f26833acd41a92",
+      "path": "profile/prof_02_quanta_yu_deng.txt",
+      "source_url": "https://www.quantamagazine.org/yu-deng-wins-the-fields-medal-2026-for-his-work-on-the-random-data-problem-20260723/"
+    },
+    {
+      "id": "prof_03_quanta_june_huh",
+      "genre": "profile",
+      "title": "A Path Less Taken to the Peak of the Math World",
+      "author": "Kevin Hartnett",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "科学家",
+        "数学家",
+        "晚熟逆袭",
+        "诗人转行",
+        "日常微距"
+      ],
+      "char_count": 25818,
+      "sha256": "e52b4111c792edce11b3574741ced3cc0ee945230ea5da2e6d97656be6922b12",
+      "path": "profile/prof_03_quanta_june_huh.txt",
+      "source_url": "https://www.quantamagazine.org/a-path-less-taken-to-the-peak-of-the-math-world-20170627/"
+    },
+    {
+      "id": "prof_04_quanta_yitang_zhang",
+      "genre": "profile",
+      "title": "After Prime Proof, an Unlikely Star Rises",
+      "author": "Thomas Lin",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "科学家",
+        "数学家",
+        "半生沉寂",
+        "逆境坚守"
+      ],
+      "char_count": 7843,
+      "sha256": "d5ed8946209ba5d248a4d21c6e613d9c147e22e0a38cc6ebee54c565d606c43b",
+      "path": "profile/prof_04_quanta_yitang_zhang.txt",
+      "source_url": "https://www.quantamagazine.org/yitang-zhang-proves-landmark-theorem-in-distribution-of-primes-20130519/"
+    },
+    {
+      "id": "prof_05_quanta_viazovska",
+      "genre": "profile",
+      "title": "In Times of Scarcity, War and Peace, a Ukrainian Finds the Magic in Math",
+      "author": "Thomas Lin & Erica Klarreich",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "科学家",
+        "女性学者",
+        "时代动荡",
+        "数学直觉"
+      ],
+      "char_count": 24496,
+      "sha256": "8ff8158a55697550cae032b1c21cd455f717243a029b148c5640971a6d0eb226",
+      "path": "profile/prof_05_quanta_viazovska.txt",
+      "source_url": "https://www.quantamagazine.org/ukrainian-mathematician-maryna-viazovska-wins-fields-medal-20220705/"
+    },
+    {
+      "id": "prof_06_luxun_fan_ainong",
+      "genre": "profile",
+      "title": "范爱农",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "知识分子",
+        "故人追忆",
+        "困顿失意",
+        "冷白描"
+      ],
+      "char_count": 4295,
+      "sha256": "6b973017d059c8350b693b2f751f82fc655ba1fd58aeb08eebd6c8a396ee8e82",
+      "path": "profile/prof_06_luxun_fan_ainong.txt",
+      "source_url": "https://zh.wikisource.org/wiki/范愛農"
+    },
+    {
+      "id": "prof_07_wang_jin_yuelin",
+      "genre": "profile",
+      "title": "金岳霖先生",
+      "author": "汪曾祺",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "学者名士",
+        "生活闲笔",
+        "幽默温厚",
+        "反高潮收尾"
+      ],
+      "char_count": 2353,
+      "sha256": "e19401c6b6f22e7afa45452f4865466cad60f7bb7962040753568f8037a0fd7d",
+      "path": "profile/prof_07_wang_jin_yuelin.txt",
+      "source_url": "https://zh.wikipedia.org/wiki/金岳霖"
+    },
+    {
+      "id": "prof_08_luxun_fujino",
+      "genre": "profile",
+      "title": "藤野先生",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "恩师学者",
+        "跨国求学",
+        "微距物件"
+      ],
+      "char_count": 3461,
+      "sha256": "ba277f2e38b6c5f93769fa7faaaa47e3bf0390d1a109cea718d6a44dd8789708",
+      "path": "profile/prof_08_luxun_fujino.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E8%97%A4%E9%87%8E%E5%85%88%E7%94%9F"
+    },
+    {
+      "id": "prof_09_luxun_forget_memorial",
+      "genre": "profile",
+      "title": "为了忘却的记念",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "青年群像",
+        "克制悼忆"
+      ],
+      "char_count": 5346,
+      "sha256": "bcac784f0c40073f4fc81480e01211f1c456fd36111b030f6eb80322604ea2b7",
+      "path": "profile/prof_09_luxun_forget_memorial.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E7%82%BA%E4%BA%86%E5%BF%98%E5%8D%BB%E7%9A%84%E8%A8%98%E5%BF%B5"
+    },
+    {
+      "id": "prof_10_luxun_wei_suyuan",
+      "genre": "profile",
+      "title": "忆韦素园君",
+      "author": "鲁迅",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "踏实青年",
+        "病房微距"
+      ],
+      "char_count": 3302,
+      "sha256": "0fcfe101d2a223e02f294bfa60ddd2f161f10f2f200598bf3b9c9afaff96e3c9",
+      "path": "profile/prof_10_luxun_wei_suyuan.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E6%86%B6%E9%9F%8B%E7%B4%A0%E5%9C%92%E5%90%9B"
+    },
+    {
+      "id": "prof_11_xiaohong_recall_luxun",
+      "genre": "profile",
+      "title": "回忆鲁迅先生",
+      "author": "萧红",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "起居白描",
+        "他者目击",
+        "零赞歌真情"
+      ],
+      "char_count": 18798,
+      "sha256": "cd525e1032d0d75b4d62cfc5fd39af9c338f79e14af1a26341e42958293e3080",
+      "path": "profile/prof_11_xiaohong_recall_luxun.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E5%9B%9E%E6%86%B6%E9%AD%AF%E8%BF%85%E5%85%88%E7%94%9F"
+    },
+    {
+      "id": "prof_12_zhuziqing_beiying",
+      "genre": "profile",
+      "title": "背影",
+      "author": "朱自清",
+      "lang": "zh",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代白话",
+        "亲人特写",
+        "单一身体动作",
+        "克制白描"
+      ],
+      "char_count": 1542,
+      "sha256": "4b8328ceed362c8a8e1746d3908a9ed837812227fa0bf691304b17f0e2537a5c",
+      "path": "profile/prof_12_zhuziqing_beiying.txt",
+      "source_url": "https://zh.wikisource.org/wiki/%E8%83%8C%E5%BD%B1"
+    },
+    {
+      "id": "prof_21_quanta_maynard",
+      "genre": "profile",
+      "title": "A Solver of the Hardest Easy Problems About Prime Numbers",
+      "author": "Erica Klarreich",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "科学家",
+        "数学家",
+        "手艺化科普"
+      ],
+      "char_count": 18413,
+      "sha256": "a5ced6ddcd0d5b3c524fde97e541842cd372234f7d871a659ac27ee86e85a5f9",
+      "path": "profile/prof_21_quanta_maynard.txt",
+      "source_url": "https://www.quantamagazine.org/number-theorist-james-maynard-wins-the-fields-medal-20220705/"
+    },
+    {
+      "id": "prof_22_quanta_duminil_copin",
+      "genre": "profile",
+      "title": "A Percolating Path to Mathematical Physics’ Top Prize",
+      "author": "Jordana Cepelewicz",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "科学家",
+        "数学物理",
+        "合作对话"
+      ],
+      "char_count": 21592,
+      "sha256": "197040aba718f932211f1930a02b0c4e070ef07de2c3b31e8f7ad24f389f341b",
+      "path": "profile/prof_22_quanta_duminil_copin.txt",
+      "source_url": "https://www.quantamagazine.org/hugo-duminil-copin-wins-the-fields-medal-20220705/"
+    },
+    {
+      "id": "prof_23_strachey_nightingale",
+      "genre": "profile",
+      "title": "Florence Nightingale (from Eminent Victorians)",
+      "author": "Lytton Strachey",
+      "lang": "en",
+      "nobel": false,
+      "nobel_year": null,
+      "tags": [
+        "现代传记鼻祖",
+        "破除圣人滤镜",
+        "强悍行动者"
+      ],
+      "char_count": 29168,
+      "sha256": "11ba55b88d20346088c9345c43a6038999f35a07d3e57008b9983b50187707aa",
+      "path": "profile/prof_23_strachey_nightingale.txt",
+      "source_url": "https://www.gutenberg.org/cache/epub/2447/pg2447.txt"
+    }
+  ]
+}

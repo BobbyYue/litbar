@@ -1,6 +1,8 @@
 # 邓煜：以数学为生
 
-[写作提示词（多轮整理）](writing-prompt.md) · [采访与资料出处](#采访与资料出处) · [下载离线刊物版 HTML](https://raw.githubusercontent.com/BobbyYue/writer-pen/main/examples/deng-yu/story.html)
+> 邓煜专题文章集：**《邓煜：以数学为生》** · [《八行与两百页》](ba-hang-yu-liang-bai-ye.md) · [《追一列火车》](zhui-yi-lie-huo-che.md) · [下载双新篇合辑 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/deng-yu/deng-yu-dual.html)
+
+[写作提示词（多轮整理）](writing-prompt.md) · [采访与资料出处](#采访与资料出处) · [下载离线刊物版 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/deng-yu/story.html)
 
 ## 他决定读数学
 

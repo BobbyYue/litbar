@@ -2,17 +2,17 @@
 
 把素材与初稿托举过文学门槛——**诺奖与现代名作原著实读 × 普通读者与专业编辑双席位盲选**的多宿主写作与审读工具（原名：作家那支笔 / `writer-pen`）。
 
-[作品示例](#作品示例) · [双视角短篇集](#双视角短篇集) · [邓煜专题文章集](#邓煜专题文章集) · [v3.0 核心升级](#v30-核心升级) · [安装并试写](#安装并试写) · [怎么改稿](#怎么改稿)
+[作品示例](#作品示例) · [双视角短篇集](#双视角短篇集) · [邓煜专题文章集](#邓煜专题文章集) · [取经团队五裁一专题集](#取经团队五裁一专题集) · [v3.0 核心升级](#v30-核心升级) · [安装并试写](#安装并试写) · [怎么改稿](#怎么改稿)
 
 ## 作品示例
 
 | 小说与散文 | 纪实人物特写 | 创意文案 |
 | :--- | :--- | :--- |
 | 把一段经历写成故事。 | 从有出处的采访和细节写一个真人。 | 为一个主题找一种有辨识度的说法。 |
-| [![过期一天 · 默认地址](docs/images/example-literary.svg)](examples/guo-qi-yi-tian/README.md) | [![邓煜专题](docs/images/example-profile.svg)](examples/deng-yu/README.md) | [![经还在西边](docs/images/example-creative.svg)](examples/journey-team/README.md) |
-| **[双视角短篇集（2 篇）](#双视角短篇集)** | **[邓煜专题文章集（3 篇）](#邓煜专题文章集)** | **[读《经还在西边》](examples/journey-team/README.md#经还在西边)** |
-| 同一段来自网络的情感素材，从留守者与出走者两个互斥视角独立成篇：一边是过期一天的牛里脊与五分钟置顶，一边是忘改的默认收货地址与多加的香菜。 | 同一批公开一手资料，用三条完全互斥的切口写出三个不同侧面的邓煜：职业去留、格律秩序与同行群像。 | 取经团队要裁掉一人。五个角色各自开口，同样是说自己不能走，却不必照着同一份述职稿念。 |
-| [写作提示词与素材](examples/guo-qi-yi-tian/writing-prompt.md) · [下载双视角合辑 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/guo-qi-yi-tian/dual-stories.html) | [写作提示词（整理版）](examples/deng-yu/writing-prompt.md) · [下载双新篇合辑 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/deng-yu/deng-yu-dual.html) | [初始提示词](examples/journey-team/prompt.txt) · [看朗读排版](examples/journey-team/story.html) |
+| [![过期一天 · 默认地址](docs/images/example-literary.svg)](examples/guo-qi-yi-tian/README.md) | [![邓煜专题](docs/images/example-profile.svg)](examples/deng-yu/README.md) | [![取经团队五裁一专题](docs/images/example-creative.svg)](examples/journey-team/README.md) |
+| **[双视角短篇集（2 篇）](#双视角短篇集)** | **[邓煜专题文章集（3 篇）](#邓煜专题文章集)** | **[取经团队五裁一专题集（3 篇）](#取经团队五裁一专题集)** |
+| 同一段来自网络的情感素材，从留守者与出走者两个互斥视角独立成篇：一边是过期一天的牛里脊与五分钟置顶，一边是忘改的默认收货地址与多加的香菜。 | 同一批公开一手资料，用三条完全互斥的切口写出三个不同侧面的邓煜：职业去留、格律秩序与同行群像。 | 同一个“取经团队要裁掉一人”的命题，从简净角色短章、荒山驿站闭门散文独白，到五人五种中文说唱 Flow 的单轨 Cypher，看角色底牌在不同体裁里怎样立住。 |
+| [写作提示词与素材](examples/guo-qi-yi-tian/writing-prompt.md) · [下载双视角合辑 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/guo-qi-yi-tian/dual-stories.html) | [写作提示词（整理版）](examples/deng-yu/writing-prompt.md) · [下载双新篇合辑 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/deng-yu/deng-yu-dual.html) | [写作提示词（双体裁）](examples/journey-team/writing-prompt.md) · [下载双新篇合辑 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/journey-team/journey-team-dual.html) |
 
 点题名可直接在 GitHub 阅读全文；HTML 文件下载后可用本地浏览器离线阅读精排版。
 
@@ -39,6 +39,18 @@
 
 > 想在一本书里一键对照翻阅两篇新版独立特写，可直接下载 **[邓煜双新篇合辑 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/deng-yu/deng-yu-dual.html)**（内置微信读书双页对开 + 《收获》单栏 / 《读库》眉注 / 《单读》杂志 / 台版洪范直排 5 套出版范式切换）。
 
+### 取经团队五裁一专题集
+
+同一个“《西游记》取经团队五裁一”创意命题，分别用简净角色短章、闭门一对一散文独白与五人五种中文说唱 Flow 写出三篇体裁与声部密度截然不同的作品：
+
+| 篇名 | 体裁与切口 | 篇幅 | 在线阅读 / 精排下载 |
+| :--- | :--- | :--- | :--- |
+| **[《经还在西边》](examples/journey-team/README.md)** | **角色短章小品（原版样文）**：五人各取两三桩西行旧事自陈心志，留白简净，点到即止 | 约 900 字 | [GitHub 全文](examples/journey-team/README.md) · [离线朗读 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/journey-team/story.html) |
+| **[《驿站夜闩》](examples/journey-team/yi-zhan-ye-shuan.md)** | **闭门散文独白（v3 独立新篇）**：观音夜驻荒山驿站落闩单谈，五人卸下场面话亮出通关合法性、仙兽分寸、团队缓冲垫、不响暗榫与四海水脉五张独占底牌 | 2,226 字 | [GitHub 全文](examples/journey-team/yi-zhan-ye-shuan.md) · [微信读书双页 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/journey-team/yi-zhan-ye-shuan.html) |
+| **[《一盏油灯五道闩》](examples/journey-team/yi-zhan-you-deng-wu-dao-shuan.md)** | **中文说唱 Cypher（v3 独立新篇）**：4 行重鼓短引开场，切入慢拍木鱼、急拍密押、拖拍摇摆、暗拍留白、破冰铁拍五种中文说唱 Flow 闭门单轨交锋 | 2,400 字 | [GitHub 全文](examples/journey-team/yi-zhan-you-deng-wu-dao-shuan.md) · [微信读书双页 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/journey-team/yi-zhan-you-deng-wu-dao-shuan.html) |
+
+> 想在一本书里一键切换散文独白与中文说唱 Cypher 两版对照翻阅，可直接下载 **[取经团队双新篇合辑 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/journey-team/journey-team-dual.html)**（内置微信读书双页对开 + 《收获》单栏 / 《读库》眉注 / 《单读》杂志 / 台版洪范直排 5 套出版范式切换）。
+
 ## v3.0 核心升级
 
 - **75 篇诺奖与现代名作原文全文库（零文言文）**：内置 `profile` / `fiction` / `creative` 三大题材各 25 篇原著全文（含 25+ 位诺贝尔文学奖得主），`record-study` 通过磁盘子串逐字核验强制每次实读 `>= 5` 篇（跨 `>= 3` 位作者），彻底取消静态规则卡捷径。
@@ -63,7 +75,7 @@ git clone https://github.com/BobbyYue/litbar.git ~/.agents/skills/litbar
 素材：合租三年，室友搬走前把两把钥匙都留在了桌上。我下班回家，还是按了门铃。
 ```
 
-想试同一素材的多视角小说，可以用[双视角短篇集的提示词与网络素材](examples/guo-qi-yi-tian/writing-prompt.md)；想写真人，可以从[邓煜案例的提示词与采访材料](examples/deng-yu/writing-prompt.md)开始；想试角色表达，可以直接用[取经团队的设定](examples/journey-team/prompt.txt)。完整作品默认交付离线双页精排 HTML，也可以像上面一样指定只要正文。
+想试同一素材的多视角小说，可以用[双视角短篇集的提示词与网络素材](examples/guo-qi-yi-tian/writing-prompt.md)；想写真人，可以从[邓煜案例的提示词与采访材料](examples/deng-yu/writing-prompt.md)开始；想试角色表达与不同体裁变形，可以直接用[取经团队五裁一的双体裁提示词](examples/journey-team/writing-prompt.md)（或[原版简短设定](examples/journey-team/prompt.txt)）。完整作品默认交付离线双页精排 HTML，也可以像上面一样指定只要正文。
 
 <details>
 <summary>已安装，怎样更新？找不到技能怎么办？</summary>

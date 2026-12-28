@@ -1,5 +1,7 @@
 # 创意文案 · 作品示例
 
+> 创意文案 · 取经团队五裁一专题集：**《经还在西边》（角色短章原版）** · [《驿站夜闩》（闭门散文独白版）](yi-zhan-ye-shuan.md) · [《一盏油灯五道闩》（中文说唱 Cypher 版）](yi-zhan-you-deng-wu-dao-shuan.md) · [写作提示词（双体裁）](writing-prompt.md) · [下载双新篇合辑 HTML](https://raw.githubusercontent.com/BobbyYue/litbar/main/examples/journey-team/journey-team-dual.html)
+
 <!-- example:journey-team:story:start -->
 ### 经还在西边
 
@@ -140,9 +142,15 @@
 
 | 文件 | 内容 |
 |---|---|
-| [prompt.txt](prompt.txt) | 初始立意提示词 |
-| [story.txt](story.txt) | 含题名、人物顺序和断行的全文 |
-| [story.html](story.html) | 保留节奏分组与情节出处的离线阅读版 |
+| [prompt.txt](prompt.txt) | 原版《经还在西边》初始立意提示词 |
+| [writing-prompt.md](writing-prompt.md) | LitBar v3 散文独白版与中文说唱 Cypher 版双体裁可复用提示词 |
+| [story.txt](story.txt) | 原版《经还在西边》含题名、人物顺序和断行的全文 |
+| [story.html](story.html) | 原版《经还在西边》保留节奏分组与情节出处的离线阅读版 |
+| [yi-zhan-ye-shuan.md](yi-zhan-ye-shuan.md) | 《驿站夜闩》（闭门散文独白版，2,226 字）全文与审校记录 |
+| [yi-zhan-ye-shuan.html](yi-zhan-ye-shuan.html) | 《驿站夜闩》微信读书双页仿真对开精排 HTML |
+| [yi-zhan-you-deng-wu-dao-shuan.md](yi-zhan-you-deng-wu-dao-shuan.md) | 《一盏油灯五道闩》（4 行重鼓短引 + 五人五种说唱 Flow，2,400 字）全文与审校记录 |
+| [yi-zhan-you-deng-wu-dao-shuan.html](yi-zhan-you-deng-wu-dao-shuan.html) | 《一盏油灯五道闩》歌词分行微信读书双页精排 HTML |
+| [journey-team-dual.html](journey-team-dual.html) | 《驿站夜闩》与《一盏油灯五道闩》双新篇同册切换合辑 HTML |
 
 以上为初始提示词与全文；HTML 保留不同停顿的间距，原著情节出处见其页末附注。
 

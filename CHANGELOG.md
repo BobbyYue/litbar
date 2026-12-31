@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.1 - 2026-12-31
+
+- **Modularize CLI & externalize reader template (`scripts/litbar_core/` + `assets/reader_template.html` + `config/scan_signals.json`)**: split the 4,089-line monolithic `scripts/litbar_cli.py` into `scanner.py`, `corpus.py`, `pipeline.py`, and `renderer.py` while keeping `scripts/litbar_cli.py` 100% backward-compatible; externalize the 1,882-line HTML/CSS/JS reader template with lazy loading and single-pass regex token substitution.
+- **Corpus hygiene & length-balanced recommendations**: replace the Wikisource disambiguation stub in `corpus/creative/cre_23_poe_the_raven.txt` with the complete 18-stanza 1845 text of Edgar Allan Poe's *The Raven* (5,285 chars), normalize `fic_10_luxun_guduzhe.txt` to pure ASCII, enforce wiki-stub / interwiki-dump rejection in `validate_exemplar_quality()`, and cap oversized (`> 18,000`-char) exemplars to at most 2 in top-5 recommendations.
+- **Content-addressed state blobs, paragraph-level callback diffs & tolerant JSON**: deduplicate large manuscripts in `state.json` via `blobs/<sha256>.txt` (shrinking session state files by ~85–90% with transparent rehydration), inject `difflib` paragraph-level diff summaries into `callback_editor_rK.prompt.md`, and accept Markdown-fenced or directory-split subagent JSON outputs (`--votes-dir`, `--editor-file` / `--reader-file`, `--guard-dir`).
+- **Auto-TOC inference, multi-edition colophon deduplication & showcase builder**: infer TOC track/speaker labels automatically from verse headers and multi-speaker monologues in `_render_manuscript_blocks()`, deduplicate shared `.colophon-list` DOM nodes across multi-edition panes, and add `scripts/rebuild_examples.py` plus expanded regression tests (`8` test suites).
+
 ## 3.0.0 - 2026-12-25
 
 - **Major architecture upgrade — Live Exemplar Reading × Dual Reader/Editor Blind Panel**: replace static rule-card shortcuts with a built-in 75-work modern & Nobel full-text corpus (`corpus/profile`, `corpus/fiction`, `corpus/creative`, 25 works per genre, zero classical-Chinese prose) and substring-verified `record-study` (`>= 5` originals across `>= 3` authors per `race` run).

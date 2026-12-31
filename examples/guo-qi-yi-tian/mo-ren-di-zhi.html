@@ -859,9 +859,10 @@
               <div class="reading-flow serif" id="reading-flow">
             <section class="edition-pane" id="pane-main" data-edition="main" data-is-draft="0">
               <header class="title-page">
-                <div class="genre-stamp sans" aria-hidden="true">LITBAR · 现代文学特辑</div>
+                <div class="genre-stamp sans" aria-hidden="true">LITBAR · 双视角短篇集 · 现代文学特辑</div>
                 <h1 class="book-title serif">默认地址</h1>
                 <div class="vertical-seal serif" aria-hidden="true">文学精排</div>
+                <p class="book-subtitle serif">女方出走视角（第三人称限知）：夹层冷场与忘改默认地址的那碗香菜米线</p>
                 <div class="title-rule" aria-hidden="true"></div>
                 <div class="title-meta-whisper sans">3,343 字 · 约 8 分钟</div>
               </header>
@@ -934,7 +935,7 @@
               <aside class="colophon-leaf sans" data-act-head="版记" data-toc-label="附 · 版记与审校记录">
                 <div class="colophon-head serif">版记</div>
                 <div class="colophon-stat">《默认地址》 · 全文 3,343 字 · 约 8 分钟阅读</div>
-                <ul class="colophon-list"><li>素材来源：来自网络（按虚构短篇小说重构，不指认任何现实人物或机构）</li><li>叙事视角：角度二 · 女方出走视角（第三人称贴身限知：夹层失重、旧情祛魅与迟到的地址，全文 3,334 字）</li><li>本轮实读原著音叉（6 篇跨 6 位作者）：乔伊斯《伊芙琳》、契诃夫《带小狗的女人》、海明威《雨中的猫》（1954 诺奖）、曼斯菲尔德《园会》、黑塞《悉达多·船夫》（1946 诺奖）、鲁迅《伤逝》</li><li>审校流水线记录：三切口隔离起草 → 6 席普通读者×专业编辑双拉丁方盲选（5/6 首选票、11/12 分胜出） → 2 轮原班评委回访销项 → 4 票双视角正反双盲守门 4:0 全票通过</li></ul>
+                <ul class="colophon-list" id="litbar-primary-colophon"><li>素材来源：来自网络（与《过期一天》共用同一段来自网络的情感素材，彻底翻转至女方出走视角独立成篇，不指认任何现实人物或机构）。</li><li>叙事视角：角度二 · 女方出走视角（第三人称贴身限知：夹层失重、旧情日常祛魅与迟到的地址，全文 3,334 字）。</li><li>本轮实读原著音叉（6 篇跨 6 位作者）：乔伊斯《伊芙琳》、契诃夫《带小狗的女人》、海明威《雨中的猫》（1954 诺奖）、曼斯菲尔德《园会》、黑塞《悉达多·船夫》（1946 诺奖）、鲁迅《伤逝》。</li><li>编辑流水线记录：三切口隔离并发起草 → 6 席普通读者 × 专业编辑双拉丁方盲选（`cut_gamma` 获 `5 / 6` 首选票、`11 / 12` 分胜出） → 2 轮原班评委回访销项（锁死贴身限知视角、弥合街角烘焙店打烊时间账与历史订单免电话配送闭环） → 4 票双视角正反双盲守门 `4:0` 全票通过。</li></ul>
               </aside>
             </section>
               </div>
@@ -1941,6 +1942,15 @@
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => { if (currentMode === 'paged') recalcPages(null); });
+    }
+
+    const primaryColophon = document.getElementById('litbar-primary-colophon');
+    if (primaryColophon) {
+      document.querySelectorAll('.shared-colophon-slot').forEach(slot => {
+        const clone = primaryColophon.cloneNode(true);
+        clone.removeAttribute('id');
+        slot.replaceWith(clone);
+      });
     }
 
     applyFontRaw(currentFont);

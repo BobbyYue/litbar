@@ -859,9 +859,10 @@
               <div class="reading-flow serif" id="reading-flow">
             <section class="edition-pane" id="pane-main" data-edition="main" data-is-draft="0">
               <header class="title-page">
-                <div class="genre-stamp sans" aria-hidden="true">LITBAR · 现代文学特辑</div>
+                <div class="genre-stamp sans" aria-hidden="true">LITBAR · 双视角短篇集 · 现代文学特辑</div>
                 <h1 class="book-title serif">过期一天</h1>
                 <div class="vertical-seal serif" aria-hidden="true">文学精排</div>
+                <p class="book-subtitle serif">男方留守视角（第一人称）：两箱酸橘子、过期一天的牛里脊与五分钟置顶</p>
                 <div class="title-rule" aria-hidden="true"></div>
                 <div class="title-meta-whisper sans">3,323 字 · 约 8 分钟</div>
               </header>
@@ -925,7 +926,7 @@
               <aside class="colophon-leaf sans" data-act-head="版记" data-toc-label="附 · 版记与审校记录">
                 <div class="colophon-head serif">版记</div>
                 <div class="colophon-stat">《过期一天》 · 全文 3,323 字 · 约 8 分钟阅读</div>
-                <ul class="colophon-list"><li>素材来源：来自网络（按虚构短篇小说重构，不指认任何现实人物或机构）</li><li>叙事视角：角度一 · 男方留守视角（第一人称灾后起居与日常物证线，全文 3,314 字）</li><li>本轮实读原著音叉（6 篇跨 6 位作者）：鲁迅《伤逝》、海明威《白象似的群山》（1954 诺奖）、郁达夫《春风沉醉的晚上》、欧·亨利《麦琪的礼物》、契诃夫《带小狗的女人》、韩江《光与线》（2024 诺奖）</li><li>审校流水线记录：三切口隔离起草 → 6 席普通读者×专业编辑双拉丁方盲选（9/12 分胜出） → 2 轮原班评委回访销项 → 4 票双视角正反双盲守门 4:0 全票通过</li></ul>
+                <ul class="colophon-list" id="litbar-primary-colophon"><li>素材来源：来自网络（一段关于分手搬离、生日失约与日常遗留器物的公开情感素材，按虚构短篇小说重构，不指认任何现实人物或机构）。</li><li>叙事视角：角度一 · 男方留守视角（第一人称灾后起居与日常物证线，全文 3,314 字）。</li><li>本轮实读原著音叉（6 篇跨 6 位作者）：鲁迅《伤逝》、海明威《白象似的群山》（1954 诺奖）、郁达夫《春风沉醉的晚上》、欧·亨利《麦琪的礼物》、契诃夫《带小狗的女人》、韩江《光与线》（2024 诺奖）。</li><li>编辑流水线记录：三切口隔离并发起草 → 6 席普通读者 × 专业编辑双拉丁方盲选（`cut_alpha` 以 `9 / 12` 分胜出） → 2 轮原班评委回访销项（校准火锅毛肚碎冰、塑封冷鲜牛里脊保质期、微信置顶列表交互与隆冬凌晨天色等生活细节） → 4 票双视角正反双盲守门 `4:0` 全票通过。</li></ul>
               </aside>
             </section>
               </div>
@@ -1932,6 +1933,15 @@
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => { if (currentMode === 'paged') recalcPages(null); });
+    }
+
+    const primaryColophon = document.getElementById('litbar-primary-colophon');
+    if (primaryColophon) {
+      document.querySelectorAll('.shared-colophon-slot').forEach(slot => {
+        const clone = primaryColophon.cloneNode(true);
+        clone.removeAttribute('id');
+        slot.replaceWith(clone);
+      });
     }
 
     applyFontRaw(currentFont);

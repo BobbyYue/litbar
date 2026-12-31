@@ -827,7 +827,7 @@
 </head>
 <body class="paged-lock">
   <div id="reader-root" class="is-paged" data-paper="stone" data-preset="weread" data-mode="paged" data-spread-cols="2" data-spacing="grid">
-    <nav class="studio-bar sans" id="studio-bar" aria-label="出版物五套版式打样切换台">
+    <nav class="studio-bar sans hidden" id="studio-bar" aria-label="出版物五套版式打样切换台">
       <div class="studio-inner">
         <div class="preset-tabs" role="tablist">
           <button type="button" class="preset-tab" data-preset-opt="weread" onclick="setPreset('weread')">★ 微信读书·双页对开（默认）</button>
@@ -859,10 +859,10 @@
               <div class="reading-flow serif" id="reading-flow">
             <section class="edition-pane" id="pane-main" data-edition="main" data-is-draft="0">
               <header class="title-page">
-                <div class="genre-stamp sans" aria-hidden="true">独立新特写 · 篇二 · 现代文学特辑</div>
+                <div class="genre-stamp sans" aria-hidden="true">LITBAR · 纪实人物特写 · 现代文学特辑</div>
                 <h1 class="book-title serif">追一列火车</h1>
                 <div class="vertical-seal serif" aria-hidden="true">文学精排</div>
-                <p class="book-subtitle serif">黑板前、长夜与岔路口里的同行关系史</p>
+                <p class="book-subtitle serif">师友与同行群像线：从黑板前沉默一刻钟到 2026 年的分岔路口</p>
                 <div class="title-rule" aria-hidden="true"></div>
                 <div class="title-meta-whisper sans">3,305 字 · 约 8 分钟</div>
               </header>
@@ -903,7 +903,7 @@
               <aside class="colophon-leaf sans" data-act-head="版记" data-toc-label="附 · 版记与审校记录">
                 <div class="colophon-head serif">版记</div>
                 <div class="colophon-stat">《追一列火车》 · 全文 3,305 字 · 约 8 分钟阅读</div>
-                <ul class="colophon-list"><li>主要一手公开资料出处（原稿底本 + 交叉复核，检索与复核日期：2026-12-25）：</li><li>1. 原稿底本：BobbyYue/litbar `examples/deng-yu/README.md`《邓煜：以数学为生》及其所列一手报道</li><li>2. 《N面邓煜》（宝安湾刊本，陈雅华博客与亲友老师回忆）</li><li>3. Jordana Cepelewicz, &quot;Yu Deng Wins the Fields Medal for Connecting Micro and Macro Worlds&quot;, Quanta Magazine (2026-07-23)</li><li>4. Leila Sloman, &quot;Epic Effort to Ground Physics in Math Opens Up the Secrets of Time&quot;, Quanta Magazine (2025-06-11)</li><li>5. 汤涛，《诗心藏浩海，妙算透穹苍》（《数学文化》2026）</li><li>6. 《每日经济新闻》2026 年 7–8 月对话邓煜及同窗同行报道</li><li>7. 央视《面对面》2026 年邓煜访谈文字实录、观察者网与北京大学校友网 2026 年专访</li><li>8. 中国科学技术大学校友总会、DeepTech 深科技 2025–2026 年马骁专访</li></ul>
+                <ul class="colophon-list" id="litbar-primary-colophon"><li>陈雅华回忆、冯跃峰手稿、刘和平与北大求学：《N面邓煜》（宝安湾刊本）；羊城晚报 · 冯跃峰保存的解题手稿；汤涛 ·《诗心藏浩海，妙算透穹苍》</li><li>热尔曼、岳海天、娜莫德、沙塔、哈尼与加拉格尔目击回忆：Quanta · Jordana Cepelewicz（2026-07-23）；Quanta · Leila Sloman（2025-06-11）</li><li>同窗颜晓川、马骁合作与 2026 年岔路口：每日经济新闻 · 访颜晓川、孙鑫、哈尼与马骁；中国科大校友总会 · 马骁回忆；DeepTech 对话马骁；央视《面对面》；每日经济新闻 · 对话邓煜</li></ul>
               </aside>
             </section>
               </div>
@@ -1910,6 +1910,15 @@
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => { if (currentMode === 'paged') recalcPages(null); });
+    }
+
+    const primaryColophon = document.getElementById('litbar-primary-colophon');
+    if (primaryColophon) {
+      document.querySelectorAll('.shared-colophon-slot').forEach(slot => {
+        const clone = primaryColophon.cloneNode(true);
+        clone.removeAttribute('id');
+        slot.replaceWith(clone);
+      });
     }
 
     applyFontRaw(currentFont);

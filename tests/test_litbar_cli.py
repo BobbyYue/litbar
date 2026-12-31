@@ -402,6 +402,161 @@ class LitBarV3CorpusAndLiveStudyTests(unittest.TestCase):
         )
         self.assertEqual(clean, [])
 
+    def test_all_75_corpus_files_pass_strict_hygiene_and_stub_rejection(self) -> None:
+        manifest = cli.load_manifest()
+        self.assertEqual(manifest["total_exemplars"], 75)
+        for rec in manifest["exemplars"]:
+            rel = rec["path"]
+            fp = cli.DEFAULT_CORPUS_DIR / rel
+            self.assertTrue(fp.exists(), f"Missing corpus file: {rel}")
+            self.assertTrue(all(ord(c) < 128 for c in fp.name), f"Non-ASCII filename: {rel}")
+            raw = fp.read_text(encoding="utf-8")
+            cli.validate_exemplar_quality(raw, path_hint=rel)
+            self.assertEqual(cli.sha256_text(raw), rec["sha256"], f"SHA256 drift on {rel}")
+
+        # Specifically verify Poe's The Raven is the authentic 18-stanza poem rather than a wiki stub
+        raven = (cli.DEFAULT_CORPUS_DIR / "creative/cre_23_poe_the_raven.txt").read_text(encoding="utf-8")
+        self.assertGreater(cli.count_non_ws(raven), 4500)
+        self.assertIn("Once upon a midnight dreary", raven)
+        self.assertIn("Shall be lifted--nevermore!", raven)
+
+        # Wiki interwiki / disambiguation stubs must be rejected
+        wiki_stub = (
+            "【篇名】Stub\n【作者】Anon\n【来源】wiki\n\n"
+            + "Edition list and disambiguation index.\n" * 6
+            + "\n".join(["bg:Гарванът", "cs:Havran", "de:Der Rabe", "es:El cuervo", "fr:Le Corbeau"])
+        )
+        with self.assertRaises(ValueError):
+            cli.validate_exemplar_quality(wiki_stub, path_hint="creative/stub.txt")
+        with self.assertRaises(ValueError):
+            cli.validate_exemplar_quality("正常正文内容。" * 40, path_hint="fiction/中文文件名.txt")
+
+        # Top-5 recommendations must cap oversized (>18k chars) works at <= 2
+        for gid in ("profile", "fiction", "creative"):
+            rec, _ = cli.recommend_from_corpus(manifest, gid, "测试推荐配比", top_k=10)
+            heavy_top5 = sum(1 for r in rec[:5] if r.get("char_count", 0) > 18000)
+            self.assertLessEqual(heavy_top5, 2, f"Genre {gid} top-5 overloaded with {heavy_top5} >18k texts")
+
+    def test_state_blob_deduplication_diff_callbacks_and_tolerant_json(self) -> None:
+        # 1. Tolerant JSON parsing handles Markdown code fences, surrounding prose, and trailing commas
+        fenced = '这是我的评审结果：\n```json\n{\n  "approved": true,\n  "remaining_issues": [],\n  "comment": "通过",\n}\n```\n请查收。'
+        parsed = cli.parse_tolerant_json(fenced)
+        self.assertTrue(parsed["approved"])
+        self.assertEqual(parsed["comment"], "通过")
+
+        # 2. Blob deduplication shrinks state.json on disk while rehydrating transparently, and diff summary highlights edits
+        with tempfile.TemporaryDirectory() as tmp:
+            w = Path(tmp)
+            pf = w / "p.txt"
+            sf = w / "s.txt"
+            pf.write_text("帮我修改下面这篇草稿，删掉多余解释：", encoding="utf-8")
+            para_a = "第一段写荒山驿馆连夜飞来灵山除名严令，香火收紧莲台缺座，四众一马天明前必须划掉一个。" * 4
+            para_b = "第二段写门闩落死油灯挑暗，贫僧合十坐稳旧蒲团，通关文牒压在包袱底下，其实心里有点犹豫。"
+            para_c = "第三段写一万三千五百斤铁棒往青砖上一钉，悬在脑门三寸等神仙喊留情。" * 4
+            sf.write_text(f"驿馆测试\n\n{para_a}\n\n{para_b}\n\n{para_c}", encoding="utf-8")
+
+            task_dir = w / "trim_task"
+            self.assertEqual(cli.main(["init", str(task_dir), "--prompt-file", str(pf), "--source-file", str(sf)]), 0)
+            raw_disk_state = json.loads((task_dir / "state.json").read_text(encoding="utf-8"))
+            self.assertIn("source_text_blob", raw_disk_state)
+            self.assertIsNone(raw_disk_state["source_text"])
+            self.assertIn("text_blob", raw_disk_state["v1"])
+            self.assertNotIn("text", raw_disk_state["v1"])
+
+            # Rehydrated state has full text intact
+            loaded = cli.load_state(task_dir)
+            self.assertIn("门闩落死油灯挑暗", loaded["v1"]["text"])
+            self.assertIn("门闩落死油灯挑暗", loaded["source_text"])
+
+            # Register a localized revision (editing only para_b) -> verify diff block & split callback files
+            rev_f = w / "rev1.txt"
+            para_b_clean = "第二段写门闩落死油灯挑暗，贫僧合十坐稳旧蒲团，通关文牒端正压在包袱底下。"
+            rev_f.write_text(f"驿馆测试\n\n{para_a}\n\n{para_b_clean}\n\n{para_c}", encoding="utf-8")
+            self.assertEqual(cli.main(["register-revision", str(task_dir), "--file", str(rev_f)]), 0)
+
+            cb_ed_prompt = (task_dir / "prompts/callback_editor_r1.prompt.md").read_text(encoding="utf-8")
+            self.assertIn("本轮段落级改动摘要", cb_ed_prompt)
+            self.assertIn("共保留 3 段未动，定位到 1 处段落级变更", cb_ed_prompt)
+
+            # Test --editor-file + --reader-file with raw fenced subagent replies
+            ed_reply = w / "ed_raw.md"
+            rd_reply = w / "rd_raw.md"
+            ed_reply.write_text('```json\n{"approved": true, "remaining_issues": [], "comment": "已销项",}\n```', encoding="utf-8")
+            rd_reply.write_text('评委回复：{"approved": true, "remaining_issues": [], "comment": "顺畅"}', encoding="utf-8")
+            self.assertEqual(
+                cli.main(["record-callback", str(task_dir), "--editor-file", str(ed_reply), "--reader-file", str(rd_reply)]),
+                0,
+            )
+
+            # Test --guard-dir directory collection with fenced replies
+            self.assertEqual(cli.main(["prepare-guard", str(task_dir)]), 0)
+            gdir = w / "guard_replies"
+            gdir.mkdir()
+            (gdir / "editor_fwd.md").write_text('```json\n{"winner": "Sample_2", "reason": "更净"}\n```', encoding="utf-8")
+            (gdir / "editor_rev.txt").write_text('{"winner": "Sample_1", "reason": "更准"}', encoding="utf-8")
+            (gdir / "reader_fwd.json").write_text('{"winner": "Sample_2", "reason": "更顺"}', encoding="utf-8")
+            (gdir / "reader_rev.md").write_text('结论：{"winner": "Sample_1", "reason": "好读"}', encoding="utf-8")
+            out_txt = w / "final.txt"
+            self.assertEqual(
+                cli.main(["finalize", str(task_dir), "--guard-dir", str(gdir), "--out", str(out_txt)]),
+                0,
+            )
+            self.assertEqual(cli.load_state(task_dir)["final"]["adopted"], "v2")
+            self.assertLess((task_dir / "state.json").stat().st_size, 10000)
+
+    def test_verse_typesetting_auto_toc_single_pass_tokens_and_colophon_dedup(self) -> None:
+        rap_ms = (
+            "一盏油灯五道闩\n\n"
+            "引子 · 冷拍重鼓开场\n\n"
+            "西行大半，荒山驿馆，灵山连夜飞来除名严令——\n"
+            "香火收紧、莲台缺座，四众一马，必须划掉一个不等天明！\n\n"
+            "* * *\n\n"
+            "唐僧 · 慢拍木鱼低音\n\n"
+            "门闩落死，油灯挑暗。\n"
+            "包袱里压着通关文牒，哪怕遇到 __INITIAL_TITLE__ 占位串也原样显示。\n\n"
+            "取经要的是万民认账。\n"
+            "大唐御印盖在纸上，西天功果记在灵山账上。\n\n"
+            "* * *\n\n"
+            "孙悟空 · 急拍破空密押\n\n"
+            "灯不用拨！老孙这双火眼夜里更亮堂。\n"
+            "一万三千五百斤铁棒往青砖上一钉！\n\n"
+            "路平嫌俺煞风景，风紧推俺去卖命。\n"
+            "这棒子难的不是打死，是脑门三寸等神仙喊留情！"
+        )
+        prose_speakers_ms = (
+            "驿站夜闩\n\n"
+            "唐僧：阿弥陀佛，这趟差事叫东土求经，不叫神仙押镖。\n\n"
+            "* * *\n\n"
+            "孙悟空：关起门来，俺老孙就不装合掌听经的乖相了。"
+        )
+        editions = [
+            {"key": "rap", "label": "说唱版", "short_label": "说唱版", "text": rap_ms},
+            {"key": "prose", "label": "散文版", "short_label": "散文版", "text": prose_speakers_ms},
+        ]
+        rendered = cli.build_eyecare_html(
+            kicker="LITBAR",
+            notes_lines=["测试版记第一条", "测试版记第二条"],
+            editions=editions,
+        )
+        # 1. Verse stanzas & auto-inferred TOC labels without manual act_notes
+        self.assertIn('class="verse-head sans">引子 · 冷拍重鼓开场</div>', rendered)
+        self.assertIn('class="verse-stanza"><p class="verse-line">', rendered)
+        self.assertIn('data-toc-label="引子 · 冷拍重鼓开场"', rendered)
+        self.assertIn('data-toc-label="唐僧 · 慢拍木鱼低音"', rendered)
+        # 2. Prose uniform speaker prefixes auto-inferred for TOC
+        self.assertIn('data-toc-label="第一席 · 唐僧"', rendered)
+        self.assertIn('data-toc-label="第二席 · 孙悟空"', rendered)
+        # 3. Single-pass token replacement safety: literal __INITIAL_TITLE__ inside manuscript is preserved
+        self.assertIn("哪怕遇到 __INITIAL_TITLE__ 占位串也原样显示", rendered)
+        # 4. Shared colophon deduplicated in static HTML (1 primary list + 1 secondary slot)
+        self.assertEqual(rendered.count('class="colophon-list"'), 1)
+        self.assertEqual(rendered.count('class="shared-colophon-slot"'), 1)
+
+        # 5. Repository link & anchor health check (when run inside full git repository)
+        if (cli.SKILL_ROOT / "README.md").exists() and (cli.SKILL_ROOT / "examples").exists():
+            import rebuild_examples as reb
+            self.assertEqual(reb.verify_repo_links(cli.SKILL_ROOT), [])
+
 
 if __name__ == "__main__":
     unittest.main()

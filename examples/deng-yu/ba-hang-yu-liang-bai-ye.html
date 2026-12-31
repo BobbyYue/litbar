@@ -599,6 +599,37 @@
       line-height: var(--lh); font-size: 0.95em; break-inside: avoid;
     }
 
+    /* Full-Length Lyric / Rap / Verse Anthology Stanzas (Baseline-Registered Flush Left) */
+    .verse-head {
+      height: calc(2 * var(--lh)); margin: 0;
+      display: flex; align-items: center;
+      font-size: 0.82em; font-weight: 600; color: var(--accent);
+      letter-spacing: 0.12em; user-select: none;
+      break-inside: avoid; break-after: avoid;
+    }
+    #reader-root.is-vertical .verse-head {
+      height: auto; width: calc(2 * var(--lh));
+      justify-content: flex-start; letter-spacing: 0.16em;
+    }
+    .verse-stanza {
+      margin: 0 0 var(--lh) 0; padding: 0;
+      break-inside: avoid;
+    }
+    #reader-root.is-vertical .verse-stanza {
+      margin: 0 0 0 1.35em;
+    }
+    .book-prose .verse-stanza p.verse-line {
+      margin: 0 !important;
+      text-indent: 0 !important;
+      text-align: left !important;
+      font-size: var(--fs);
+      line-height: var(--lh);
+      letter-spacing: 0.018em;
+    }
+    #reader-root:not(.is-paged):not(.is-vertical) .book-prose .verse-stanza p.verse-line {
+      line-height: 1.9;
+    }
+
     /* Ending Silence Ornament + Dedicated Back-Matter Colophon Leaf (封底独立版记页) */
     .end-ornament {
       height: calc(2 * var(--lh));
@@ -796,7 +827,7 @@
 </head>
 <body class="paged-lock">
   <div id="reader-root" class="is-paged" data-paper="stone" data-preset="weread" data-mode="paged" data-spread-cols="2" data-spacing="grid">
-    <nav class="studio-bar sans" id="studio-bar" aria-label="出版物五套版式打样切换台">
+    <nav class="studio-bar sans hidden" id="studio-bar" aria-label="出版物五套版式打样切换台">
       <div class="studio-inner">
         <div class="preset-tabs" role="tablist">
           <button type="button" class="preset-tab" data-preset-opt="weread" onclick="setPreset('weread')">★ 微信读书·双页对开（默认）</button>
@@ -828,10 +859,10 @@
               <div class="reading-flow serif" id="reading-flow">
             <section class="edition-pane" id="pane-main" data-edition="main" data-is-draft="0">
               <header class="title-page">
-                <div class="genre-stamp sans" aria-hidden="true">独立新特写 · 篇一 · 现代文学特辑</div>
+                <div class="genre-stamp sans" aria-hidden="true">LITBAR · 纪实人物特写 · 现代文学特辑</div>
                 <h1 class="book-title serif">八行与两百页</h1>
                 <div class="vertical-seal serif" aria-hidden="true">文学精排</div>
-                <p class="book-subtitle serif">从《锦瑟》八行到“人类可读版本”</p>
+                <p class="book-subtitle serif">从《锦瑟》八行、巴黎一周无笔记到“人类可读版本”</p>
                 <div class="title-rule" aria-hidden="true"></div>
                 <div class="title-meta-whisper sans">3,043 字 · 约 8 分钟</div>
               </header>
@@ -871,7 +902,7 @@
               <aside class="colophon-leaf sans" data-act-head="版记" data-toc-label="附 · 版记与审校记录">
                 <div class="colophon-head serif">版记</div>
                 <div class="colophon-stat">《八行与两百页》 · 全文 3,043 字 · 约 8 分钟阅读</div>
-                <ul class="colophon-list"><li>主要一手公开资料出处（原稿底本 + 交叉复核，检索与复核日期：2026-12-25）：</li><li>1. 原稿底本：BobbyYue/litbar `examples/deng-yu/README.md`《邓煜：以数学为生》及其所列一手报道</li><li>2. 《N面邓煜》（宝安湾刊本，陈雅华博客与亲友老师回忆）</li><li>3. Jordana Cepelewicz, &quot;Yu Deng Wins the Fields Medal for Connecting Micro and Macro Worlds&quot;, Quanta Magazine (2026-07-23)</li><li>4. Leila Sloman, &quot;Epic Effort to Ground Physics in Math Opens Up the Secrets of Time&quot;, Quanta Magazine (2025-06-11)</li><li>5. 汤涛，《诗心藏浩海，妙算透穹苍》（《数学文化》2026）</li><li>6. 《每日经济新闻》2026 年 7–8 月对话邓煜及同窗同行报道</li><li>7. 央视《面对面》2026 年邓煜访谈文字实录、观察者网与北京大学校友网 2026 年专访</li><li>8. 中国科学技术大学校友总会、DeepTech 深科技 2025–2026 年马骁专访</li></ul>
+                <ul class="colophon-list" id="litbar-primary-colophon"><li>《锦瑟》、芝加哥空客厅、蛇口棋盘题、纽约漫画与巴黎一周无笔记：Quanta · Jordana Cepelewicz 访邓煜、亲友与同行（2026-07-23）</li><li>七律自嘲、《长滩听海》与“洞天石扉，訇然中开”：汤涛 ·《诗心藏浩海，妙算透穹苍》；观察者网专访；北京大学校友网专访</li><li>波湍流、希尔伯特第六问题与马骁入伙：Quanta · Leila Sloman（2025-06-11）；中国科大校友总会马骁回忆；DeepTech 对话马骁</li><li>2026 年菲尔兹奖与对 AI 证明的态度：每日经济新闻 · 对话邓煜；央视《面对面》</li></ul>
               </aside>
             </section>
               </div>
@@ -1878,6 +1909,15 @@
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => { if (currentMode === 'paged') recalcPages(null); });
+    }
+
+    const primaryColophon = document.getElementById('litbar-primary-colophon');
+    if (primaryColophon) {
+      document.querySelectorAll('.shared-colophon-slot').forEach(slot => {
+        const clone = primaryColophon.cloneNode(true);
+        clone.removeAttribute('id');
+        slot.replaceWith(clone);
+      });
     }
 
     applyFontRaw(currentFont);

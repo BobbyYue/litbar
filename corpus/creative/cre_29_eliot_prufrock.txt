@@ -4,17 +4,14 @@
 
 The Love Song of J. Alfred Prufrock
 
-
-  _S’io credesse che mia risposta fosse
+_S’io credesse che mia risposta fosse
   A persona che mai tornasse al mondo,
   Questa fiamma staria senza piu scosse.
   Ma perciocche giammai di questo fondo
   Non torno vivo alcun, s’i’odo il vero,
   Senza tema d’infamia ti rispondo._
 
-
-
- Let us go then, you and I,
+Let us go then, you and I,
  When the evening is spread out against the sky
  Like a patient etherized upon a table;
  Let us go, through certain half-deserted streets,
@@ -27,10 +24,10 @@ The Love Song of J. Alfred Prufrock
  Oh, do not ask, “What is it?”
  Let us go and make our visit.
 
- In the room the women come and go
+In the room the women come and go
  Talking of Michelangelo.
 
- The yellow fog that rubs its back upon the window-panes,
+The yellow fog that rubs its back upon the window-panes,
  The yellow smoke that rubs its muzzle on the window-panes,
  Licked its tongue into the corners of the evening,
  Lingered upon the pools that stand in drains,
@@ -39,7 +36,7 @@ The Love Song of J. Alfred Prufrock
  And seeing that it was a soft October night,
  Curled once about the house, and fell asleep.
 
- And indeed there will be time
+And indeed there will be time
  For the yellow smoke that slides along the street,
  Rubbing its back upon the window-panes;
  There will be time, there will be time
@@ -52,10 +49,10 @@ The Love Song of J. Alfred Prufrock
  And for a hundred visions and revisions,
  Before the taking of a toast and tea.
 
- In the room the women come and go
+In the room the women come and go
  Talking of Michelangelo.
 
- And indeed there will be time
+And indeed there will be time
  To wonder, “Do I dare?” and, “Do I dare?”
  Time to turn back and descend the stair,
  With a bald spot in the middle of my hair--
@@ -68,7 +65,7 @@ The Love Song of J. Alfred Prufrock
  In a minute there is time
  For decisions and revisions which a minute will reverse.
 
- For I have known them all already, known them all:
+For I have known them all already, known them all:
  Have known the evenings, mornings, afternoons,
  I have measured out my life with coffee spoons;
  I know the voices dying with a dying fall
@@ -82,7 +79,7 @@ The Love Song of J. Alfred Prufrock
  To spit out all the butt-ends of my days and ways?
    And how should I presume?
 
- And I have known the arms already, known them all--
+And I have known the arms already, known them all--
  Arms that are braceleted and white and bare
  (But in the lamplight, downed with light brown hair!)
  Is it perfume from a dress
@@ -91,18 +88,18 @@ The Love Song of J. Alfred Prufrock
    And should I then presume?
    And how should I begin?
 
-           *         *         *         *
+*         *         *         *
 
- Shall I say, I have gone at dusk through narrow streets
+Shall I say, I have gone at dusk through narrow streets
  And watched the smoke that rises from the pipes
  Of lonely men in shirt-sleeves, leaning out of windows? ...
 
- I should have been a pair of ragged claws
+I should have been a pair of ragged claws
  Scuttling across the floors of silent seas.
 
-           *         *         *         *
+*         *         *         *
 
- And the afternoon, the evening, sleeps so peacefully!
+And the afternoon, the evening, sleeps so peacefully!
  Smoothed by long fingers,
  Asleep ... tired ... or it malingers,
  Stretched on the floor, here beside you and me.
@@ -115,7 +112,7 @@ The Love Song of J. Alfred Prufrock
  And I have seen the eternal Footman hold my coat, and snicker,
  And in short, I was afraid.
 
- And would it have been worth it, after all,
+And would it have been worth it, after all,
  After the cups, the marmalade, the tea,
  Among the porcelain, among some talk of you and me,
  Would it have been worth while,
@@ -128,7 +125,7 @@ The Love Song of J. Alfred Prufrock
    Should say: “That is not what I meant at all;
    That is not it, at all.”
 
- And would it have been worth it, after all,
+And would it have been worth it, after all,
  Would it have been worth while,
  After the sunsets and the dooryards and the sprinkled streets,
  After the novels, after the teacups, after the skirts that trail along the
@@ -142,9 +139,9 @@ The Love Song of J. Alfred Prufrock
    “That is not it at all,
    That is not what I meant, at all.”
 
-           *         *         *         *
+*         *         *         *
 
- No! I am not Prince Hamlet, nor was meant to be;
+No! I am not Prince Hamlet, nor was meant to be;
  Am an attendant lord, one that will do
  To swell a progress, start a scene or two,
  Advise the prince; no doubt, an easy tool,
@@ -154,16 +151,16 @@ The Love Song of J. Alfred Prufrock
  At times, indeed, almost ridiculous--
  Almost, at times, the Fool.
 
- I grow old ... I grow old ...
+I grow old ... I grow old ...
  I shall wear the bottoms of my trousers rolled.
 
- Shall I part my hair behind? Do I dare to eat a peach?
+Shall I part my hair behind? Do I dare to eat a peach?
  I shall wear white flannel trousers, and walk upon the beach.
  I have heard the mermaids singing, each to each.
 
- I do not think that they will sing to me.
+I do not think that they will sing to me.
 
- I have seen them riding seaward on the waves
+I have seen them riding seaward on the waves
  Combing the white hair of the waves blown back
  When the wind blows the water white and black.
  We have lingered in the chambers of the sea

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0 - 2026-12-31
+
+- **Expand built-in modern & Nobel full-text corpus from 75 to 105 works (`35` per genre, `0` classical Chinese)**: add 30 authentic modern vernacular Chinese and world/Nobel originals (`10` `fiction`, `10` `profile`, `10` `creative`), lifting **Nobel Laureates from 32 to 42** (`46` Nobel works) and **modern Chinese (`zh`) exemplars from 19 to 31** (adding 萧红、老舍、朱自清、胡适、郁达夫、蔡元培、闻一多、徐志摩、戴望舒、许地山、芥川龙之介白话译本 alongside J. M. Coetzee, Yasunari Kawabata, Abdulrazak Gurnah, Doris Lessing, Mario Vargas Llosa, Seamus Heaney, Saul Bellow, Joseph Brodsky, Louise Glück, Toni Morrison, Sherwood Anderson, Ambrose Bierce, H. G. Wells, Charles Darwin, Walt Whitman, Henrik Ibsen, and G. K. Chesterton).
+- **Introduce 3×5 = 15-category style taxonomy & style-aware CLI routing (`config/style_taxonomy.json`)**: classify all 105 works into 15 style shelves (`>= 5` works per style across `iceberg_minimal`, `urban_intimacy`, `irony_structure`, `allegory_speculative`, `sensory_prose`, `scientist_craft`, `intimate_memoir`, `field_witness`, `iconoclast_study`, `archive_trace`, `rhythm_lyric_rap`, `stage_duel_voice`, `satire_roast`, `logic_essay`, and `manifesto_oration`); support `--style auto|<style_id>` in `init` and `add-exemplar`, `--style <style_id>` and `--group-by-style` in `list-corpus`, prompt-based style auto-detection and recommendation boosting, and style-grouped shelves in `study_exemplars.prompt.md`.
+- **Progressive-disclosure `SKILL.md` slimming & wiki-license hygiene guard**: keep `SKILL.md` concise (~60 lines) by housing the 15-style catalog in `references/exemplar-learning.md`, strip residual Wikisource public-domain license footers across corpus texts, and reject license boilerplate leaks in `validate_exemplar_quality()`.
+
 ## 3.0.1 - 2026-12-31
 
 - **Modularize CLI & externalize reader template (`scripts/litbar_core/` + `assets/reader_template.html` + `config/scan_signals.json`)**: split the 4,089-line monolithic `scripts/litbar_cli.py` into `scanner.py`, `corpus.py`, `pipeline.py`, and `renderer.py` while keeping `scripts/litbar_cli.py` 100% backward-compatible; externalize the 1,882-line HTML/CSS/JS reader template with lazy loading and single-pass regex token substitution.

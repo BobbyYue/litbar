@@ -8,10 +8,16 @@ import json
 import sys
 
 from litbar_core.corpus import (
+    STYLE_TAXONOMY_PATH,
     cmd_add_exemplar,
     cmd_list_corpus,
+    detect_preferred_styles,
+    get_all_style_map,
+    get_genre_styles,
+    infer_style_for_record,
     length_tier_of,
     load_manifest,
+    load_style_taxonomy,
     recommend_from_corpus,
     save_manifest,
     validate_exemplar_quality,
@@ -85,6 +91,7 @@ __all__ = [
     "PRESET_KEYS",
     "SIGNALS_CONFIG_PATH",
     "SKILL_ROOT",
+    "STYLE_TAXONOMY_PATH",
     "TEMPLATE_PATH",
     "TRACKS",
     "_render_manuscript_blocks",
@@ -114,14 +121,19 @@ __all__ = [
     "count_non_ws",
     "default_reviewer_personas",
     "detect_cross_cut_collisions",
+    "detect_preferred_styles",
     "detect_track_and_genre",
     "format_tuning_forks",
+    "get_all_style_map",
+    "get_genre_styles",
     "get_latin_orders",
     "get_reader_template",
+    "infer_style_for_record",
     "length_tier_of",
     "load_manifest",
     "load_signal_patterns",
     "load_state",
+    "load_style_taxonomy",
     "load_tolerant_json_file",
     "main",
     "normalize_for_substring",
@@ -147,6 +159,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_lc = sub.add_parser("list-corpus", help="List full-text original masterpieces in LitBar corpus")
     p_lc.add_argument("--corpus-dir", default=str(DEFAULT_CORPUS_DIR))
     p_lc.add_argument("--genre")
+    p_lc.add_argument("--style", help="Filter by 15-category style ID (e.g. rhythm_lyric_rap, iceberg_minimal)")
+    p_lc.add_argument("--group-by-style", action="store_true", help="Group output by genre/style category")
     p_lc.add_argument("--verbose", action="store_true")
     p_lc.add_argument("--check-minimums", action="store_true")
     p_lc.set_defaults(func=cmd_list_corpus)
@@ -154,6 +168,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ae = sub.add_parser("add-exemplar", help="Add a full-text original masterpiece into corpus")
     p_ae.add_argument("--corpus-dir", default=str(DEFAULT_CORPUS_DIR))
     p_ae.add_argument("--genre", required=True)
+    p_ae.add_argument("--style", default="auto", help="Style category ID within genre (default: auto-inferred)")
     p_ae.add_argument("--id", required=True)
     p_ae.add_argument("--title", required=True)
     p_ae.add_argument("--author", required=True)
@@ -167,6 +182,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("work_dir")
     p_init.add_argument("--track", choices=("auto",) + TRACKS, default="auto")
     p_init.add_argument("--genre", default="auto")
+    p_init.add_argument("--style", default="auto", help="Preferred style category ID (or 'auto' to detect from prompt)")
     p_init.add_argument("--corpus-dir", default=str(DEFAULT_CORPUS_DIR))
     p_init.add_argument("--prompt-file", required=True)
     p_init.add_argument("--source-file")

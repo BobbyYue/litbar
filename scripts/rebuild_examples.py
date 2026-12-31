@@ -270,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
         rebuilt = rebuild_v3_showcases(REPO_ROOT)
         print(f"Rebuilt {len(rebuilt)} showcase HTML files cleanly: {rebuilt}")
     else:
-        print("Repository links, anchors, and 75-work corpus verified OK.")
+        print("Repository links, anchors, and 105-work / 15-style corpus verified OK.")
     return 0
 
 

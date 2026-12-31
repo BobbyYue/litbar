@@ -402,14 +402,30 @@ class LitBarV3CorpusAndLiveStudyTests(unittest.TestCase):
         )
         self.assertEqual(clean, [])
 
-    def test_all_75_corpus_files_pass_strict_hygiene_and_stub_rejection(self) -> None:
+    def test_all_105_corpus_files_pass_strict_hygiene_and_15_style_coverage(self) -> None:
         manifest = cli.load_manifest()
-        self.assertEqual(manifest["total_exemplars"], 75)
+        self.assertEqual(manifest["total_exemplars"], 105)
+        self.assertEqual(manifest["counts_by_genre"], {"creative": 35, "fiction": 35, "profile": 35})
+        self.assertEqual(manifest["classical_chinese_count"], 0)
+        self.assertGreaterEqual(manifest["nobel_laureates_count"], 42)
+
+        all_styles = cli.get_all_style_map()
+        self.assertEqual(len(all_styles), 15)
+        counts_by_style = manifest.get("counts_by_style", {})
+        for style_id, st_info in all_styles.items():
+            self.assertGreaterEqual(
+                counts_by_style.get(style_id, 0),
+                5,
+                f"Style '{style_id}' has fewer than 5 works ({counts_by_style.get(style_id, 0)})",
+            )
+
         for rec in manifest["exemplars"]:
             rel = rec["path"]
             fp = cli.DEFAULT_CORPUS_DIR / rel
             self.assertTrue(fp.exists(), f"Missing corpus file: {rel}")
             self.assertTrue(all(ord(c) < 128 for c in fp.name), f"Non-ASCII filename: {rel}")
+            self.assertIn(rec.get("style"), all_styles, f"Missing/invalid style on {rel}")
+            self.assertEqual(all_styles[rec["style"]]["genre"], rec["genre"], f"Cross-genre style mismatch on {rel}")
             raw = fp.read_text(encoding="utf-8")
             cli.validate_exemplar_quality(raw, path_hint=rel)
             self.assertEqual(cli.sha256_text(raw), rec["sha256"], f"SHA256 drift on {rel}")
@@ -420,7 +436,7 @@ class LitBarV3CorpusAndLiveStudyTests(unittest.TestCase):
         self.assertIn("Once upon a midnight dreary", raven)
         self.assertIn("Shall be lifted--nevermore!", raven)
 
-        # Wiki interwiki / disambiguation stubs must be rejected
+        # Wiki interwiki / disambiguation stubs and license boilerplate leaks must be rejected
         wiki_stub = (
             "【篇名】Stub\n【作者】Anon\n【来源】wiki\n\n"
             + "Edition list and disambiguation index.\n" * 6
@@ -430,12 +446,51 @@ class LitBarV3CorpusAndLiveStudyTests(unittest.TestCase):
             cli.validate_exemplar_quality(wiki_stub, path_hint="creative/stub.txt")
         with self.assertRaises(ValueError):
             cli.validate_exemplar_quality("正常正文内容。" * 40, path_hint="fiction/中文文件名.txt")
+        with self.assertRaises(ValueError):
+            cli.validate_exemplar_quality(
+                "【篇名】Leak\n【作者】Anon\n【来源】wiki\n\n" + ("现代白话正文片段。" * 30) + "\nPublic domainPublic domainfalsefalse",
+                path_hint="fiction/leak.txt",
+            )
 
         # Top-5 recommendations must cap oversized (>18k chars) works at <= 2
         for gid in ("profile", "fiction", "creative"):
             rec, _ = cli.recommend_from_corpus(manifest, gid, "测试推荐配比", top_k=10)
             heavy_top5 = sum(1 for r in rec[:5] if r.get("char_count", 0) > 18000)
             self.assertLessEqual(heavy_top5, 2, f"Genre {gid} top-5 overloaded with {heavy_top5} >18k texts")
+
+    def test_15_style_taxonomy_filtering_and_prompt_routing(self) -> None:
+        # 1. list-corpus --style and --group-by-style filtering
+        self.assertEqual(cli.main(["list-corpus", "--style", "rhythm_lyric_rap"]), 0)
+        self.assertEqual(cli.main(["list-corpus", "--genre", "fiction", "--group-by-style"]), 0)
+        self.assertEqual(cli.main(["list-corpus", "--style", "nonexistent_style"]), 2)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            w = Path(tmp)
+            # 2. Explicit --style with --genre auto infers genre & groups study prompt by style shelves
+            p_sci = w / "p_sci.txt"
+            p_sci.write_text("写一个关于盲人国度里唯一明眼人的现代短篇故事。", encoding="utf-8")
+            d_sci = w / "task_sci"
+            self.assertEqual(
+                cli.main(["init", str(d_sci), "--style", "allegory_speculative", "--prompt-file", str(p_sci)]),
+                0,
+            )
+            st_sci = cli.load_state(d_sci)
+            self.assertEqual(st_sci["genre_id"], "fiction")
+            self.assertEqual(st_sci["matched_styles"], ["allegory_speculative"])
+            study_md = (d_sci / "prompts/study_exemplars.prompt.md").read_text(encoding="utf-8")
+            for f_style in cli.get_genre_styles("fiction"):
+                self.assertIn(f_style["id"], study_md)
+
+            # 3. Automatic prompt-based style detection boosts matching style into top-5 recommendations
+            p_rap = w / "p_rap.txt"
+            p_rap.write_text("写一段有强烈节奏和双押韵律的中文说唱 Cypher 词作。", encoding="utf-8")
+            d_rap = w / "task_rap"
+            self.assertEqual(cli.main(["init", str(d_rap), "--prompt-file", str(p_rap)]), 0)
+            st_rap = cli.load_state(d_rap)
+            self.assertEqual(st_rap["genre_id"], "creative")
+            self.assertIn("rhythm_lyric_rap", st_rap["matched_styles"])
+            rec_rap, _ = cli.recommend_from_corpus(cli.load_manifest(), "creative", p_rap.read_text(encoding="utf-8"), top_k=5)
+            self.assertGreaterEqual(sum(1 for r in rec_rap if r.get("style") == "rhythm_lyric_rap"), 3)
 
     def test_state_blob_deduplication_diff_callbacks_and_tolerant_json(self) -> None:
         # 1. Tolerant JSON parsing handles Markdown code fences, surrounding prose, and trailing commas

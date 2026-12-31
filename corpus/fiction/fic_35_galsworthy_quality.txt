@@ -79,15 +79,15 @@ MRS BUILDER.  There will be none with--Topping.
 
 BUILDER.  I don't know; she strikes me as--very French.
 
-     MRS BUILDER smiles and passes out.
+MRS BUILDER smiles and passes out.
 
-     BUILDER fills his second pipe.  He is just taking up the paper again
+BUILDER fills his second pipe.  He is just taking up the paper again
      when the door from the hall is opened, and the manservant TOPPING,
      dried, dark, sub-humorous, in a black cut-away, announces:
 
 TOPPING.  The Mayor, Sir, and Mr Harris!
 
-     THE MAYOR of Breconridge enters, He is clean-shaven, red-faced,
+THE MAYOR of Breconridge enters, He is clean-shaven, red-faced,
      light-eyed, about sixty, shrewd, poll-parroty, naturally jovial,
      dressed with the indefinable wrongness of a burgher; he is followed
      by his Secretary HARRIS, a man all eyes and cleverness.  TOPPING
@@ -102,11 +102,11 @@ HARRIS.  Good-morning, Sir.
 
 BUILDER.  Sit down-sit down!  Have a cigar!
 
-     The MAYOR takes a cigar HARRIS a cigarette from his own case.
+The MAYOR takes a cigar HARRIS a cigarette from his own case.
 
 BUILDER.  Well, Mayor, what's gone wrong with the works?
 
-     He and HARRIS exchange a look.
+He and HARRIS exchange a look.
 
 MAYOR.  [With his first puff]  After you left the Council the other day,
 Builder, we came to a decision.
@@ -180,9 +180,9 @@ his pins, but you find him on 'em again before you can say "Jack
 Robinson."  He may have his moments of aberration, but he's a sticker.
 Morning, Builder, morning!  Hope you'll say "yes."
 
-     He shakes hands and goes out, followed by HARRIS.
+He shakes hands and goes out, followed by HARRIS.
 
-     When the door is dosed BUILDER stands a moment quite still with a
+When the door is dosed BUILDER stands a moment quite still with a
      gratified smile on his face; then turns and scrutinises himself in
      the glass over the hearth.  While he is doing so the door from the
      dining-room is opened quietly and CAMILLE comes in.  BUILDER,
@@ -265,7 +265,7 @@ CAMILLE goes out.
 BUILDER.  [Turning to his chair]  Don't know about that woman--she's a
 tantalizer.
 
-     He compresses his lips, and is settling back into his chair, when
+He compresses his lips, and is settling back into his chair, when
      the door from the hall is opened and his daughter MAUD comes in; a
      pretty girl, rather pale, with fine eyes.  Though her face has a
      determined cast her manner at this moment is by no means decisive.
@@ -282,12 +282,12 @@ MAUD.  I always want money, of course; but--but--
 
 BUILDER.  [Pulling out a note-abstractedly]  Here's five pounds for you.
 
-     MAUD, advancing, takes it, then seems to find what she has come for
+MAUD, advancing, takes it, then seems to find what she has come for
      more on her chest than ever.
 
 BUILDER.  [Unconscious]  Will you take a letter for me?
 
-     MAUD sits down Left of table and prepares to take down the letter.
+MAUD sits down Left of table and prepares to take down the letter.
 
 [Dictating] "Dear Mr Mayor,--Referring to your call this morning, I have
 --er--given the matter very careful consideration, and though somewhat
@@ -324,7 +324,7 @@ BUILDER.  Why, you finished that two years ago!
 
 MAUD.  Well, call it a hobby, if you like, then, father.
 
-     She takes up the letter she brought in and seems on the point of
+She takes up the letter she brought in and seems on the point of
      broaching it.
 
 BUILDER.  Hobby?  Well, what is it?
@@ -428,15 +428,15 @@ MAUD.  And I'll bet you--No, I won't!
 BUILDER.  You'd better not.  Athene will come home, and only too glad to
 do it.  Ring for Topping and order the car at twelve.
 
-     As he opens the door to pass out, MAUD starts forward, but checks
+As he opens the door to pass out, MAUD starts forward, but checks
      herself.
 
 MAUD.  [Looking at her watch]  Half-past eleven!  Good heavens!
 
-     She goes to the bell and rings.  Then goes back to the table, and
+She goes to the bell and rings.  Then goes back to the table, and
      writes an address on a bit of paper.
 
-     TOPPING enters Right.
+TOPPING enters Right.
 
 TOPPING.  Did you ring, Miss?
 
@@ -464,17 +464,15 @@ Any answer?
 
 MAUD.  No.
 
-     TOPPING nods his head and goes out.
+TOPPING nods his head and goes out.
 
 MAUD.  [To herself] Well, it's all I can do.
 
-     She stands, considering, as the CURTAIN falls.
-
-
+She stands, considering, as the CURTAIN falls.
 
 SCENE II
 
-     The Studio, to which are attached living rooms, might be rented at
+The Studio, to which are attached living rooms, might be rented at
      eighty pounds a year--some painting and gear indeed, but an air of
      life rather than of work.  Things strewn about.  Bare walls, a
      sloping skylight, no windows; no fireplace visible; a bedroom door,
@@ -535,12 +533,12 @@ ANNIE.  Oh!  yes, Sir.
 TOPPING.  Keep your head.  I must hop it.  From Miss  Maud  Builder.
 "Look  out!  Father  is coming."
 
-     He nods, turns and goes, pulling the door to behind him.  ANNIE
+He nods, turns and goes, pulling the door to behind him.  ANNIE
      stands "baff" for a moment.
 
 ANNIE.  Ah!
 
-     She goes across to the bedroom on the Right, and soon returns with a
+She goes across to the bedroom on the Right, and soon returns with a
      suit of pyjamas, a toothbrush, a pair of slippers and a case of
      razors, which she puts on the table, and disappears into the
      kitchen.  She reappears with a bread pan, which she deposits in the
@@ -553,7 +551,7 @@ ANNIE.  Ah!
 
 ANNIE.  Vexin' and provokin'!  [Knocker again.  She opens the door] Oh!
 
-     MR and MRS BUILDER enter.
+MR and MRS BUILDER enter.
 
 BUILDER.  Mr and Mrs Builder.  My daughter in?
 
@@ -587,7 +585,7 @@ you can go.
 
 ANNIE.  Thank you, ma'am.
 
-     She turns and hurries out into the kitchen, Left.  BUILDER gazes
+She turns and hurries out into the kitchen, Left.  BUILDER gazes
      after her, and MRS BUILDER gazes at BUILDER with her faint smile.
 
 BUILDER.  [After the girl is gone]  Quaint and Dutch--pretty little
@@ -622,11 +620,11 @@ pretext.  We shall be having Maud wanting to cut loose next.  She's very
 restive.  Still, I oughtn't to have had that scene with Athene.  I ought
 to have put quiet pressure.
 
-     MRS BUILDER Smiles.
+MRS BUILDER Smiles.
 
 BUILDER.  What are you smiling at?
 
-     MRS BUILDER shrugs her shoulders.
+MRS BUILDER shrugs her shoulders.
 
 Look at this--Cigarettes!  [He examines the brand on the box] Strong,
 very--and not good!  [He opens the door]  Kitchen!  [He shuts it,
@@ -634,13 +632,13 @@ crosses, and opens the door, Right]  Bedroom!
 
 MRS BUILDER.  [To his disappearing form]  Do you think you ought, John?
 
-     He has disappeared, and she ends with an expressive movement of her
+He has disappeared, and she ends with an expressive movement of her
      hands, a long sigh, and a closing of her eyes.  BUILDER'S peremptory
      voice is heard: "Julia!"
 
 What now?
 
-     She follows into the bedroom.  The maid ANNIE puts her head out of
+She follows into the bedroom.  The maid ANNIE puts her head out of
      the kitchen door; she comes out a step as if to fly; then, at
      BUILDER'S voice, shrinks back into the kitchen.
 
@@ -678,7 +676,7 @@ another look--[He is going towards the bedroom when the sound of a
 latchkey in the outer door arrests him.  He puts the strop and brush
 behind his back, and adds in a low voice]  Here she is!
 
-     MRS BUILDER has approached him, and they have both turned towards
+MRS BUILDER has approached him, and they have both turned towards
      the opening door.  GUY HERRINGHAME comes in.  They are a little out
      of his line of sight, and he has shut the door before he sees them.
      When he does, his mouth falls open, and his hand on to the knob of
@@ -705,7 +703,7 @@ BUILDER.  Will you kindly tell me why your sister signs her drawings by
 the name of my daughter, Athene Builder--and has a photograph of my wife
 hanging there?
 
-     The YOUNG MAN looks at MRS BUILDER and winces, but recovers himself.
+The YOUNG MAN looks at MRS BUILDER and winces, but recovers himself.
 
 GUY.  [Boldly]  As a matter of fact this is my sister's studio; she's in
 France--and has a friend staying here.
@@ -742,7 +740,7 @@ GUY.  Guy Herringhame.
 
 BUILDER.  Do you live here?
 
-     Guy makes no sign.
+Guy makes no sign.
 
 MRS BUILDER.  [To Guy]  I think you had better go.
 
@@ -832,7 +830,7 @@ GUY.  [To ATHENE, sotto voce] He's not safe.
 
 ATHENE.  Oh! yes; go on.
 
-     Guy follows MRS BUILDER, and after hesitation at the door they go
+Guy follows MRS BUILDER, and after hesitation at the door they go
      out into the bedroom.
 
 BUILDER.  Now then!

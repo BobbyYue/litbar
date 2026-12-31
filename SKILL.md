@@ -26,8 +26,8 @@ description: "现代文学与创意写作、审稿去 AI 味技能（小说散�
 ```bash
 CLI=~/.agents/skills/litbar/scripts/litbar_cli.py
 
-# 1. 初始化任务（race 轨会自动从 corpus/manifest.json 输出推荐书单与 study_record_template.json）
-python3 "$CLI" init <work-dir> --track auto --genre auto --prompt-file prompt.txt [--source-file dossier.md] [--max-chars 4500]
+# 1. 初始化任务（race 轨自动按 3×5=15 类风格识别对口原著并输出推荐书单；亦可显式指定 --style <style_id>）
+python3 "$CLI" init <work-dir> --track auto --genre auto [--style auto|<style_id>] --prompt-file prompt.txt [--source-file dossier.md] [--max-chars 4500]
 
 # 2. [仅 race 轨] 并行 read_file 通读 >=5 篇对口原著全文（跨 >=3 位作者；外部原著可用 add-exemplar 入库）
 python3 "$CLI" record-study <work-dir> --study-file study_record.json
@@ -53,6 +53,6 @@ python3 "$CLI" render-html --text output/<作品名>/<作品名>.txt --out outpu
 
 ## 3. 交付与版式路由边界
 
-- **书单动态查询**：不要凭记忆猜书库路径，书目以 `init` 生成的候选单或 `python3 "$CLI" list-corpus [--genre <genre>]` 为准。
+- **书单与 15 类风格动态查询**：不要凭记忆猜书库路径，书目以 `init` 生成的分风格书架或 `python3 "$CLI" list-corpus [--genre <genre>] [--style <style_id>] [--group-by-style]` 为准（15 类风格对照表见 [references/exemplar-learning.md](references/exemplar-learning.md)）。
 - **纪实人物硬红线（`profile`）**：必须拉取精读一手专访/原声全文（禁只看二手摘要），严禁虚构事实，全文采访话筒句 `<= 2` 处且零喜报套话（详见 [references/exemplar-learning.md](references/exemplar-learning.md) 第四节）。
 - **多版式精排与面板同步**：用户指定特定刊物风格或同台打样（`classic`《收获》单栏 / `duku`《读库》眉注 / `modern`《单读》杂志 / `vertical` 洪范直排 / `--showcase`）时，按需查阅 [出版物精排规范](references/publication-typesetting.md)。在支持 Artifact 面板的宿主中，同步用原生 `write_file` / `edit_file`（`ArtifactMetadata: {UserFacing: true, RequestFeedback: false}`）将 HTML 写入会话 Artifact 目录。

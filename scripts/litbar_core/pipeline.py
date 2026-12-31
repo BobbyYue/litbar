@@ -9,6 +9,9 @@ import re
 from typing import Any
 
 from .corpus import (
+    detect_preferred_styles,
+    get_all_style_map,
+    get_genre_styles,
     length_tier_of,
     load_manifest,
     recommend_from_corpus,
@@ -189,6 +192,7 @@ def build_live_study_prompt(
     user_prompt: str,
     recommended: list[dict],
     full_pool: list[dict],
+    matched_styles: list[dict] | None = None,
 ) -> dict[str, str]:
     is_nonfiction = genre_id == "profile" or bool(re.search(r"特写|传记|非虚构|纪实|特稿|调查报道", user_prompt))
     study_template = {
@@ -242,28 +246,62 @@ def build_live_study_prompt(
         abs_p = (corpus_dir / r["path"]).resolve()
         nobel_badge = " [诺贝尔文学奖]" if r.get("nobel") else ""
         tier = length_tier_of(r.get("char_count", 0))
+        st_badge = f"【{r.get('style_name', r.get('style', ''))}】" if r.get("style") else ""
         rec_lines.append(
-            f"{i}. `{r['id']}` | 《{r['title']}》— {r['author']}{nobel_badge} [{r['lang']}, {r['char_count']}字/{tier}] 标签:{','.join(r.get('tags', []))}\n"
+            f"{i}. `{r['id']}` | {st_badge}《{r['title']}》— {r['author']}{nobel_badge} [{r['lang']}, {r['char_count']}字/{tier}] 标签:{','.join(r.get('tags', []))}\n"
             f"   全文路径: `{abs_p}`"
         )
-    all_lines = [
-        f"- `{r['id']}`: 《{r['title']}》（{r['author']}{' · 诺奖' if r.get('nobel') else ''}，{r['char_count']}字） -> `{(corpus_dir / r['path']).resolve()}`"
-        for r in full_pool
-    ]
+
+    # Group full genre pool by style category so the agent can pick or blend styles cleanly
+    g_styles = get_genre_styles(genre_id)
+    grouped_blocks: list[str] = []
+    if g_styles:
+        placed_ids: set[str] = set()
+        for st in g_styles:
+            st_items = [r for r in full_pool if r.get("style") == st["id"]]
+            if not st_items:
+                continue
+            for r in st_items:
+                placed_ids.add(r["id"])
+            lines = [
+                f"  - `{r['id']}`: 《{r['title']}》（{r['author']}{' · 诺奖' if r.get('nobel') else ''}，{r['lang']}，{r['char_count']}字） -> `{(corpus_dir / r['path']).resolve()}`"
+                for r in st_items
+            ]
+            grouped_blocks.append(
+                f"#### [{st['id']}] {st['label']}（{len(st_items)} 篇）— {st.get('description', '')}\n" + "\n".join(lines)
+            )
+        leftover = [r for r in full_pool if r["id"] not in placed_ids]
+        if leftover:
+            lines = [
+                f"  - `{r['id']}`: 《{r['title']}》（{r['author']}，{r['char_count']}字） -> `{(corpus_dir / r['path']).resolve()}`"
+                for r in leftover
+            ]
+            grouped_blocks.append("#### [other] 其他扩展原著\n" + "\n".join(lines))
+        pool_block = "\n\n".join(grouped_blocks)
+    else:
+        all_lines = [
+            f"- `{r['id']}`: 《{r['title']}》（{r['author']}{' · 诺奖' if r.get('nobel') else ''}，{r['char_count']}字） -> `{(corpus_dir / r['path']).resolve()}`"
+            for r in full_pool
+        ]
+        pool_block = "\n".join(all_lines) if all_lines else "（空）"
 
     rec_block = "\n".join(rec_lines) if rec_lines else "（当前题材库暂无预置篇目，请先从网络拉取 >=5 篇经典原著全文并用 add-exemplar 入库后阅读）"
-    pool_block = "\n".join(all_lines) if all_lines else "（空）"
+    style_hint = ""
+    if matched_styles:
+        st_names = " + ".join(f"`{s['id']}`（{s['label']}）" for s in matched_styles)
+        style_hint = f"\n【自动匹配的目标风格流派】：{st_names}（推荐从主匹配风格选 3–4 篇，再跨相邻风格搭 1–2 篇互补声部）\n"
 
     body = (
         f"# 每次必读原著自学习任务（{genre_name} · 严禁跳过原著直接套口诀！）\n\n"
         "【硬性门禁】本任务已彻底关闭“静态规则卡捷径”。在进入三切口起草前，你必须：\n"
-        f"1. 从下方原著全文库（共 {len(full_pool)} 篇）中挑选最契合【本次具体人物/题材气质】的 **至少 {MIN_EXEMPLARS_PER_RUN} 篇原著**（覆盖 **至少 {MIN_DISTINCT_AUTHORS_PER_RUN} 位不同作者**；若外部有更贴切的名作，也可现抓全文通过 `add-exemplar` 入库）；\n"
+        f"1. 从下方按风格分类的原著全文库（本类共 {len(full_pool)} 篇）中挑选最契合【本次具体人物/题材与风格气质】的 **至少 {MIN_EXEMPLARS_PER_RUN} 篇原著**（覆盖 **至少 {MIN_DISTINCT_AUTHORS_PER_RUN} 位不同作者**；若外部有更贴切的名作，也可现抓全文通过 `add-exemplar` 入库）；\n"
         "2. **真正调用 `read_file` 并行打开这 >=5 篇原著的完整原文通读**，感受真名作的开篇镜头、材料砍削比例、句子呼吸与收尾轻重；\n"
         "3. 从每篇读过的原著里**原封不动摘出一段 >=25 字的真实代表性原文（`verbatim_quote`）**作为本轮起草与盲选的“语感音叉”（`record-study` 会逐字做文件子串校验，未读硬编必被程序拦截报错！）；\n"
-        "4. 跨作者抽取出专门针对**本次具体题目**的结构骨相（`task_bones`）与 **3 个本篇量身定制的互斥切口（`cuts`）**，填写 JSON 并运行 `litbar_cli.py record-study <work_dir> --study-file <json>` 解锁三切口起草。\n\n"
+        "4. 跨作者抽取出专门针对**本次具体题目**的结构骨相（`task_bones`）与 **3 个本篇量身定制的互斥切口（`cuts`）**，填写 JSON 并运行 `litbar_cli.py record-study <work_dir> --study-file <json>` 解锁三切口起草。\n"
+        f"{style_hint}\n"
         f"=== 用户本次写作请求 ===\n{user_prompt}\n\n"
-        f"=== 按题材气质与短中长均衡推荐的原著全文候选（Top {len(recommended)}） ===\n{rec_block}\n\n"
-        f"=== 本题材完整原著全文库目录（共 {len(full_pool)} 篇，可自由替换选读） ===\n{pool_block}\n\n"
+        f"=== 按风格流派与短中长均衡优先推荐的原著候选（Top {len(recommended)}） ===\n{rec_block}\n\n"
+        f"=== 本题材完整原著全文库（共 {len(full_pool)} 篇 · 按 5 大风格流派归类，可按需自由选配） ===\n{pool_block}\n\n"
         f"=== study_record.json 提交模板（已生成于 {tpl_path}） ===\n"
         f"{json.dumps(study_template, ensure_ascii=False, indent=2)}\n"
     )
@@ -426,18 +464,30 @@ def cmd_init(args: argparse.Namespace) -> int:
     prompt_text = Path(args.prompt_file).read_text(encoding="utf-8").strip()
     source_text = Path(args.source_file).read_text(encoding="utf-8").strip() if args.source_file else None
 
+    req_style = getattr(args, "style", "auto") or "auto"
+    if req_style != "auto" and args.genre == "auto":
+        all_styles = get_all_style_map()
+        if req_style not in all_styles:
+            raise ValueError(f"Unknown style '{req_style}'. Valid styles: {sorted(all_styles.keys())}")
+        inferred_genre = all_styles[req_style]["genre"]
+    else:
+        inferred_genre = args.genre
+
     track, genre_id, genre_name = detect_track_and_genre(
         prompt_text,
         bool(source_text),
         requested_track=args.track,
-        requested_genre=args.genre,
+        requested_genre=inferred_genre,
     )
+    matched_styles = detect_preferred_styles(genre_id, prompt_text, requested_style=req_style) if track == "race" else []
 
     state = {
         "version": 3,
         "track": track,
         "genre_id": genre_id,
         "genre_name": genre_name,
+        "requested_style": req_style,
+        "matched_styles": [s["id"] for s in matched_styles],
         "corpus_dir": str(corpus_dir),
         "prompt": prompt_text,
         "source_text": source_text,
@@ -455,8 +505,17 @@ def cmd_init(args: argparse.Namespace) -> int:
     }
 
     if track == "race":
-        rec, full_pool = recommend_from_corpus(manifest, genre_id, prompt_text, top_k=10)
-        generated = build_live_study_prompt(work_dir, corpus_dir, genre_id, genre_name, prompt_text, rec, full_pool)
+        rec, full_pool = recommend_from_corpus(manifest, genre_id, prompt_text, top_k=10, preferred_style=req_style)
+        generated = build_live_study_prompt(
+            work_dir,
+            corpus_dir,
+            genre_id,
+            genre_name,
+            prompt_text,
+            rec,
+            full_pool,
+            matched_styles=matched_styles,
+        )
     elif track == "trim":
         base_txt = source_text if source_text else prompt_text
         sc = scan_text(base_txt)
@@ -473,6 +532,7 @@ def cmd_init(args: argparse.Namespace) -> int:
                 "track": track,
                 "genre_id": genre_id,
                 "genre_name": genre_name,
+                "matched_styles": [{"id": s["id"], "label": s["label"]} for s in matched_styles],
                 "requires_live_exemplar_reading": track == "race",
                 "min_exemplars_to_read": MIN_EXEMPLARS_PER_RUN if track == "race" else 0,
                 "prompts": generated,

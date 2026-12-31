@@ -1,78 +1,58 @@
 ---
 name: litbar
-description: "LitBar（文学线 · 诺奖与现代名作实读 × 普通读者与专业编辑双席位盲选统一版）：彻底取消静态写作规则卡捷径，内置三大题材（纪实人物特写 profile / 虚构小说与散文 fiction / 高张力创意表达·杂文吐槽·戏剧对白·音乐词作 creative）各 20+ 篇、合计 70+ 篇全现代白话与世界现当代名家（以 25+ 位诺贝尔文学奖得主为核心，零文言文）原著全文库（corpus/）。每次创作强制先选读 >=5 篇对口原著全文（跨 >=3 位不同作者，经原文子串硬核验），携带真实原著音叉片段现场定制本篇 3 个互斥切口，再经【3位普通目标读者（零理论先验直觉票）+ 3位不同职能专业编辑（原著标尺把关票）】双拉丁方等权盲选、单向减法除草、最多3轮原班评委回访销项与双视角正反双盲守门（防越改越干巴）产出定稿；默认交付微信读书双页仿真对开精排 HTML（540ms 3D 书脊平缓翻页 + 地脚对称页码翻页栏，内置《收获》单栏、《读库》眉注、《单读》杂志、台版洪范直排 4 套备选出版范式）。也支持现成稿纯减法去 AI 味（trim）与静默审稿（diagnose）。兼容 LitBar、文学线、litbar-spark、writer-editor、编辑那把剪刀、writer-pen、作家那支笔。"
+description: "现代文学与创意写作、审稿去 AI 味技能（小说散文 fiction / 纪实人物特写 profile / 角色独白·台词·说唱词作·杂文 creative）：写新稿强制现场实读 >=5 篇诺奖与现当代原著全文校准语感，经三切口独立起草、普通读者×专业编辑 6 席盲选、最多 3 轮原班回访减法与 4 票双盲防改干巴定稿，默认交付微信读书双页精排 HTML（内置 5 套出版版式）。亦支持现成稿纯减法瘦身（trim）与静默审稿（diagnose）。兼容 LitBar、文学线、writer-pen、作家那支笔、writer-editor、编辑那把剪刀、litbar-spark。"
 ---
 
-# LitBar · 文学线（每次实读 ≥5 篇诺奖与现代名作全文 × 编辑那把剪刀）
+# LitBar · 文学线
 
-**绝不拿压缩成几条二手口诀的“静态规则卡”教 AI 做题，也绝不用古奥文言污染现代汉语语感。**
-本 Skill 把 **25+ 位诺贝尔文学奖得主与中外现当代大家**的**原文全文**沉淀在 [corpus/](corpus/manifest.json)（三大题材各 **20+ 篇**全现代白话与现代外文原著，**0 篇文言文**，且随时可用 `add-exemplar` 扩充新题材原著），并在每次创作时由 [litbar_cli.py](scripts/litbar_cli.py) 强制执行**“先实读 ≥5 篇原著全文校准语感与切口 → 三切口赛马与拉丁方盲选 → 单向减法双盲防改坏”**。
-
----
-
-## 第一步：入口三轨分流
-
-运行 `litbar_cli.py init` 按任务形态进入唯一对应轨道（详见 [原著实读规范](references/exemplar-learning.md) 与 [编辑流水线规范](references/editorial-pipeline.md)）：
-
-| 轨道 | 触发任务 | 必经流程 | 代码级硬门禁 |
-|---|---|---|---|
-| **`race`（实读原著 + 三切口赛马轨）** | 从零写小说/散文（`fiction`）、纪实人物特写/传记（`profile`）、高张力文案/对白/歌词/吐槽（`creative`）或任何新题材；或把流水账重构成完整作品 | **Step A 实读 ≥5 篇现代/诺奖原著全文** → `record-study` → **Step B 三切口并发起草** → **Step C 普通读者（3席零先验）+ 专业编辑（3席带音叉）双拉丁方盲选 `v1`** → **Step D 微创减法 + 原班评委回访销项（最多改 3 次）+ 全新 4 票双盲守门** | **零捷径锁 & 三改回访锁**：`record-study` 逐字核验 ≥5 篇原著子串；每轮修改必须递回**原班责编销项硬伤 + 原班普通读者查可读性**（未修净自动触发下一轮，硬封顶 `--max-revisions 3` 次防死循环），最后过全新 4 票正反双盲防讨好与防改干巴 |
-| **`trim`（现成稿纯减法剪刀轨）** | 用户已给出核心动作成立的草稿片段，要求去 AI 味、删心理废话、破考场工整感 | 预检扫描 → 零背景读者回读 + 单向减法砍解释/砍硬点题 → 正反双盲比对（`2:0` 才换） | **严禁重开 3 切口扩写加戏**；改后字数上限 `≤ 原稿 × 1.05 + 10`；严禁新塞“怎么说呢/害”演伪松弛 |
-| **`diagnose`（静默审稿排雷轨）** | 只点评、审稿挑刺、判断某条修改意见是否合理（不重写全文） | 排查工整匠气，同时豁免野生留白、现实巧合与鲜活自嘲 | **静默诊断边界**：只谈当前文本真实存在的问题，未触发的禁令绝不在回复末尾背书 |
+核心原则：**不靠静态二手写作口诀教 AI 套模板，也不用古奥文言污染现代白话语感**——写新稿前由 `litbar_cli.py` 强制现场通读 `>= 5` 篇对口现代/诺奖原著全文（[corpus/manifest.json](corpus/manifest.json)，0 文言文），再经多切口双席盲选与单向减法双盲守门定稿。
 
 ---
 
-## 第二步：三大内置现代与诺奖原著全文库（各 20+ 篇 · 零文言文）
+## 1. 三轨分流与按需加载模块（Progressive Disclosure）
 
-位于 [corpus/manifest.json](corpus/manifest.json)，推荐器默认优先匹配诺贝尔文学奖得主与现当代名家原文：
+先判断任务轨道，**只按需读取当前轨道用到的参考规范**，不必预加载无关模块：
 
-- **`profile`（纪实人物特写与现代传记 · 25 篇，含 10 位诺奖得主）**
-  - *诺奖得主（10 位）*：阿列克谢耶维奇（2015 诺奖，口述纪实原声）、帕慕克（2006 诺奖，《我父亲的手提箱》）、安妮·埃尔诺（2022 诺奖，手术刀冷白描非虚构）、石黑一雄（2017 诺奖，《二十世纪的夜晚》）、莫言（2012 诺奖，《讲故事的人》母亲与乡人特写）、莫迪亚诺（2014 诺奖，档案寻踪）、奈保尔（2001 诺奖，《两个世界》）、罗曼·罗兰（1915 诺奖，《贝多芬传》）、叶芝（1923 诺奖，《童年与青年回忆》）、泰戈尔（1913 诺奖，《我的回忆》）。
-  - *现代传记与特写名家（15 篇）*：凯恩斯《牛顿其人》、斯特雷奇《南丁格尔传》、*Quanta Magazine* 6 篇菲尔兹奖人物长文（邓煜、许埈珥、张益唐、维亚佐夫斯卡、梅纳德、杜米尼尔-科潘）、萧红《回忆鲁迅先生》、汪曾祺《金岳霖先生》、鲁迅《范爱农》《藤野先生》《为了忘却的记念》《忆韦素园君》、朱自清《背影》。
-- **`fiction`（现代短篇小说与文学散文 · 25 篇，含 10+ 篇诺奖得主作品）**
-  - *诺奖得主*：海明威（1954 诺奖，《白象似的群山》《杀手》《雨中的猫》）、伊万·蒲宁（1933 诺奖，《旧金山来的绅士》）、高尔斯华绥（1932 诺奖，《品质》）、托马斯·曼（1929 诺奖，《威尼斯之死》）、黑塞（1946 诺奖，《悉达多·船夫》）、泰戈尔（1913 诺奖，《喀布尔人》）、吉卜林（1907 诺奖，《想要成为国王的男人》）、韩江（2024 诺奖，《光与线》）。
-  - *现代短篇巨匠*：卡夫卡《变形记》、弗吉尼亚·伍尔夫《邱园记》、契诃夫《带小狗的女人》、乔伊斯《阿拉比》《伊芙琳》、曼斯菲尔德《园会》、莫泊桑《项链》、欧·亨利《麦琪的礼物》、鲁迅（《孔乙己》《祝福》《伤逝》《离婚》《社戏》《孤独者》）、郁达夫《春风沉醉的晚上》。
-- **`creative`（高张力现代创意·毒舌讽刺·戏剧交锋·音乐词作 · 25 篇，含 16 篇诺奖得主作品）**
-  - *诺奖得主*：萧伯纳（1925 诺奖，《卖花女》毒舌交锋、《华伦夫人的职业》摊牌对决）、鲍勃·迪伦（2016 诺奖，现代歌词与口语韵律手艺）、T. S. 艾略特（1948 诺奖，《普鲁弗洛克的情歌》现代独白）、尤金·奥尼尔（1936 诺奖，《安娜·克里斯蒂》码头俚语交锋）、伯特兰·罗素（1950 诺奖，《自由思想与官方宣传》）、辛克莱·刘易斯（1930 诺奖，《巴比特》现代职场中产讽刺）、法朗士（1921 诺奖，《菜贩克蓝克比尔》）、辛波丝卡（1996 诺奖，《诗人与世界》）、马尔克斯（1982 诺奖，《拉丁美洲的孤独》）、福克纳（1949 诺奖，斯德哥尔摩演说）、加缪（1957 诺奖，演说）、约恩·福瑟（2023 诺奖，《沉默的语言》极简戏剧停顿）、托卡尔丘克（2018 诺奖，《温柔的讲述者》）、高行健（2000 诺奖，《文学的理由》）、吉卜林（1907 诺奖，《汤米》）。
-  - *现代讽刺与台词经典*：王尔德《不可儿戏》第一幕交锋、马克·吐温《战争祈祷》、斯威夫特《一个温和的建议》、爱伦·坡《乌鸦》、鲁迅现代白话杂文（《“友邦惊诧”论》《拿来主义》《论“他妈的！”》《立论》《记念刘和珍君》）。
+| 轨道 | 触发场景 | 核心流程与硬门禁 | 按需读取的模块 |
+| :--- | :--- | :--- | :--- |
+| **`race`**<br>实读赛马轨 | 从零创作小说/散文（`fiction`）、纪实特写（`profile`）、文案/对白/说唱/杂文（`creative`），或把流水账重构成完整作品 | `init`（自动输出推荐书单）→ `read_file` 通读 `>= 5` 篇原著全文（跨 `>= 3` 位作者）→ `record-study`（子串硬核验 + 切口防撞车）→ 3 子 Agent 隔离起草 → 3 读者 + 3 编辑双拉丁方盲选 `v1` → 最多 3 轮原班回访减法 → 4 票正反双盲守门 | [原著实读与纪实红线](references/exemplar-learning.md)<br>[四刀编辑流水线](references/editorial-pipeline.md) |
+| **`trim`**<br>纯减法剪刀轨 | 用户已有初稿，要求去 AI 味、删心理翻译句、压缩篇幅或局部精修 | `init --track trim` → 预检扫描 + 零背景盲读 + 单向减法（禁扩写加戏，字数 `<= 原稿×1.05+10`，禁塞“怎么说呢/害”伪松弛）→ 原班回访 + 4 票正反双盲防改干巴 | 仅看 [四刀编辑流水线](references/editorial-pipeline.md) 第三、四节（**无需加载书库**） |
+| **`diagnose`**<br>静默审稿轨 | 只点评、审稿挑刺、判断某条修改意见是否站得住（不改写正文） | `init --track diagnose` → 排查工整匠气与事实硬伤，保护野生留白与鲜活口语 → `finalize --diag-file`（未触发的禁令绝不在回复末尾背书） | 无需额外加载子模块 |
 
 ---
 
-## 第三步：标准 CLI 驱动流程
+## 2. 标准 CLI 执行骨架
 
 ```bash
 CLI=~/.agents/skills/litbar/scripts/litbar_cli.py
 
-# 1. 初始化任务：若是 race 轨，优先推荐诺奖与现代名作候选并输出完整书单与 study 模板
+# 1. 初始化任务（race 轨会自动从 corpus/manifest.json 输出推荐书单与 study_record_template.json）
 python3 "$CLI" init <work-dir> --track auto --genre auto --prompt-file prompt.txt [--source-file dossier.md] [--max-chars 4500]
 
-# 2. [race 轨必做] 并行调用 read_file 通读 >=5 篇最贴切的现代/诺奖原著全文（跨 >=3 位作者）！
-#    摘录真实原文音叉、现场提炼本篇专属结构骨相与 3 个定制切口，提交校验解锁起草包：
+# 2. [仅 race 轨] 并行 read_file 通读 >=5 篇对口原著全文（跨 >=3 位作者；外部原著可用 add-exemplar 入库）
 python3 "$CLI" record-study <work-dir> --study-file study_record.json
 
-# 3. 3 个隔离子 Agent 携带原著音叉并发写出 3 切口初稿 → 登记并生成拉丁方三主编盲选包 → 选出 v1
+# 3. [仅 race 轨] 3 个隔离子 Agent 并发起草 → 6 席（3 普通读者 + 3 专业编辑）双拉丁方盲选出 v1
 python3 "$CLI" register-cut <work-dir> --cut <cut_1> --file cut1.txt
 python3 "$CLI" register-cut <work-dir> --cut <cut_2> --file cut2.txt
 python3 "$CLI" register-cut <work-dir> --cut <cut_3> --file cut3.txt
 python3 "$CLI" prepare-vote <work-dir>
-python3 "$CLI" tally-vote <work-dir> --votes votes.json
+python3 "$CLI" tally-vote <work-dir> --votes votes.json            # 亦支持 --votes-dir <dir> 直读子 Agent 回复
 
-# 4. 零背景盲读 + 单向减法 + 原班评委回访销项（最多改 3 次）+ 全新 4 票双盲守门
+# 4. 单向减法 + 原班责编/读者回访销项（硬上限 3 轮，自动附段落 Diff）+ 全新 4 票正反双盲守门
 python3 "$CLI" register-revision <work-dir> --file rev_1.txt
-python3 "$CLI" record-callback <work-dir> --verdict-file callback_r1.json   # 若返回 needs-next-revision 则继续第 2、3 轮，最多 3 次
+python3 "$CLI" record-callback <work-dir> --verdict-file cb_r1.json # 亦支持 --editor-file a.md --reader-file b.md
 python3 "$CLI" prepare-guard <work-dir>
-python3 "$CLI" finalize <work-dir> --guard-votes guard_votes.json --out output/<作品名>/<作品名>.txt
+python3 "$CLI" finalize <work-dir> --guard-votes guard.json --out output/<作品名>/<作品名>.txt  # 零硬伤可 --keep-v1
 
-# 5. 生成出版物精排 HTML 阅读页（默认 --preset weread 微信读书双页对开+3D翻页；备选 classic|duku|modern|vertical；加 --showcase 可开五款打样台）
-python3 "$CLI" render-html --text output/<作品名>/<作品名>.txt --out output/<作品名>/<作品名>.html [--preset weread|classic|duku|modern|vertical] [--mode auto|paged|scroll] [--showcase] [--notes-file sources.txt]
+# 5. 出版物精排 HTML（默认 weread 微信读书双页 3D 翻页；若用户明确只要纯文本则跳过此步）
+python3 "$CLI" render-html --text output/<作品名>/<作品名>.txt --out output/<作品名>/<作品名>.html [--preset weread|classic|duku|modern|vertical] [--editions-json editions.json] [--notes-file notes.txt]
 ```
 
 ---
 
-## 第四步：纪实红线与出版物精排交付标准
+## 3. 交付与版式路由边界
 
-1. **纪实特写一手史料与反拼盘铁律**：写真实人物前必须拉取并精读深度专访全文、本人作品或原诗（禁只看搜索二手摘要）；围绕单根主心骨砍掉 60%+ 无关边角标签，严禁虚构事实，全文“某记者问、他答”采访话筒不得超过 2 处（最好 0 处），严禁新闻喜报套话。
-2. **默认微信读书双页仿真对开精排 + 四套备选出版范式**（详见 [出版物精排规范](references/publication-typesetting.md)）：
-   - **默认能力（`--preset weread`）**：采用微信读书式**纯净双页摊开书册 + 右侧悬浮工具坞**、整数像素**印前双页基线对行网格**、**`540ms` 绕中缝书脊双面实体纸页 3D 平缓翻页**、**地脚对称页码与 `‹ 上一页 / 下一页 ›` 翻页栏** + 左右外白边翻页耳标、W3C `clreq` 首行缩进两字与标点挤压、书刊宋/人文楷/屏显黑切换、四款护眼纸色（`羊皮白/麦秸黄/豆沙绿/深邃夜`）、动态页码目录与独立封底版记页。
-   - **四套备选出版能力（`--preset classic | duku | modern | vertical`）**：完整内置**①《收获》经典文学单栏本（`classic`）**、**②《读库》左宽右窄宽边眉注本（`duku`）**、**③《单读》现代都会无缩进杂志本（`modern`）**、**④ 台版洪范古典直排右翻本（`vertical`）**。用户指定风格时用 `--preset` 切换，需要多版式同台对比时加 `--showcase` 展开顶部打样栏；所有默认生成的阅读页亦在右侧 `Aa -> 范式` 抽屉中内置这 5 套版式的实时无缝切换。
-   - **右侧可视化面板同步**：在支持 Artifact 面板的宿主中，除保存本地 `output/<作品名>/` 外，同步用原生 `write_file` / `edit_file`（附 `ArtifactMetadata: {UserFacing: true, RequestFeedback: false}`）将 `render-html` 产出的网页写入当前会话 Artifact 目录。
+- **书单动态查询**：不要凭记忆猜书库路径，书目以 `init` 生成的候选单或 `python3 "$CLI" list-corpus [--genre <genre>]` 为准。
+- **纪实人物硬红线（`profile`）**：必须拉取精读一手专访/原声全文（禁只看二手摘要），严禁虚构事实，全文采访话筒句 `<= 2` 处且零喜报套话（详见 [references/exemplar-learning.md](references/exemplar-learning.md) 第四节）。
+- **多版式精排与面板同步**：用户指定特定刊物风格或同台打样（`classic`《收获》单栏 / `duku`《读库》眉注 / `modern`《单读》杂志 / `vertical` 洪范直排 / `--showcase`）时，按需查阅 [出版物精排规范](references/publication-typesetting.md)。在支持 Artifact 面板的宿主中，同步用原生 `write_file` / `edit_file`（`ArtifactMetadata: {UserFacing: true, RequestFeedback: false}`）将 HTML 写入会话 Artifact 目录。
